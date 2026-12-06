@@ -1,3 +1,43 @@
+# Patriotronix site: rules for coding agents
+
+The standalone marketing site for **patriotronix.com**. It is not part of `meridian-trading`, and the
+engine repo is **read-only** from here: never edit, commit or copy changes into it.
+
+## Source of truth
+
+The plan is `deliverables/patriotronix-website-plan.md` in the Meridian checkout (on the owner's
+machine, `A:\Trading bot`). If this repo and the plan disagree, the plan wins — fix the code, or note
+the gap. Do not invent copy to fill a hole.
+
+## Non-negotiables
+
+- **No invented facts.** No performance figures, client names, testimonials, stock, prices or product
+  data. Placeholder copy stays visibly labelled.
+- **No copy trading, ever.** The site never implies Meridian trades for a customer.
+- **The Signal Board is illustrative.** It runs on labelled fixtures behind the permanent
+  `ILLUSTRATIVE — NOT CONNECTED TO ANY VENUE` overlay. Do not remove the overlay, add P&L, a win rate
+  or equity, or connect it to a venue without the wiring brief below and an owner decision.
+- **Design tokens are generated.** `src/app/meridian-tokens.css` is Meridian's
+  `shared/design-tokens/tokens.css` at the commit recorded in `tokens/meridian.lock.json`. Never edit
+  it by hand and never add a site-only token; ask Meridian for the token, then `npm run tokens:sync`.
+- **The waitlist stays closed** until Meridian's edge Worker has the route, CORS for this site and a
+  confirmation email (plan §7.4). Do not enable a form that cannot deliver an address anywhere.
+- **LF line endings** — `.gitattributes` pins them because `tokens:check` hashes file bytes.
+
+## Before you commit
+
+```bash
+npm run tokens:check
+npm run typecheck
+npm run build
+```
+
+Wiring the board to Meridian's live records: `docs/signal-board-meridian-wiring.md`.
+
+---
+
+<!-- The blocks below are written and re-added by `next dev`; leave them in place. -->
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
