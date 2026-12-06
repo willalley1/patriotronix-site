@@ -1,0 +1,30 @@
+# The three checks AGENTS.md lists before a commit, plus a clean install so CI
+# also proves the lockfile. `tokens:check` hashes src/app/meridian-tokens.css
+# against tokens/meridian.lock.json, so a hand-edited or stale token file fails
+# here instead of shipping silently.
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+# A new push to a branch cancels the run it superseded.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run tokens:check
+      - run: npm run typecheck
+      - run: npm run build

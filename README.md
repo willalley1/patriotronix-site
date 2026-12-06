@@ -18,6 +18,9 @@ npm run typecheck
 npm run build
 ```
 
+CI (`.github/workflows/ci.yml`) runs `npm ci`, `tokens:check`, `typecheck` and `build` on every push
+and pull request, so token drift fails there instead of shipping silently.
+
 `DEV_ALLOWED_ORIGIN` (comma-separated) is only needed when the dev server is previewed through a
 hostname other than localhost. See `.env.example`.
 
