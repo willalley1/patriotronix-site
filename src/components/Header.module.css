@@ -1,0 +1,235 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--color-rule-soft);
+  /* Opaque, not translucent: backdrop-filter would make this header the containing
+     block for the fixed menu panel, trapping it inside the 68px bar. */
+  background: var(--color-substrate);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  min-height: 68px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 10px;
+  color: var(--color-silk);
+}
+
+.mark {
+  color: var(--color-gold);
+  flex: none;
+}
+
+.word {
+  font-family: var(--font-family-display);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+}
+
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+
+.navLink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-family-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  transition: color 150ms ease;
+}
+
+.navLink:hover,
+.navLink[aria-current="page"] {
+  color: var(--color-silk);
+}
+
+.navLink[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 8px;
+  height: 1px;
+  background: var(--color-gold);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Two classes so this beats the global .btn defaults regardless of stylesheet order. */
+.actions .cta {
+  min-height: 36px;
+  padding-inline: 14px;
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+}
+
+.menuButton {
+  display: none;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--color-silk);
+  font-family: var(--font-family-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.bars {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 20px;
+  height: 20px;
+}
+
+.bars i {
+  display: block;
+  height: 1px;
+  background: currentColor;
+  transition: transform 160ms ease;
+}
+
+.bars[data-open] i:first-child {
+  transform: translateY(3px) rotate(45deg);
+}
+
+.bars[data-open] i:last-child {
+  transform: translateY(-3px) rotate(-45deg);
+}
+
+.panel {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  overflow-y: auto;
+  background: var(--color-substrate-deep);
+  border-top: 1px solid var(--color-rule);
+}
+
+.panelInner {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+  padding-block: 24px 32px;
+}
+
+.panelTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.closeButton {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-silk);
+  font-family: var(--font-family-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.panelNav {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--color-rule-soft);
+}
+
+.panelLink {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--color-rule-soft);
+  font-family: var(--font-family-display);
+  font-size: clamp(28px, 8vw, 38px);
+  font-weight: 600;
+  color: var(--color-silk);
+}
+
+.panelLink:hover {
+  color: var(--color-gold);
+}
+
+.panelIndex {
+  font-family: var(--font-family-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--color-copper);
+}
+
+.panelFoot {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.panelFoot a {
+  width: 100%;
+  min-height: 52px;
+}
+
+.panelNote {
+  font-family: var(--font-family-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+}
+
+@media (max-width: 899px) {
+  .inner {
+    grid-template-columns: 1fr auto;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .menuButton {
+    display: inline-flex;
+  }
+
+  .actions .cta {
+    display: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .word {
+    font-size: 12.5px;
+    letter-spacing: 0.09em;
+  }
+}

@@ -1,0 +1,158 @@
+.strip {
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(circle at 1px 1px, var(--color-rule-soft) 1px, transparent 1.5px) 0 0 / 18px 18px,
+    var(--color-mask);
+  padding: 20px clamp(18px, 3vw, 28px) 18px;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--color-rule-soft);
+}
+
+.label {
+  font-family: var(--font-family-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.chip {
+  border-color: var(--color-copper-dim);
+  color: var(--color-chip-sub);
+}
+
+.chain {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 8px;
+}
+
+.node {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 0 10px 20px;
+}
+
+.node::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--color-rule);
+}
+
+.node:first-child::before {
+  top: 18px;
+}
+
+.node:last-child::before {
+  bottom: calc(100% - 18px);
+}
+
+.dot {
+  position: absolute;
+  left: 0.5px;
+  top: 15px;
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--color-copper);
+  background: var(--color-mask);
+  transform: rotate(45deg);
+}
+
+.num {
+  font-family: var(--font-family-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: var(--color-silk-dim);
+}
+
+.name {
+  font-family: var(--font-family-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-silk);
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-rule-soft);
+}
+
+.note {
+  font-family: var(--font-family-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+@media (min-width: 880px) {
+  .chain {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0;
+    margin-top: 26px;
+  }
+
+  .chain::before {
+    content: "";
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    top: 5px;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      var(--color-copper-dim),
+      var(--color-rule) 45%,
+      var(--color-rule) 100%
+    );
+  }
+
+  .node {
+    display: block;
+    padding: 24px 12px 6px 0;
+  }
+
+  .node::before {
+    display: none;
+  }
+
+  .dot {
+    left: 0;
+    top: 1px;
+    background: var(--color-mask);
+  }
+
+  .num {
+    display: block;
+  }
+
+  .name {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+}
