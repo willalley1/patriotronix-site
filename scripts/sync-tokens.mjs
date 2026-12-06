@@ -2,8 +2,7 @@
 /**
  * Import Meridian's design tokens from a pinned commit (plan §4.3).
  *
- *   MERIDIAN_REPO=../meridian-trading MERIDIAN_COMMIT=$(git -C ../meridian-trading rev-parse HEAD) \
- *     npm run tokens:sync
+ *   MERIDIAN_REPO=<meridian-trading checkout> MERIDIAN_COMMIT=<sha> npm run tokens:sync
  *   npm run tokens:check     # exits 1 if the local copy drifts from the lock
  *
  * The tokens are a contract owned by Meridian's claude-code. Never edit the
