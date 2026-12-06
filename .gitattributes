@@ -1,11 +1,3 @@
 # LF everywhere. `tokens:check` hashes src/app/meridian-tokens.css byte for byte, so a
 # CRLF checkout on Windows would make every clone fail the token lock.
 * text=auto eol=lf
-
-*.png binary
-*.jpg binary
-*.jpeg binary
-*.webp binary
-*.ico binary
-*.woff binary
-*.woff2 binary
