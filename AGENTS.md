@@ -22,6 +22,9 @@ the gap. Do not invent copy to fill a hole.
   it by hand and never add a site-only token; ask Meridian for the token, then `npm run tokens:sync`.
 - **The waitlist stays closed** until Meridian's edge Worker has the route, CORS for this site and a
   confirmation email (plan §7.4). Do not enable a form that cannot deliver an address anywhere.
+- **Previews are noindex.** `src/proxy.ts` sends `X-Robots-Tag: noindex, nofollow` to every host
+  except `patriotronix.com` and `www.patriotronix.com`. Never widen that allowlist to a preview
+  host, and never deploy a preview without the header.
 - **LF line endings** — `.gitattributes` pins them because `tokens:check` hashes file bytes.
 
 ## Before you commit

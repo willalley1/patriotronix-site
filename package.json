@@ -8,9 +8,13 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "tokens:sync": "node scripts/sync-tokens.mjs",
-    "tokens:check": "node scripts/sync-tokens.mjs --check"
+    "tokens:check": "node scripts/sync-tokens.mjs --check",
+    "cf:build": "opennextjs-cloudflare build",
+    "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy"
   },
   "dependencies": {
+    "@opennextjs/cloudflare": "1.20.20",
     "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -22,6 +26,7 @@
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
     "tailwindcss": "4.3.5",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "wrangler": "4.171.0"
   }
 }

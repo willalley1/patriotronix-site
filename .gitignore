@@ -1,5 +1,7 @@
 node_modules/
 .next/
+.open-next/
+.wrangler/
 out/
 build/
 *.log
@@ -7,5 +9,7 @@ build/
 .env
 .env.local
 .env.*.local
+.dev.vars
+.dev.vars.*
 next-env.d.ts
 tsconfig.tsbuildinfo
