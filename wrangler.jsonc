@@ -1,0 +1,19 @@
+// Cloudflare Workers config for the OpenNext build output.
+// `main` and `assets` are produced by `npm run cf:build` (.open-next/); both
+// paths and the binding name are fixed by @opennextjs/cloudflare.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "patriotronix-site",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  // No WORKER_SELF_REFERENCE service binding yet: nothing here needs one.
+  // Add it with the same name when the store starts revalidating (open-next.config.ts).
+  "observability": {
+    "enabled": true
+  }
+}

@@ -24,6 +24,42 @@ and pull request, so token drift fails there instead of shipping silently.
 `DEV_ALLOWED_ORIGIN` (comma-separated) is only needed when the dev server is previewed through a
 hostname other than localhost. See `.env.example`.
 
+## Cloudflare Workers preview
+
+The site builds for Cloudflare Workers through `@opennextjs/cloudflare` (plan §11). The Worker
+config is `wrangler.jsonc`, the adapter config is `open-next.config.ts`.
+
+```bash
+npm run cf:build     # next build, then the Worker bundle in .open-next/
+npm run cf:preview   # build, then wrangler dev (prints its URL; normally port 8787)
+npm run cf:deploy    # build, then wrangler deploy - needs a Cloudflare login
+```
+
+`wrangler.jsonc` names the Worker `patriotronix-site`; the first deploy publishes
+`https://patriotronix-site.<account>.workers.dev`. A custom domain is attached later, not by this
+repo (plan §12).
+
+The Worker runs on the **Workers Free plan** and is deployed at
+`https://patriotronix-site.49s9tsx44g.workers.dev`. Only free features are used: no R2 bucket, no
+Queues, no Durable Objects and no Worker Builds. Every page is prerendered, so the adapter needs no
+incremental cache; add R2 plus a queue to `open-next.config.ts` only when a page starts revalidating
+(OpenNext then also wants a `WORKER_SELF_REFERENCE` binding). Free-plan limits are 100k requests/day
+and 10 ms CPU per invocation, so keep server work per request small: `/waitlist/confirm`
+(`Cache-Control: private`) is the only request-time render, and it must stay a lookup plus a render.
+
+Only `patriotronix.com` and `www.patriotronix.com` may be indexed. Every other host — the
+workers.dev preview URL included — gets `X-Robots-Tag: noindex, nofollow` from `src/proxy.ts`, so a
+preview cannot be crawled or compete with the real site. Do not add a preview host to that
+allowlist.
+
+Next 16 runs `proxy.ts` on the Node runtime, which the adapter still marks experimental. The header
+is checked against the built Worker, so re-check it after upgrading Next or the adapter:
+`npm run cf:preview`, then `curl -sI -H 'Host: preview.example' http://localhost:8787/`.
+
+CI runs `npm run cf:build` and then `wrangler deploy --dry-run` as a separate job. It has no
+Cloudflare credentials and deploys nothing; it proves the Worker bundle builds and that
+`wrangler.jsonc` parses and resolves its assets.
+
 ## Design tokens come from Meridian
 
 `src/app/meridian-tokens.css` is **generated**. It is Meridian's
