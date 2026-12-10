@@ -47,10 +47,11 @@ incremental cache; add R2 plus a queue to `open-next.config.ts` only when a page
 and 10 ms CPU per invocation, so keep server work per request small: `/waitlist/confirm`
 (`Cache-Control: private`) is the only request-time render, and it must stay a lookup plus a render.
 
-Only `patriotronix.com` and `www.patriotronix.com` may be indexed. Every other host — the
-workers.dev preview URL included — gets `X-Robots-Tag: noindex, nofollow` from `src/proxy.ts`, so a
-preview cannot be crawled or compete with the real site. Do not add a preview host to that
-allowlist.
+A host that starts with `www.` is 301-redirected to the apex (the same path and query) before
+any other host check. Only `patriotronix.com` and `www.patriotronix.com` may be indexed, and the
+redirect means the www host never serves a page. Every other host — the workers.dev preview URL
+included — gets `X-Robots-Tag: noindex, nofollow` from `src/proxy.ts`, so a preview cannot be
+crawled or compete with the real site. Do not add a preview host to that allowlist.
 
 Next 16 runs `proxy.ts` on the Node runtime, which the adapter still marks experimental. The header
 is checked against the built Worker, so re-check it after upgrading Next or the adapter:

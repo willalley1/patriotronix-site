@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit",
     "tokens:sync": "node scripts/sync-tokens.mjs",
     "tokens:check": "node scripts/sync-tokens.mjs --check",
+    "test:proxy": "node --experimental-strip-types --import ./scripts/register-next-server.mjs --test src/proxy.test.ts",
     "cf:build": "opennextjs-cloudflare build",
     "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy"

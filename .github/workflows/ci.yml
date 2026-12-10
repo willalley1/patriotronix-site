@@ -27,6 +27,7 @@ jobs:
       - run: npm ci
       - run: npm run tokens:check
       - run: npm run typecheck
+      - run: npm run test:proxy
       - run: npm run build
 
   # Proves the Cloudflare Worker bundle still builds. Nothing is deployed:
