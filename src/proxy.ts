@@ -14,6 +14,17 @@ export function proxy(request: NextRequest) {
   // Strip a trailing dot: `patriotronix.com.` is the same host as the apex.
   const host = hostname.toLowerCase().replace(/\.$/, "");
 
+  // Plan §12: www 301s to the apex. This runs before the allowlist, so a www
+  // host redirects whether or not it is indexable.
+  if (host.startsWith("www.")) {
+    const apex = host.slice(4);
+    const destination = new URL(
+      `${request.nextUrl.pathname}${request.nextUrl.search}`,
+      `https://${apex}`,
+    );
+    return NextResponse.redirect(destination, 301);
+  }
+
   if (INDEXABLE_HOSTS.has(host)) {
     return NextResponse.next();
   }
