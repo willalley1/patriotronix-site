@@ -25,7 +25,7 @@ export const pages = {
   home: {
     path: "/",
     title: "Patriotronix",
-    fullTitle: "Patriotronix — systems, silicon, software",
+    fullTitle: "Patriotronix — Trading Systems, Firmware & Software",
     description:
       "Patriotronix builds trading systems, embedded hardware and software — and sells the electronics we would use ourselves.",
     indexed: true,
@@ -35,9 +35,9 @@ export const pages = {
   },
   meridian: {
     path: "/meridian",
-    title: "Meridian",
+    title: "Meridian: Automated Trading System, Pre-Launch",
     description:
-      "Meridian is Patriotronix's own multi-venue trading system: a fixed pipeline, hard risk gates and a trace of every decision. Pre-launch, paper trading, no performance figures.",
+      "See inside Meridian, our own automated trading system: a fixed pipeline, hard risk gates and a trace of every decision. In paper trading, not offered for sale.",
     // Listed in search as a pre-launch teaser (owner's decision). /legal states
     // this, so change its "Meridian page" row together with this flag.
     indexed: true,
@@ -57,17 +57,77 @@ export const pages = {
   },
   software: {
     path: "/software",
-    title: "Software",
+    title: "Software, Firmware & AI Development Services",
     description:
-      "Rust and C++ systems, trading infrastructure, embedded firmware, AI automation and dashboards. Scoped in writing, built in weekly increments, handed over with docs.",
+      "Custom software, embedded firmware, trading systems, AI automation and dashboards. Scoped in writing, built in weekly increments, handed over with docs.",
     indexed: true,
     kicker: "SOFTWARE / SERVICES",
     heading: "Software that has to work when nobody is watching.",
     image: "software.png",
   },
+  customSoftware: {
+    path: "/software/custom-software",
+    title: "Custom Software Development in Rust, C++ & TypeScript",
+    description:
+      "Custom software development: backend systems, APIs and web applications in Rust, C++ and TypeScript. Written scope first, weekly builds, and you own the code.",
+    indexed: true,
+    kicker: "SOFTWARE / CUSTOM",
+    heading: "Custom software development for systems that cannot quietly stop.",
+    image: "software-custom-software.png",
+  },
+  tradingSoftware: {
+    path: "/software/trading-software",
+    title: "Trading Software Development & Market Data",
+    description:
+      "Trading software development: venue integrations, order execution, risk gates, backtesting infrastructure and market-data pipelines. The strategy stays yours.",
+    indexed: true,
+    kicker: "SOFTWARE / TRADING",
+    heading: "Trading software development, instrumented before it trades.",
+    image: "software-trading-software.png",
+  },
+  embeddedFirmware: {
+    path: "/software/embedded-firmware",
+    title: "Embedded Firmware Development for ESP32",
+    description:
+      "Embedded firmware development for ESP32 and FreeRTOS: sensor drivers, OTA updates and low-power design, for devices that recover from power cuts.",
+    indexed: true,
+    kicker: "SOFTWARE / FIRMWARE",
+    heading: "Embedded firmware development for devices that leave the bench.",
+    image: "software-embedded-firmware.png",
+  },
+  aiAutomation: {
+    path: "/software/ai-automation",
+    title: "AI Automation & LLM Development Services",
+    description:
+      "AI automation services: retrieval over your own documents (RAG), document pipelines and agent workflows, with human review where mistakes are expensive.",
+    indexed: true,
+    kicker: "SOFTWARE / AI",
+    heading: "AI automation services that admit when they are unsure.",
+    image: "software-ai-automation.png",
+  },
+  dataDashboards: {
+    path: "/software/data-dashboards",
+    title: "Dashboard Development & Data Visualization",
+    description:
+      "Dashboard development and data visualization services: real-time operational views, internal tools and reporting that show when the data is out of date.",
+    indexed: true,
+    kicker: "SOFTWARE / DASHBOARDS",
+    heading: "Dashboard development for decisions, not decoration.",
+    image: "software-data-dashboards.png",
+  },
+  developerTools: {
+    path: "/software/developer-tools",
+    title: "CLI Tools & Desktop Application Development",
+    description:
+      "Command-line tools, file converters, licence servers and desktop application development. Small software with one clear job, documented and handed over.",
+    indexed: true,
+    kicker: "SOFTWARE / TOOLS",
+    heading: "CLI and desktop tools that do one job properly.",
+    image: "software-developer-tools.png",
+  },
   about: {
     path: "/about",
-    title: "About",
+    title: "About Our Engineering Company",
     description:
       "Patriotronix builds its own trading systems, sells the parts it uses, and takes on software work where reliability is the feature.",
     indexed: true,
@@ -77,7 +137,7 @@ export const pages = {
   },
   contact: {
     path: "/contact",
-    title: "Contact",
+    title: "Contact Us About a Project",
     description:
       "Project enquiries, store support, Meridian questions and press. Replies within two business days.",
     indexed: true,
