@@ -91,8 +91,8 @@ Fonts are self-hosted through `next/font/google`; `globals.css` only re-points M
 
 | Route | State |
 |---|---|
-| `/` | Homepage: three arms, Meridian strip, store shelf, services, proof, capture |
-| `/meridian` | Story, illustrative Signal Board, process, safety, engineering, FAQ, waitlist |
+| `/` | Homepage: three arms, Meridian strip, store shelf, services, contact |
+| `/meridian` | Story, illustrative Signal Board, process, safety, engineering, FAQ, closed waitlist notice |
 | `/software` | Six service lines, process, engagements, representative work |
 | `/store` | Collections and promises; nothing is listed or for sale |
 | `/about` | Principles and boundaries |
@@ -105,10 +105,15 @@ Fonts are self-hosted through `next/font/google`; `globals.css` only re-points M
 - **Waitlist form.** Meridian's edge Worker needs the route, CORS for the two site origins and a
   confirmation email before a form can complete (plan §7.4). The page says so instead of taking an
   address it cannot use.
+- **Homepage proof section.** Hidden until the owner supplies approved facts (years building systems,
+  the stack, shipped work). It is not published as placeholder cards.
 - **Contact form.** Same Turnstile dependency; email is the working route.
 - **Store products.** Needs a Shopify store and a Storefront API token. No product data is invented.
 - **Public Meridian records.** `GET /api/public/records` exists in Meridian's edge Worker but has
   no browser CORS and no pipeline stream; the board runs on labelled fixtures until that lands.
+
+Until the waitlist opens, no button points at it: the main call to action is "Start a project", which
+leads to `/contact`.
 
 ## Claims
 

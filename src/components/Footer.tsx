@@ -33,9 +33,6 @@ export function Footer() {
             <li>
               <Link href="/contact">Contact</Link>
             </li>
-            <li>
-              <Link href="/#waitlist">Waitlist</Link>
-            </li>
           </ul>
         </nav>
 

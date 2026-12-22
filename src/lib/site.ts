@@ -12,6 +12,12 @@ export const site = {
   },
 } as const;
 
+/** Mail link with the subject prefix the shared inbox is sorted by. */
+export function mailto(topic?: "Project" | "Store" | "Meridian" | "Press"): string {
+  const base = `mailto:${site.contactEmail}`;
+  return topic ? `${base}?subject=${encodeURIComponent(`[${topic}] `)}` : base;
+}
+
 export const nav = [
   { href: "/meridian", label: "Meridian" },
   { href: "/store", label: "Store" },

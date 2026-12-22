@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { Section } from "@/components/Section";
-import { site } from "@/lib/site";
+import { mailto, site } from "@/lib/site";
 import p from "@/styles/pages.module.css";
 
 export const metadata: Metadata = {
@@ -25,7 +25,7 @@ export default function ContactPage() {
               needs to be fixed.
             </p>
             <div className={p.ctas}>
-              <a href={`mailto:${site.contactEmail}`} className="btn btnPrimary">
+              <a href={mailto()} className="btn btnPrimary">
                 Email {site.contactEmail}
               </a>
               <a href="#what-to-send" className="btn">
@@ -39,19 +39,27 @@ export default function ContactPage() {
             <div className={p.facts}>
               <div className={p.fact}>
                 <span className={p.factLabel}>Project</span>
-                <span className={p.factValue}>[Project] …</span>
+                <a className={p.factLink} href={mailto("Project")}>
+                  [Project] …
+                </a>
               </div>
               <div className={p.fact}>
                 <span className={p.factLabel}>Store support</span>
-                <span className={p.factValue}>[Store] …</span>
+                <a className={p.factLink} href={mailto("Store")}>
+                  [Store] …
+                </a>
               </div>
               <div className={p.fact}>
                 <span className={p.factLabel}>Meridian</span>
-                <span className={p.factValue}>[Meridian] …</span>
+                <a className={p.factLink} href={mailto("Meridian")}>
+                  [Meridian] …
+                </a>
               </div>
               <div className={p.fact}>
                 <span className={p.factLabel}>Press</span>
-                <span className={p.factValue}>[Press] …</span>
+                <a className={p.factLink} href={mailto("Press")}>
+                  [Press] …
+                </a>
               </div>
               <div className={p.fact}>
                 <span className={p.factLabel}>Reply</span>
@@ -59,7 +67,8 @@ export default function ContactPage() {
               </div>
             </div>
             <p className={p.asideNote}>
-              Put the reason in the subject line. It routes faster and it survives being forwarded.
+              Each link starts an email with the reason in the subject line. No mail app? Write to{" "}
+              <a href={mailto()}>{site.contactEmail}</a>.
             </p>
           </aside>
         </div>
@@ -90,7 +99,7 @@ export default function ContactPage() {
           <div className={p.panel}>
             <h3 className={p.panelTitle}>Direct address</h3>
             <p className={p.panelText}>
-              <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+              <a href={mailto()}>{site.contactEmail}</a>
             </p>
             <p className={p.panelText}>
               For store support, include the order number once the store opens. For Meridian

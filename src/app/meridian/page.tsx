@@ -131,11 +131,11 @@ export default function MeridianPage() {
               trades our capital, not anyone else&apos;s.
             </p>
             <div className={p.ctas}>
-              <Link href="#waitlist" className="btn btnPrimary">
-                Join the waitlist
-              </Link>
-              <Link href="#board" className="btn">
+              <Link href="#board" className="btn btnPrimary">
                 See the board
+              </Link>
+              <Link href="/contact" className="btn">
+                Ask a question
               </Link>
             </div>
           </div>
@@ -313,8 +313,8 @@ export default function MeridianPage() {
         id="waitlist"
         index="07"
         name="WAITLIST"
-        title="Be first when Meridian opens."
-        lede="One field when it is ready. For now the signup route is still being connected, so nothing is collected and nothing is promised."
+        title="The waitlist is not open yet."
+        lede="When it opens it will carry launch news and occasional build notes. Meridian is not offered to customers, and joining the list will not change that."
       >
         <WaitlistCapture />
       </Section>
