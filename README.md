@@ -107,10 +107,10 @@ robots tag and the sitemap are both built from `indexed`, so they cannot disagre
 
 | In search | Kept out (`noindex`, not in the sitemap) |
 |---|---|
-| `/`, `/store`, `/software`, `/about`, `/contact` | `/meridian` until sign-off, `/legal` while the documents are drafts, `/waitlist/confirm` |
+| `/`, `/meridian` (pre-launch teaser), `/store`, `/software`, `/about`, `/contact` | `/legal` while the documents are drafts, `/waitlist/confirm` |
 
-`/legal` tells readers that Meridian is not indexed until sign-off, so change that row in the same
-commit as Meridian's flag. `robots.txt` blocks nothing: a crawler has to fetch a page to see its
+`/legal` tells readers whether Meridian is indexed, so change that row in the same commit as
+Meridian's flag. `robots.txt` blocks nothing: a crawler has to fetch a page to see its
 `noindex`.
 
 Preview images are committed in `public/og/`. They repeat the page's kicker and heading; after

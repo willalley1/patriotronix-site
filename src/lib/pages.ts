@@ -38,9 +38,9 @@ export const pages = {
     title: "Meridian",
     description:
       "Meridian is Patriotronix's own multi-venue trading system: a fixed pipeline, hard risk gates and a trace of every decision. Pre-launch, paper trading, no performance figures.",
-    // Stays out of search until counsel signs off; /legal says so. On sign-off,
-    // change this and the "Meridian page" row on /legal together.
-    indexed: false,
+    // Listed in search as a pre-launch teaser (owner's decision). /legal states
+    // this, so change its "Meridian page" row together with this flag.
+    indexed: true,
     kicker: "MERIDIAN / PRE-LAUNCH",
     heading: "A trading system built to be inspected, not pitched.",
     image: "meridian.png",
