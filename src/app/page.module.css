@@ -97,7 +97,7 @@
   font-size: 9px;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--color-silk-dim);
+  color: var(--color-muted);
 }
 
 .boardHead {
@@ -350,7 +350,7 @@
   font-family: var(--font-family-mono);
   font-size: 9px;
   letter-spacing: 0.14em;
-  color: var(--color-silk-dim);
+  color: var(--color-muted);
 }
 
 .shelfNotice {
@@ -384,7 +384,7 @@
   font-size: 10px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-silk-dim);
+  color: var(--color-muted);
 }
 
 .noticeList li {
@@ -489,7 +489,7 @@
   font-family: var(--font-family-mono);
   font-size: 10.5px;
   letter-spacing: 0.04em;
-  color: var(--color-silk-dim);
+  color: var(--color-muted);
 }
 
 @media (max-width: 1000px) {

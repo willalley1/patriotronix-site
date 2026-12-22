@@ -233,7 +233,7 @@
   font-family: var(--font-family-mono);
   font-size: 10px;
   letter-spacing: 0.14em;
-  color: var(--color-silk-dim);
+  color: var(--color-muted);
 }
 
 .spark {
