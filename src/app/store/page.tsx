@@ -45,12 +45,12 @@ export default function StorePage() {
               that matter.
             </p>
             <div className={p.ctas}>
-              <Link href="/#waitlist" className="btn btnPrimary">
-                Get the opening notice
+              <Link href="/contact" className="btn btnPrimary">
+                Ask about a part
               </Link>
-              <Link href="/contact" className="btn">
-                Ask about stock
-              </Link>
+              <a href="#collections" className="btn">
+                See the collections
+              </a>
             </div>
           </div>
 
@@ -87,6 +87,7 @@ export default function StorePage() {
       </header>
 
       <Section
+        id="collections"
         index="01"
         name="COLLECTIONS"
         title="Six shelves, deliberately narrow."

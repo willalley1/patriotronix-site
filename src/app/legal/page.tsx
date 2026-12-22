@@ -85,8 +85,7 @@ export default function LegalPage() {
               </div>
             </div>
             <p className={p.asideNote}>
-              Placeholder copy on the marketing pages is labelled. Legal text is different: it
-              ships only when counsel has signed it off.
+              Legal text ships only when counsel has signed it off.
             </p>
           </aside>
         </div>

@@ -80,8 +80,8 @@ export function Header() {
         </nav>
 
         <div className={styles.actions}>
-          <Link href="/#waitlist" className={`btn ${styles.cta}`}>
-            Join the waitlist
+          <Link href="/contact" className={`btn ${styles.cta}`}>
+            Start a project
           </Link>
           <button
             ref={menuRef}
@@ -141,11 +141,11 @@ export function Header() {
 
             <div className={styles.panelFoot}>
               <Link
-                href="/#waitlist"
+                href="/contact"
                 className="btn btnPrimary"
                 onClick={() => setOpen(false)}
               >
-                Join the waitlist
+                Start a project
               </Link>
               <p className={styles.panelNote}>Meridian is pre-launch. The store opens soon.</p>
             </div>

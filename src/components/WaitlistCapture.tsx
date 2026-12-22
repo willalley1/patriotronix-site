@@ -31,8 +31,8 @@ export function WaitlistCapture() {
           connected. When they are live this panel becomes one field, a consent box and a send
           button — not before.
         </p>
-        <Link href="/meridian" className={styles.link}>
-          What Meridian is →
+        <Link href="/contact" className={styles.link}>
+          Ask about Meridian →
         </Link>
       </div>
     </div>

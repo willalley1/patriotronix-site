@@ -2,7 +2,6 @@ import Link from "next/link";
 
 import { MeridianStrip } from "@/components/MeridianStrip";
 import { Section } from "@/components/Section";
-import { WaitlistCapture } from "@/components/WaitlistCapture";
 import { collections } from "@/lib/site";
 
 import styles from "./page.module.css";
@@ -70,21 +69,6 @@ const services = [
   {
     title: "Tools & utilities",
     text: "CLI tooling, converters, licence servers, desktop utilities.",
-  },
-] as const;
-
-const proofSlots = [
-  {
-    label: "Years building systems",
-    text: "Exact figure and phrasing pending the owner’s approval.",
-  },
-  {
-    label: "The stack we run",
-    text: "The hardware and software we own, stated plainly, no benchmarks.",
-  },
-  {
-    label: "What we have shipped",
-    text: "Problem, approach and stack — no client names without permission.",
   },
 ] as const;
 
@@ -159,11 +143,11 @@ export default function HomePage() {
             </p>
 
             <div className={styles.ctas}>
-              <Link href="/meridian" className="btn btnPrimary">
-                Explore Meridian
+              <Link href="/contact" className="btn btnPrimary">
+                Start a project
               </Link>
-              <Link href="/store" className="btn">
-                Browse the store
+              <Link href="/meridian" className="btn">
+                Explore Meridian
               </Link>
             </div>
 
@@ -296,34 +280,20 @@ export default function HomePage() {
       </Section>
 
       <Section
+        id="contact"
         index="05"
-        name="PROOF"
-        title="Proof, or nothing."
-        lede="Every claim on this site has to be verifiable or visibly labelled. This section is waiting on the owner’s approval, so it says exactly that."
+        name="CONTACT"
+        title="Have something that has to work?"
+        lede="Software projects are open now. A useful first message is short: what the system does, what is failing, and when it needs to be fixed."
       >
-        <div className={styles.proofGrid}>
-          {proofSlots.map((slot) => (
-            <div key={slot.label} className={styles.proofSlot}>
-              <span className={styles.proofChip}>PLACEHOLDER COPY</span>
-              <h3 className={styles.proofLabel}>{slot.label}</h3>
-              <p className={styles.proofText}>{slot.text}</p>
-            </div>
-          ))}
+        <div className={styles.ctas}>
+          <Link href="/contact" className="btn btnPrimary">
+            Start a project
+          </Link>
+          <Link href="/software" className="btn">
+            See the services
+          </Link>
         </div>
-        <p className={styles.proofNote}>
-          No logos we do not have permission to use. No invented testimonials. No numbers without
-          a source.
-        </p>
-      </Section>
-
-      <Section
-        id="waitlist"
-        index="06"
-        name="CAPTURE"
-        title="Be first when Meridian opens."
-        lede="One field when it is ready. For now the signup route is still being connected, so nothing is collected and nothing is promised."
-      >
-        <WaitlistCapture />
       </Section>
     </>
   );
