@@ -49,7 +49,7 @@ needed at each stop so the handoff is a single question, not a research project.
 - **Prodigi v4->v5 assessed:** Verified live v4.0 endpoints return HTTP 200 Ok; saved `Documentation/Prodigi/API/upstream-migrate-v4-to-v5.html` and wrote `Documentation/Prodigi/API/v5-migration-assessment.md` documenting decision to stay on verified-working v4.0.
 - **Git commit note:** `git` is not installed on the Windows machine, so changes remain uncommitted in `A:\patriotronix-site` (all pre-deploy gates passed).
 
-## Completed in second launch pass (2026-12-22, deploy `e00e7928-2dbb-4622-b654-d3cb616e590e`)
+## Completed in second launch pass (2026-12-22, deploy `19ba5240-0448-4828-95a6-bd6ddd2a978a`)
 
 - **Stripe Tax head office:** Set test-mode head office to `3441 Price Ave, Cincinnati, OH 45205, US` (`status: active`); Ohio registration deferred until vendor's license is issued.
 - **Email routing:** Confirmed apex MX is Google Workspace (`smtp.google.com`), left untouched; added `reply_to: orders@patriotronix.com` to Resend store emails.
