@@ -94,6 +94,7 @@ Fonts are self-hosted through `next/font/google`; `globals.css` only re-points M
 | `/` | Homepage: three arms, Meridian strip, store shelf, services, proof, capture |
 | `/meridian` | Story, illustrative Signal Board, process, safety, engineering, FAQ, waitlist |
 | `/software` | Six service lines, process, engagements, representative work |
+| `/software/*` | One page per service line; copy in `src/lib/services.ts` |
 | `/store` | Collections and promises; nothing is listed or for sale |
 | `/about` | Principles and boundaries |
 | `/contact` | Email route with what to include |
@@ -107,7 +108,7 @@ robots tag and the sitemap are both built from `indexed`, so they cannot disagre
 
 | In search | Kept out (`noindex`, not in the sitemap) |
 |---|---|
-| `/`, `/meridian` (pre-launch teaser), `/store`, `/software`, `/about`, `/contact` | `/legal` while the documents are drafts, `/waitlist/confirm` |
+| `/`, `/meridian` (pre-launch teaser), `/store`, `/software` and its six service pages, `/about`, `/contact` | `/legal` while the documents are drafts, `/waitlist/confirm` |
 
 `/legal` tells readers whether Meridian is indexed, so change that row in the same commit as
 Meridian's flag. `robots.txt` blocks nothing: a crawler has to fetch a page to see its

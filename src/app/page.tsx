@@ -1,9 +1,11 @@
 import Link from "next/link";
 
+import { JsonLd } from "@/components/JsonLd";
 import { MeridianStrip } from "@/components/MeridianStrip";
 import { Section } from "@/components/Section";
 import { WaitlistCapture } from "@/components/WaitlistCapture";
 import { pageMetadata } from "@/lib/metadata";
+import { serviceKeys, servicePath } from "@/lib/services";
 import { collections, site } from "@/lib/site";
 
 import styles from "./page.module.css";
@@ -170,12 +172,7 @@ function HeroBoard() {
 export default function HomePage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={structuredData} />
       <header className={styles.hero}>
         <div className={`container ${styles.heroInner}`}>
           <div className={styles.heroCopy}>
@@ -314,7 +311,11 @@ export default function HomePage() {
               <span className={styles.serviceIndex}>
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <h3 className={styles.serviceTitle}>{service.title}</h3>
+              <h3 className={styles.serviceTitle}>
+                <Link href={servicePath(serviceKeys[index]!)} className={styles.serviceLink}>
+                  {service.title}
+                </Link>
+              </h3>
               <p className={styles.serviceText}>{service.text}</p>
             </article>
           ))}
