@@ -42,6 +42,8 @@ function placeholders(count: number): string {
   return Array.from({ length: count }, () => "?").join(", ");
 }
 
+const D1_BIND_CHUNK = 80;
+
 export async function getBundleComponentsMap(
   db: D1Database,
   bundleVariantIds: string[],
@@ -51,21 +53,24 @@ export async function getBundleComponentsMap(
   if (ids.length === 0) {
     return map;
   }
-  const rows = await allRows<BundleComponent>(
-    db
-      .prepare(
-        `SELECT bi.bundle_variant_id, bi.component_variant_id, bi.qty,
-                v.stock AS component_stock, v.active AS component_active
-         FROM bundle_items bi
-         JOIN variants v ON v.id = bi.component_variant_id
-         WHERE bi.bundle_variant_id IN (${placeholders(ids.length)})`,
-      )
-      .bind(...ids),
-  );
-  for (const row of rows) {
-    const list = map.get(row.bundle_variant_id) ?? [];
-    list.push(row);
-    map.set(row.bundle_variant_id, list);
+  for (let i = 0; i < ids.length; i += D1_BIND_CHUNK) {
+    const chunk = ids.slice(i, i + D1_BIND_CHUNK);
+    const rows = await allRows<BundleComponent>(
+      db
+        .prepare(
+          `SELECT bi.bundle_variant_id, bi.component_variant_id, bi.qty,
+                  v.stock AS component_stock, v.active AS component_active
+           FROM bundle_items bi
+           JOIN variants v ON v.id = bi.component_variant_id
+           WHERE bi.bundle_variant_id IN (${placeholders(chunk.length)})`,
+        )
+        .bind(...chunk),
+    );
+    for (const row of rows) {
+      const list = map.get(row.bundle_variant_id) ?? [];
+      list.push(row);
+      map.set(row.bundle_variant_id, list);
+    }
   }
   return map;
 }
