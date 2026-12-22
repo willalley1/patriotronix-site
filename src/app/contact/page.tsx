@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 
+import ContactForm from "@/components/ContactForm";
 import { Section } from "@/components/Section";
+import { isContactFormEnabled } from "@/lib/meridian-forms";
+import { meridianApiOrigin } from "@/lib/meridian";
 import { site } from "@/lib/site";
 import p from "@/styles/pages.module.css";
 
@@ -12,6 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
+  const formEnabled = isContactFormEnabled();
   return (
     <>
       <header className={p.hero}>
@@ -68,24 +72,39 @@ export default function ContactPage() {
       <Section
         id="what-to-send"
         index="01"
-        name="BY EMAIL"
-        title="Email is the working route today."
-        lede="The in-page contact form is still being connected to Meridian's endpoint, including the Turnstile check. Until that lands, this is the honest path — and it reaches the same inbox."
+        name={formEnabled ? "CONTACT" : "BY EMAIL"}
+        title={formEnabled ? "Send a message." : "Email is the working route today."}
+        lede={
+          formEnabled
+            ? "Use the form below or email directly. The form posts to Meridian's edge Worker with a Turnstile check and a rate limit."
+            : "The in-page contact form is still being connected to Meridian's endpoint, including the Turnstile check. Until that lands, this is the honest path — and it reaches the same inbox."
+        }
       >
         <div className={p.grid2}>
-          <div className={p.panel}>
-            <h3 className={p.panelTitle}>What to include</h3>
-            <ul className={p.list}>
-              <li>What the system does, in one paragraph.</li>
-              <li>What is broken or missing, and what &ldquo;fixed&rdquo; looks like.</li>
-              <li>Systems and people already involved.</li>
-              <li>Deadline, budget band and any compliance constraints.</li>
-            </ul>
-            <p className={p.note}>
-              Never send credentials or customer data in a first email. We will ask for what is
-              needed, through a channel you choose.
-            </p>
-          </div>
+          {formEnabled ? (
+            <div className={p.panel}>
+              <h3 className={p.panelTitle}>Contact form</h3>
+              <ContactForm
+                apiOrigin={meridianApiOrigin()}
+                siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? ""}
+              />
+            </div>
+          ) : (
+            <div className={p.panel}>
+              <h3 className={p.panelTitle}>What to include</h3>
+              <ul className={p.list}>
+                <li>What the system does, in one paragraph.</li>
+                <li>What is broken or missing, and what &ldquo;fixed&rdquo; looks like.</li>
+                <li>Systems and people already involved.</li>
+                <li>Deadline, budget band and any compliance constraints.</li>
+              </ul>
+              <p className={p.note}>
+                The contact form stays closed until Meridian's endpoint, CORS for this origin and
+                the Turnstile check are live. Never send credentials or customer data in a first
+                email. We will ask for what is needed, through a channel you choose.
+              </p>
+            </div>
+          )}
 
           <div className={p.panel}>
             <h3 className={p.panelTitle}>Direct address</h3>
@@ -93,8 +112,9 @@ export default function ContactPage() {
               <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
             </p>
             <p className={p.panelText}>
-              For store support, include the order number once the store opens. For Meridian
-              questions, note that Meridian is not offered to customers and is not financial advice.
+              For store support, include the order number from your order confirmation when you
+              have one. For Meridian questions, note that Meridian is not offered to customers and
+              is not financial advice.
             </p>
             <p className={p.note}>
               Contact submissions will be stored by Meridian&apos;s edge Worker and kept for 24

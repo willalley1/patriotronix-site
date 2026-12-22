@@ -1,50 +1,25 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { connection } from "next/server";
 
 import { MeridianStrip } from "@/components/MeridianStrip";
 import { Section } from "@/components/Section";
+import { ProductCard } from "@/components/store/ProductCard";
 import { WaitlistCapture } from "@/components/WaitlistCapture";
-import { collections } from "@/lib/site";
+import {
+  countActiveProducts,
+  listActiveProducts,
+  listCollectionsWithCounts,
+} from "@/lib/store/catalog";
+import { getDb } from "@/lib/store/db";
+import { isWaitlistEnabled } from "@/lib/meridian-forms";
 
 import styles from "./page.module.css";
+import storeStyles from "@/components/store/store.module.css";
 
-const arms = [
-  {
-    href: "/meridian",
-    name: "MERIDIAN",
-    chip: "PRE-LAUNCH",
-    title: "A multi-venue trading system, built to be inspected.",
-    points: [
-      "Kalshi and Coinbase US perpetuals",
-      "Rules, not discretion — every decision leaves a trace",
-      "Public records only once live, at least 30 minutes delayed",
-    ],
-    link: "Inside Meridian",
-  },
-  {
-    href: "/store",
-    name: "STORE",
-    chip: "OPENS SOON",
-    title: "Parts we actually put on boards.",
-    points: [
-      "Six curated collections, fifteen SKUs at launch",
-      "Real stock counts, datasheets linked",
-      "Ships from the United States, 30-day returns",
-    ],
-    link: "See the shelf",
-  },
-  {
-    href: "/software",
-    name: "SOFTWARE",
-    chip: "PROJECT ENQUIRIES",
-    title: "Systems that have to work when nobody is watching.",
-    points: [
-      "Rust and C++ systems, APIs, web applications",
-      "Embedded and ESP32 firmware",
-      "AI automation, dashboards and data tooling",
-    ],
-    link: "See the services",
-  },
-] as const;
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 const services = [
   {
@@ -142,7 +117,55 @@ function HeroBoard() {
   );
 }
 
-export default function HomePage() {
+export default async function HomePage() {
+  await connection();
+  const db = await getDb();
+  const [collections, shelfProducts, totalActive] = await Promise.all([
+    listCollectionsWithCounts(db),
+    listActiveProducts(db, 3),
+    countActiveProducts(db),
+  ]);
+  const waitlistOpen = isWaitlistEnabled();
+
+  const arms = [
+    {
+      href: "/meridian",
+      name: "MERIDIAN",
+      chip: "PRE-LAUNCH",
+      title: "A multi-venue trading system, built to be inspected.",
+      points: [
+        "Kalshi and Coinbase US perpetuals",
+        "Rules, not discretion — every decision leaves a trace",
+        "Public records only once live, at least 30 minutes delayed",
+      ],
+      link: "Inside Meridian",
+    },
+    {
+      href: "/store",
+      name: "STORE",
+      chip: totalActive > 0 ? "STOCK LISTED" : "NO STOCK LISTED",
+      title: "Parts we actually put on boards.",
+      points: [
+        "Curated collections with live product counts",
+        "Stock counts from the inventory register",
+        "Datasheets linked where supplied",
+      ],
+      link: totalActive > 0 ? "See the shelf" : "Check the shelf",
+    },
+    {
+      href: "/software",
+      name: "SOFTWARE",
+      chip: "PROJECT ENQUIRIES",
+      title: "Systems that have to work when nobody is watching.",
+      points: [
+        "Rust and C++ systems, APIs, web applications",
+        "Embedded and ESP32 firmware",
+        "AI automation, dashboards and data tooling",
+      ],
+      link: "See the services",
+    },
+  ];
+
   return (
     <>
       <header className={styles.hero}>
@@ -174,7 +197,9 @@ export default function HomePage() {
               </div>
               <div>
                 <dt className={styles.metaLabel}>STORE</dt>
-                <dd className={styles.metaValue}>Opening soon</dd>
+                <dd className={styles.metaValue}>
+                  {totalActive > 0 ? `${totalActive} listed` : "No stock listed"}
+                </dd>
               </div>
               <div>
                 <dt className={styles.metaLabel}>SOFTWARE</dt>
@@ -235,40 +260,76 @@ export default function HomePage() {
         lede="A curated shop, not a catalogue dump: dev boards, sensors, PC parts, power, audio and the tools we reach for. Real stock counts and datasheets, or no listing."
       >
         <div className={styles.shelf}>
-          <ul className={styles.collectionList}>
-            {collections.map((collection, index) => (
-              <li key={collection.name} className={styles.collection}>
-                <span className={styles.collectionIndex}>
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span>
-                  <span className={styles.collectionName}>{collection.name}</span>
-                  <span className={styles.collectionNote}>{collection.note}</span>
-                </span>
-                <span className={styles.pending}>SOON</span>
-              </li>
-            ))}
-          </ul>
+          {collections.length > 0 ? (
+            <ul className={styles.collectionList}>
+              {collections.map((collection, index) => (
+                <li key={collection.id} className={styles.collection}>
+                  <span className={styles.collectionIndex}>
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span>
+                    <Link href={`/store/collections/${collection.handle}`}>
+                      <span className={styles.collectionName}>{collection.title}</span>
+                      {collection.description.trim() ? (
+                        <span className={styles.collectionNote}>{collection.description}</span>
+                      ) : null}
+                    </Link>
+                  </span>
+                  <span className={styles.pending}>
+                    {collection.product_count} listed
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <div className={styles.shelfNotice}>
+              <div>
+                <span className="chip">NO COLLECTIONS YET</span>
+                <h3 className={styles.noticeTitle}>The shelf has no categories yet.</h3>
+                <p className={styles.noticeText}>
+                  Collections appear here when they are created in the store admin. Nothing is
+                  invented to fill the space.
+                </p>
+              </div>
+            </div>
+          )}
 
           <div className={styles.shelfNotice}>
             <div>
-              <span className="chip">STORE OPENS SOON</span>
-              <h3 className={styles.noticeTitle}>No stock has been listed yet.</h3>
+              <span className="chip">
+                {totalActive > 0 ? `${totalActive} LISTED` : "NO STOCK LISTED"}
+              </span>
+              <h3 className={styles.noticeTitle}>
+                {totalActive > 0 ? "Stock is on the shelf." : "No stock has been listed yet."}
+              </h3>
               <p className={styles.noticeText}>
-                Checkout stays closed until there is real inventory in hand and a shipping time we
-                can hit. Until then the shelf shows the collections, not invented products.
+                {totalActive > 0
+                  ? "Active products below come from the live store database. Prices, stock counts and checkout state are shown as recorded."
+                  : "Checkout stays closed until real inventory is in hand and payments and shipping rates are configured. Until then the shelf shows the collections, not invented products."}
               </p>
             </div>
             <ul className={styles.noticeList}>
               <li>Real stock counts</li>
-              <li>Datasheets linked</li>
-              <li>30-day returns</li>
+              <li>Datasheets when supplied</li>
+              <li>Shipping shown at checkout</li>
             </ul>
             <Link href="/store" className={styles.noticeLink}>
-              See the shelf <span aria-hidden="true">→</span>
+              {totalActive > 0 ? "See the shelf" : "Check the shelf"}{" "}
+              <span aria-hidden="true">→</span>
             </Link>
           </div>
         </div>
+
+        {shelfProducts.length > 0 ? (
+          <div className={styles.shelfProductsBlock}>
+            <h3 className={styles.shelfProductsTitle}>Featured stock</h3>
+            <div className={`${storeStyles.productGrid} ${styles.shelfProductsGrid}`}>
+              {shelfProducts.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          </div>
+        ) : null}
       </Section>
 
       <Section
@@ -321,7 +382,11 @@ export default function HomePage() {
         index="06"
         name="CAPTURE"
         title="Be first when Meridian opens."
-        lede="One field when it is ready. For now the signup route is still being connected, so nothing is collected and nothing is promised."
+        lede={
+          waitlistOpen
+            ? "One field and a consent box. Double opt-in, unsubscribe in one click, and no performance marketing."
+            : "One field when it is ready. For now the signup route is still being connected, so nothing is collected and nothing is promised."
+        }
       >
         <WaitlistCapture />
       </Section>
