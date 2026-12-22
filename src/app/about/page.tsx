@@ -1,16 +1,11 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { Section } from "@/components/Section";
+import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 import p from "@/styles/pages.module.css";
 
-export const metadata: Metadata = {
-  title: "About",
-  description:
-    "Patriotronix builds its own trading systems, sells the parts it uses, and takes on software work where reliability is the feature.",
-  alternates: { canonical: "/about" },
-};
+export const metadata = pageMetadata("about");
 
 const principles = [
   {

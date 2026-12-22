@@ -1,15 +1,9 @@
-import type { Metadata } from "next";
-
 import { Section } from "@/components/Section";
+import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 import p from "@/styles/pages.module.css";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description:
-    "Project enquiries, store support, Meridian questions and press. Replies within two business days.",
-  alternates: { canonical: "/contact" },
-};
+export const metadata = pageMetadata("contact");
 
 export default function ContactPage() {
   return (

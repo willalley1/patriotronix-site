@@ -1,16 +1,11 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { Section } from "@/components/Section";
+import { pageMetadata } from "@/lib/metadata";
 import { collections } from "@/lib/site";
 import p from "@/styles/pages.module.css";
 
-export const metadata: Metadata = {
-  title: "Store",
-  description:
-    "A curated electronics shop: dev boards, sensors, PC parts, smart home, audio, robotics, tools. Real stock counts and datasheets, or no listing.",
-  alternates: { canonical: "/store" },
-};
+export const metadata = pageMetadata("store");
 
 const promises = [
   {

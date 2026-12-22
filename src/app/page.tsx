@@ -3,9 +3,34 @@ import Link from "next/link";
 import { MeridianStrip } from "@/components/MeridianStrip";
 import { Section } from "@/components/Section";
 import { WaitlistCapture } from "@/components/WaitlistCapture";
-import { collections } from "@/lib/site";
+import { pageMetadata } from "@/lib/metadata";
+import { collections, site } from "@/lib/site";
 
 import styles from "./page.module.css";
+
+export const metadata = pageMetadata("home");
+
+/** Only facts already on the site: no address, founding date or ratings. */
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${site.url}/#organization`,
+      name: site.name,
+      url: `${site.url}/`,
+      description: site.positioning,
+      email: site.contactEmail,
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      name: site.name,
+      url: `${site.url}/`,
+      publisher: { "@id": `${site.url}/#organization` },
+    },
+  ],
+};
 
 const arms = [
   {
@@ -145,6 +170,12 @@ function HeroBoard() {
 export default function HomePage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+        }}
+      />
       <header className={styles.hero}>
         <div className={`container ${styles.heroInner}`}>
           <div className={styles.heroCopy}>
