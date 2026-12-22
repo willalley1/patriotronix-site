@@ -12,13 +12,14 @@ import { getEnv } from "@/lib/store/env";
 import { formatCents } from "@/lib/store/money";
 import { readSettings } from "@/lib/store/settings";
 import { stripeConfigured } from "@/lib/store/stripe";
+import { storeUrl } from "@/lib/store/urls";
 import p from "@/styles/pages.module.css";
 
 export const metadata: Metadata = {
   title: "Cart",
   description: "Your Patriotronix store cart.",
   robots: { index: false, follow: false },
-  alternates: { canonical: "/store/cart" },
+  alternates: { canonical: storeUrl("/store/cart") },
 };
 
 type CartSearchParams = {

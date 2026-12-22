@@ -21,6 +21,7 @@ import {
   listVisibleCollectionsInDepartment,
 } from "@/lib/store/departments";
 import { centsToInput, parsePriceToCents } from "@/lib/store/money";
+import { storeUrl } from "@/lib/store/urls";
 import p from "@/styles/pages.module.css";
 
 /**
@@ -29,9 +30,7 @@ import p from "@/styles/pages.module.css";
  *   /store/{department}/{collection}     (primary)
  *   /store/departments/{department}      (alias, same page)
  *   /store/departments/{department}/{collection} (alias, same page)
- * Canonicals stay on the primary, host-agnostic paths. Agent C owns the
- * store-host rewrite and the absolute canonical origin — nothing here points
- * at workers.dev.
+ * Canonicals are the primary paths on the store host (src/lib/store/urls.ts).
  */
 
 export async function departmentMetadata(departmentHandle: string): Promise<Metadata> {
@@ -41,7 +40,7 @@ export async function departmentMetadata(departmentHandle: string): Promise<Meta
     if (!department) {
       return { title: "Department not found" };
     }
-    const canonical = departmentPath(department.handle);
+    const canonical = storeUrl(departmentPath(department.handle));
     return {
       title: department.title,
       description: department.description.trim() || undefined,
@@ -82,7 +81,7 @@ export async function departmentCollectionMetadata(
       return { title: "Collection not found" };
     }
     const { department, collection } = resolved;
-    const canonical = departmentCollectionPath(department.handle, collection.handle);
+    const canonical = storeUrl(departmentCollectionPath(department.handle, collection.handle));
     return {
       title: collection.title,
       description: collection.description.trim() || undefined,

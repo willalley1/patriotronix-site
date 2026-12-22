@@ -17,7 +17,9 @@ import {
   listVisibleCollectionsInDepartment,
   listVisibleDepartments,
   parseAllowedStates,
+  resolveCollectionDepartment,
 } from "./departments";
+import { storeUrl } from "./urls";
 import {
   countActiveProducts,
   listActiveProducts,
@@ -184,6 +186,34 @@ describe("show only what can be bought", () => {
     ).toBeNull();
     // Unknown department 404s too.
     expect(await getVisibleDepartmentByHandle(test.db, "no-such-department")).toBeNull();
+  });
+});
+
+describe("collection alias visibility", () => {
+  it("hides a collection until its department is visible, and lists none of its siblings", async () => {
+    const test = createTestD1();
+    current = test;
+    seedProduct(test.raw, { id: "p1", collectionId: "col_pc" });
+    setDepartmentStatus(test.raw, "dept_electronics", "active");
+
+    const armor = await getCollectionByHandle(test.db, "armor-helmets");
+    const pc = await getCollectionByHandle(test.db, "pc-components");
+    expect(await resolveCollectionDepartment(test.db, armor!)).toEqual({
+      hidden: true,
+      department: null,
+    });
+    const shown = await resolveCollectionDepartment(test.db, pc!);
+    expect(shown.hidden).toBe(false);
+    expect(shown.department?.handle).toBe("electronics");
+    expect(await resolveCollectionDepartment(test.db, { department_id: null })).toEqual({
+      hidden: false,
+      department: null,
+    });
+  });
+
+  it("puts canonicals at the store host root", () => {
+    expect(storeUrl("/store")).toBe("https://store.patriotronix.com/");
+    expect(storeUrl("/store/arts/pcb-art")).toBe("https://store.patriotronix.com/arts/pcb-art");
   });
 });
 

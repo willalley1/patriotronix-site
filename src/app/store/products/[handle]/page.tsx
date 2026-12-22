@@ -16,6 +16,7 @@ import { getProductByHandle, mediaUrl, parseSpecs } from "@/lib/store/catalog";
 import { getDb } from "@/lib/store/db";
 import { departmentPath, getDepartmentById, getVisibleDepartmentByHandle } from "@/lib/store/departments";
 import { formatCents } from "@/lib/store/money";
+import { storeUrl } from "@/lib/store/urls";
 import p from "@/styles/pages.module.css";
 
 type ProductPageProps = {
@@ -48,11 +49,11 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
     return {
       title: product.title,
       description,
-      alternates: { canonical: `/store/products/${product.handle}` },
+      alternates: { canonical: storeUrl(`/store/products/${product.handle}`) },
       openGraph: {
         title: product.title,
         description,
-        url: `/store/products/${product.handle}`,
+        url: storeUrl(`/store/products/${product.handle}`),
         images,
       },
       twitter: {

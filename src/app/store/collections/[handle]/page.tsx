@@ -8,14 +8,19 @@ import styles from "@/components/store/store.module.css";
 import {
   COLLECTION_PAGE_SIZE,
   COLLECTION_SORTS,
-  listCollections,
+  listCollectionsWithCounts,
   parseCollectionSort,
   queryCollectionProducts,
   type CollectionSort,
 } from "@/lib/store/catalog";
 import { getDb } from "@/lib/store/db";
-import { departmentPath, getDepartmentById, getVisibleDepartmentByHandle } from "@/lib/store/departments";
+import {
+  departmentCollectionPath,
+  departmentPath,
+  resolveCollectionDepartment,
+} from "@/lib/store/departments";
 import { centsToInput, parsePriceToCents } from "@/lib/store/money";
+import { storeUrl } from "@/lib/store/urls";
 import p from "@/styles/pages.module.css";
 
 type CollectionPageProps = {
@@ -39,14 +44,24 @@ export async function generateMetadata({ params }: CollectionPageProps): Promise
     if (!collection) {
       return { title: "Collection not found" };
     }
+    const { hidden, department } = await resolveCollectionDepartment(db, collection);
+    if (hidden) {
+      return { title: "Collection not found" };
+    }
+    // The department path is the primary URL; this route is the older alias.
+    const canonical = storeUrl(
+      department
+        ? departmentCollectionPath(department.handle, collection.handle)
+        : `/store/collections/${collection.handle}`,
+    );
     return {
       title: collection.title,
       description: collection.description.trim() || undefined,
-      alternates: { canonical: `/store/collections/${collection.handle}` },
+      alternates: { canonical },
       openGraph: {
         title: `${collection.title} · Patriotronix Store`,
         description: collection.description.trim() || undefined,
-        url: `/store/collections/${collection.handle}`,
+        url: canonical,
         images: [
           {
             url: "/opengraph-image",
@@ -134,7 +149,7 @@ export default async function CollectionPage({ params, searchParams }: Collectio
       page: requestedPage,
       perPage: COLLECTION_PAGE_SIZE,
     }),
-    listCollections(db),
+    listCollectionsWithCounts(db, { onlyVisibleDepartments: true }),
   ]);
 
   if (!result.collection) {
@@ -143,14 +158,15 @@ export default async function CollectionPage({ params, searchParams }: Collectio
   const { collection, products, total, page, pageCount, brands, priceFloorCents, priceCeilCents } =
     result;
 
-  // Link the department only when that department page would not 404. The
-  // legacy collection URL itself stays reachable either way (back-compat).
-  const collectionDepartment = collection.department_id
-    ? await getDepartmentById(db, collection.department_id)
-    : null;
-  const visibleDepartment = collectionDepartment
-    ? await getVisibleDepartmentByHandle(db, collectionDepartment.handle)
-    : null;
+  // A collection in a hidden or empty department 404s here too, so this alias
+  // cannot show a shelf its own department page refuses to show.
+  const { hidden, department: visibleDepartment } = await resolveCollectionDepartment(
+    db,
+    collection,
+  );
+  if (hidden) {
+    notFound();
+  }
 
   const state: FilterState = {
     brand,
