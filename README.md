@@ -234,7 +234,7 @@ Product JSON-LD with live variants and offers. The workspace preview hosts are n
 ### 2026-12-22 - Catalog activated (5 products, 3 departments), US shipping + $75 free threshold, legal owner facts applied (`patriotronix-site`)
 
 - **Date:** `2026-12-22`
-- **Live deploy version:** `e00e7928-2dbb-4622-b654-d3cb616e590e` (supersedes `c082a3f7-1c33-446b-9eeb-0b84f3ba2847`)
+- **Live deploy version:** `19ba5240-0448-4828-95a6-bd6ddd2a978a` (supersedes `c082a3f7-1c33-446b-9eeb-0b84f3ba2847`)
 - **Infra:** D1 `patriotronix-store` (5 active products, 3 active non-regulated departments: `apparel`, `arts`, `maker-lab`; 3 US flat-rate shipping tiers; `checkout_enabled = 0`; `from_email = Patriotronix Store <orders@store.patriotronix.com>`), R2 `patriotronix-media` (12 supplier product images uploaded), Stripe Tax test-mode head office set to `3441 Price Ave, Cincinnati, OH 45205, US` (no Ohio registration yet pending vendor's license).
 - **Secrets (names only, no values):** 18/18 Worker secrets on `patriotronix-site`; `TURNSTILE_SECRET_KEY` synced on `meridian-edge`.
 - **Build-time switches enabled:** `NEXT_PUBLIC_WAITLIST_ENABLED=on`, `NEXT_PUBLIC_CONTACT_FORM_ENABLED=on`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY=0x4AAAAAAG5896wUUGgYagBW`, `NEXT_PUBLIC_CF_ANALYTICS_TOKEN=557a6ba633754c3f855950a3aa959610`.
