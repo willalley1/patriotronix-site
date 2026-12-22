@@ -121,7 +121,7 @@ export default async function HomePage() {
   await connection();
   const db = await getDb();
   const [collections, shelfProducts, totalActive] = await Promise.all([
-    listCollectionsWithCounts(db),
+    listCollectionsWithCounts(db, { onlyVisibleDepartments: true }),
     listActiveProducts(db, 3),
     countActiveProducts(db),
   ]);

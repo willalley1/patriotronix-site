@@ -6,13 +6,14 @@ import { ProductCard } from "@/components/store/ProductCard";
 import styles from "@/components/store/store.module.css";
 import { getDb } from "@/lib/store/db";
 import { searchProducts } from "@/lib/store/catalog";
+import { storeUrl } from "@/lib/store/urls";
 import p from "@/styles/pages.module.css";
 
 export const metadata: Metadata = {
   title: "Search",
   description: "Search active Patriotronix store listings by title, brand or description.",
   robots: { index: false, follow: true },
-  alternates: { canonical: "/store/search" },
+  alternates: { canonical: storeUrl("/store/search") },
 };
 
 type SearchPageProps = {

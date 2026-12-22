@@ -13,6 +13,7 @@ import {
   listCollectionsWithCounts,
 } from "@/lib/store/catalog";
 import { departmentPath, listDepartments, listVisibleDepartments } from "@/lib/store/departments";
+import { storeUrl } from "@/lib/store/urls";
 import { readSettings } from "@/lib/store/settings";
 import { stripeConfigured } from "@/lib/store/stripe";
 import p from "@/styles/pages.module.css";
@@ -21,12 +22,12 @@ export const metadata: Metadata = {
   title: "Store",
   description:
     "Patriotronix store: electronics listed from live stock records, with prices and availability shown as recorded.",
-  alternates: { canonical: "/store" },
+  alternates: { canonical: storeUrl("/store") },
   openGraph: {
     title: "Patriotronix Store",
     description:
       "Electronics listed from live stock records, with prices and availability shown as recorded.",
-    url: "/store",
+    url: storeUrl("/store"),
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Patriotronix Store" }],
   },
   twitter: {
@@ -60,7 +61,7 @@ export default async function StorePage() {
   const env = await getEnv();
   const [collections, products, totalActive, settings, departments, allDepartments] =
     await Promise.all([
-      listCollectionsWithCounts(db),
+      listCollectionsWithCounts(db, { onlyVisibleDepartments: true }),
       listActiveProducts(db, 24),
       countActiveProducts(db),
       readSettings(db),
@@ -188,9 +189,9 @@ export default async function StorePage() {
       >
         {collections.length === 0 ? (
           <div className={styles.emptyState}>
-            <h3 className={styles.emptyTitle}>No collections have been created yet.</h3>
+            <h3 className={styles.emptyTitle}>No collections are listed yet.</h3>
             <p className={styles.emptyText}>
-              When collections are created, they will be listed here before any products are shown.
+              Collections are listed here once their department is listed and holds an active product.
             </p>
           </div>
         ) : (

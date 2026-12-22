@@ -8,7 +8,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
   try {
     const db = await getDb();
     const needle = q.toLowerCase();
-    const allCollections = await listCollectionsWithCounts(db);
+    const allCollections = await listCollectionsWithCounts(db, { onlyVisibleDepartments: true });
     const collections = allCollections
       .filter((collection) =>
         needle

@@ -176,6 +176,23 @@ export async function getDepartmentForCollection(
   return getDepartmentById(db, collection.department_id);
 }
 
+/**
+ * The visible department behind a collection. `hidden` is true when the
+ * collection belongs to a department whose own page would 404; a collection
+ * with no department is not hidden and has no department to link.
+ */
+export async function resolveCollectionDepartment(
+  db: D1Database,
+  collection: Pick<CollectionRow, "department_id">,
+): Promise<{ hidden: boolean; department: DepartmentWithCounts | null }> {
+  if (!collection.department_id) {
+    return { hidden: false, department: null };
+  }
+  const assigned = await getDepartmentById(db, collection.department_id);
+  const department = assigned ? await getVisibleDepartmentByHandle(db, assigned.handle) : null;
+  return { hidden: department === null, department };
+}
+
 /** Every collection assigned to a department, in display order. */
 export async function listCollectionsInDepartment(
   db: D1Database,
