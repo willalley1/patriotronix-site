@@ -4,11 +4,17 @@ export const site = {
   positioning:
     "Patriotronix builds trading systems, embedded hardware and software — and sells the electronics we would use ourselves.",
   contactEmail: "ops@patriotronix.com",
+  /** Inquiry address shown on the mission page (owner decision 2026-12-18). */
+  investorEmail: "founder@patriotronix.com",
   /** Public endpoints owned by Meridian's edge Worker (plan §7.4, §6.5). */
   meridianApi: {
     origin: "https://meridian.patriotronix.com",
     waitlist: "/api/waitlist",
     contact: "/api/contact",
+  },
+  meridian: {
+    /** Owner sets this after approving a launch date; null shows "to be announced". */
+    liveTrackRecordBegins: null as string | null,
   },
 } as const;
 
@@ -20,18 +26,11 @@ export const nav = [
 ] as const;
 
 export const legalLinks = [
-  { href: "/legal#privacy", label: "Privacy" },
-  { href: "/legal#terms", label: "Terms" },
-  { href: "/legal#store", label: "Store terms" },
-  { href: "/legal#accessibility", label: "Accessibility" },
-  { href: "/legal#meridian", label: "Meridian disclosure" },
+  { href: "/legal/privacy", label: "Privacy" },
+  { href: "/legal/terms", label: "Terms" },
+  { href: "/legal/store", label: "Store terms" },
+  { href: "/legal/accessibility", label: "Accessibility" },
+  { href: "/legal/meridian", label: "Meridian disclosure" },
+  { href: "/legal/claims", label: "Claims register" },
 ] as const;
 
-export const collections = [
-  { name: "Dev boards & sensors", note: "ESP32-S3, breakouts, logic analysers" },
-  { name: "PC components & peripherals", note: "Storage, switches, thermal" },
-  { name: "Smart home & IoT", note: "Zigbee, mmWave presence" },
-  { name: "Audio, gadgets & EDC", note: "DACs, meters, lights" },
-  { name: "Robotics, drones & power", note: "Servos, packs, converters" },
-  { name: "Cables, tools & test gear", note: "Wire, crimpers, probes" },
-] as const;
