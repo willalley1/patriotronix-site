@@ -3,6 +3,7 @@ import { Chakra_Petch, IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
 
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { pages } from "@/lib/pages";
 import { site } from "@/lib/site";
 
 import "./globals.css";
@@ -28,22 +29,15 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
+/** Defaults only. Each page sets its own search and sharing tags with `pageMetadata`. */
 export const metadata: Metadata = {
-  metadataBase: new URL(`https://${site.domain}`),
+  metadataBase: new URL(site.url),
   title: {
-    default: "Patriotronix — systems, silicon, software",
-    template: "%s · Patriotronix",
+    default: pages.home.fullTitle,
+    template: `%s · ${site.name}`,
   },
   description: site.positioning,
   applicationName: site.name,
-  openGraph: {
-    type: "website",
-    siteName: site.name,
-    title: "Patriotronix — systems, silicon, software",
-    description: site.positioning,
-    url: `https://${site.domain}`,
-  },
-  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

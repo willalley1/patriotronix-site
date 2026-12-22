@@ -1,15 +1,10 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { Section } from "@/components/Section";
+import { pageMetadata } from "@/lib/metadata";
 import p from "@/styles/pages.module.css";
 
-export const metadata: Metadata = {
-  title: "Software",
-  description:
-    "Rust and C++ systems, trading infrastructure, embedded firmware, AI automation and dashboards. Scoped in writing, built in weekly increments, handed over with docs.",
-  alternates: { canonical: "/software" },
-};
+export const metadata = pageMetadata("software");
 
 const services = [
   {

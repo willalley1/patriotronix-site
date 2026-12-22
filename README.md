@@ -100,6 +100,26 @@ Fonts are self-hosted through `next/font/google`; `globals.css` only re-points M
 | `/legal` | Index of the five documents; all drafts pending counsel |
 | `/waitlist/confirm` | Double opt-in landing page for Meridian's redirect |
 
+## Search and link previews
+
+`src/lib/pages.ts` holds each page's title, description, `indexed` flag and preview image. The page's
+robots tag and the sitemap are both built from `indexed`, so they cannot disagree.
+
+| In search | Kept out (`noindex`, not in the sitemap) |
+|---|---|
+| `/`, `/store`, `/software`, `/about`, `/contact` | `/meridian` until sign-off, `/legal` while the documents are drafts, `/waitlist/confirm` |
+
+`/legal` tells readers that Meridian is not indexed until sign-off, so change that row in the same
+commit as Meridian's flag. `robots.txt` blocks nothing: a crawler has to fetch a page to see its
+`noindex`.
+
+Preview images are committed in `public/og/`. They repeat the page's kicker and heading; after
+changing those in `pages.ts`, run `npm run og:build` (Node 22.18+, downloads two fonts) and commit
+the PNGs. Previews point at `patriotronix.com`, so they show only once that domain serves this build.
+
+The site runs no analytics, and `/legal` says so. Update that sentence in the same change that adds
+any, including Cloudflare Web Analytics switched on from the dashboard.
+
 ## Deliberately not wired yet
 
 - **Waitlist form.** Meridian's edge Worker needs the route, CORS for the two site origins and a

@@ -1,16 +1,10 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { Section } from "@/components/Section";
+import { pageMetadata } from "@/lib/metadata";
 import p from "@/styles/pages.module.css";
 
-export const metadata: Metadata = {
-  title: "Legal",
-  description:
-    "Privacy, terms, store terms, accessibility and the Meridian disclosure. All drafts pending counsel review.",
-  alternates: { canonical: "/legal" },
-  robots: { index: false, follow: true },
-};
+export const metadata = pageMetadata("legal");
 
 const documents = [
   {
@@ -115,7 +109,7 @@ export default function LegalPage() {
         index="02"
         name="PRIVACY RIGHTS"
         title="We do not sell or share personal information."
-        lede="The site uses cookieless analytics, so there is no cookie banner. The statement below is the current behaviour, not a promise about a future product."
+        lede="The site runs no analytics and sets no cookies, so there is no cookie banner. The statement below is the current behaviour, not a promise about a future product."
       >
         <div className={p.grid2}>
           <div className={p.panel}>

@@ -1,19 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { MeridianBoard } from "@/components/MeridianBoard";
 import { Section } from "@/components/Section";
 import { WaitlistCapture } from "@/components/WaitlistCapture";
+import { pageMetadata } from "@/lib/metadata";
 import p from "@/styles/pages.module.css";
 
 import styles from "./page.module.css";
 
-export const metadata: Metadata = {
-  title: "Meridian",
-  description:
-    "Meridian is Patriotronix's own multi-venue trading system: a fixed pipeline, hard risk gates and a trace of every decision. Pre-launch, paper trading, no performance figures.",
-  alternates: { canonical: "/meridian" },
-};
+export const metadata = pageMetadata("meridian");
 
 const cards = [
   {

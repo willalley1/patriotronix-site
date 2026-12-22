@@ -25,6 +25,10 @@ the gap. Do not invent copy to fill a hole.
 - **Previews are noindex.** `src/proxy.ts` sends `X-Robots-Tag: noindex, nofollow` to every host
   except `patriotronix.com` and `www.patriotronix.com`. Never widen that allowlist to a preview
   host, and never deploy a preview without the header.
+- **Search settings live in `src/lib/pages.ts`.** Never set `robots` or `openGraph` in a page or add a
+  sitemap entry by hand. `/meridian` stays `indexed: false` until the owner confirms sign-off, and
+  `/legal` while its documents are drafts. `/legal` describes both this and the lack of analytics:
+  if either changes, change its wording in the same commit.
 - **LF line endings** — `.gitattributes` pins them because `tokens:check` hashes file bytes.
 
 ## Before you commit

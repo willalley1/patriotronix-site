@@ -1,8 +1,10 @@
+import { pages } from "./pages";
+
 export const site = {
   name: "Patriotronix",
   domain: "patriotronix.com",
-  positioning:
-    "Patriotronix builds trading systems, embedded hardware and software — and sells the electronics we would use ourselves.",
+  url: "https://patriotronix.com",
+  positioning: pages.home.description,
   contactEmail: "ops@patriotronix.com",
   /** Public endpoints owned by Meridian's edge Worker (plan §7.4, §6.5). */
   meridianApi: {
