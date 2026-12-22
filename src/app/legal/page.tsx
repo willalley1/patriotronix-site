@@ -75,7 +75,7 @@ export default function LegalPage() {
               </div>
               <div className={p.fact}>
                 <span className={p.factLabel}>Meridian page</span>
-                <span className={p.factValue}>Not indexed until sign-off</span>
+                <span className={p.factValue}>Indexed · pre-launch</span>
               </div>
             </div>
             <p className={p.asideNote}>
