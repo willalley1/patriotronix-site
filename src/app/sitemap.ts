@@ -7,21 +7,19 @@ import {
   listCollectionsWithCounts,
 } from "@/lib/store/catalog";
 import { listVisibleDepartments } from "@/lib/store/departments";
-import { COUNSEL_GATED_ROUTES, counselApprovedIndexing } from "@/lib/indexing";
+import { isIndexed } from "@/lib/indexing";
+import { pages, type Page } from "@/lib/pages";
 import { getDb } from "@/lib/store/db";
 import { site } from "@/lib/site";
 
 const STORE_HOST = "store.patriotronix.com";
 
 /**
- * /legal (including all six drafts) is noindex until counsel signs the documents
- * off, and /meridian waits for counsel's sign-off on its claims (plan §14), so
- * none of those routes belong in the sitemap until the indexing gate
- * (src/lib/indexing.ts, NEXT_PUBLIC_LEGAL_INDEXED=on at build, sign-off record in
- * docs/launch/legal-signoff-record.md) is flipped. The apex serves marketing
- * only: /store/** 301s to the store host, which publishes its own store sitemap.
+ * The apex lists the marketing pages that `src/lib/pages.ts` marks as indexed.
+ * The legal drafts join only once counsel signs them off (src/lib/indexing.ts).
+ * /store/** 301s to the store host, which publishes its own store sitemap.
  */
-const apexRoutes = ["", "/software", "/about", "/contact"] as const;
+const apexPages: readonly Page[] = Object.values(pages);
 
 function hostOf(value: string | null | undefined): string {
   const hostname = (value ?? "").split(":")[0] ?? "";
@@ -36,17 +34,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const entries: MetadataRoute.Sitemap = storeHost
     ? [{ url: `${base}/`, changeFrequency: "weekly", priority: 1 }]
-    : apexRoutes.map((route) => ({
-        url: `${base}${route === "" ? "/" : route}`,
-        changeFrequency: "weekly",
-        priority: route === "" ? 1 : 0.7,
-      }));
-
-  if (!storeHost && counselApprovedIndexing()) {
-    for (const route of COUNSEL_GATED_ROUTES) {
-      entries.push({ url: `${base}${route}`, changeFrequency: "monthly", priority: 0.5 });
-    }
-  }
+    : apexPages
+        .filter((page) => isIndexed(page) && page.listed !== false)
+        .map((page) => ({
+          url: `${base}${page.path}`,
+          changeFrequency: page.indexed === "after-counsel" ? "monthly" : "weekly",
+          priority: page.path === "/" ? 1 : page.indexed === "after-counsel" ? 0.5 : 0.7,
+        }));
 
   if (!storeHost) {
     return entries;

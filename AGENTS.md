@@ -39,6 +39,9 @@ the plan; the Meridian checkout stays read-only.
   except `patriotronix.com` and `www.patriotronix.com` (and `store.patriotronix.com` once
   `docs/store-departments.md` lands; owner-approved 2026-12-18). Never widen that allowlist to a
   preview host, and never deploy a preview without the header.
+- **Search settings live in `src/lib/pages.ts`.** Never set `robots` or `openGraph` in an apex page or
+  add its sitemap entry by hand. `/legal/**` waits for counsel's sign-off. `/meridian` is indexed
+  ahead of it (owner's decision, 2026-12-22); the legal pages state this, so change both together.
 - **LF line endings** — `.gitattributes` pins them because `tokens:check` hashes file bytes.
 
 ## Before you commit

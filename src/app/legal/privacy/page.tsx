@@ -1,16 +1,9 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import LegalDocument from "@/components/legal/LegalDocument";
-import { legalRobots } from "@/lib/indexing";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Privacy policy (draft)",
-  description:
-    "Draft privacy policy for Patriotronix: what the site and in-house store collect, why, retention, processors and CCPA/CPRA rights.",
-  alternates: { canonical: "/legal/privacy" },
-  robots: legalRobots(),
-};
+export const metadata = pageMetadata("legalPrivacy");
 
 export default function PrivacyDraftPage() {
   return (
@@ -125,8 +118,8 @@ export default function PrivacyDraftPage() {
 
       <h2>5. Processors and recipients</h2>
       <p>
-        We use Cloudflare for hosting, D1, R2, Access, Turnstile and cookieless Web Analytics if a
-        token is configured; Stripe for Checkout and Tax; and Resend for transactional email.
+        We use Cloudflare for hosting, D1, R2, Access, Turnstile and cookieless Web
+        Analytics; Stripe for Checkout and Tax; and Resend for transactional email.
         Meridian&apos;s edge Worker receives waitlist and contact submissions when those forms are
         enabled and stores them in Meridian&apos;s D1 database. We do not sell personal information
         and do not share it for cross-context behavioural advertising. We may disclose information
@@ -138,7 +131,7 @@ export default function PrivacyDraftPage() {
       <p>
         The only first-party cookie used by the store is the essential cart cookie described above.
         We do not use advertising pixels or tracking cookies, so there is no cookie banner. Page
-        analytics use Cloudflare Web Analytics (cookieless) when enabled, plus the first-party
+        analytics use Cloudflare Web Analytics (cookieless) plus the first-party
         allow-listed event endpoint described in section 2. Event tracking does not use cookies or
         persistent identifiers; first-touch attribution tokens are held in session storage for the
         browser session only.

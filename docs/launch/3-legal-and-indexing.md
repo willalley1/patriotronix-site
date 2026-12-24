@@ -1,6 +1,9 @@
 # 3 — Legal & indexing (agent mechanics, counsel decisions)
 
-The code side is ready: `/legal/**` and `/meridian` sit behind the build-time
+**`/meridian` is no longer behind this gate.** On 2026-12-22 the owner chose to index
+it ahead of counsel's review. Counsel should still review its claims.
+
+The code side is ready: `/legal/**` sits behind the build-time
 gate in `src/lib/indexing.ts` (`NEXT_PUBLIC_LEGAL_INDEXED`, default off →
 `noindex` + excluded from sitemap, byte-identical to today). What remains is
 counsel-supplied facts and sign-off. **Agents never invent legal values.**
@@ -64,12 +67,12 @@ the real values counsel/owner supplied (agents transcribe, never compose):
 # build environment only, after Step 2 file exists:
 NEXT_PUBLIC_LEGAL_INDEXED=on npm run cf:build   # + credentialed deploy
 npm run preflight   # legal line should now report noindex absent
-curl -s https://patriotronix.com/sitemap.xml | grep -E "legal|meridian"   # routes present
+curl -s https://patriotronix.com/sitemap.xml | grep legal   # routes present
 curl -s https://patriotronix.com/legal/privacy | grep -i robots          # indexable
 ```
 
 Effects when on (all already coded): metadata robots indexable on
-`/legal/**` + `/meridian`; DRAFT labels/facts switch to approved wording;
+`/legal/**`; DRAFT labels/facts switch to approved wording;
 those routes join the apex sitemap. Preview hosts remain `noindex` via
 `src/proxy.ts` regardless — never widen that allowlist.
 **Rollback:** rebuild with the var off/unset and redeploy.

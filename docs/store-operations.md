@@ -255,13 +255,13 @@ Agent-executable step packets (with owner inputs named): `docs/launch/1-store-ac
    fetches server-side only via `/api/public-record`; browser CORS is not needed.
 2. Confirm the strict schema matches the live response (mode record, 1800 s minimum delay, strict
    data allow-list) by running `npm test` and a preview against the real endpoint.
-3. Get counsel sign-off for the Meridian page and claims; keep `/meridian` noindex until then.
+3. Get counsel sign-off for the Meridian page and claims. The page itself is already indexed (owner's decision, 2026-12-22).
 4. Set `NEXT_PUBLIC_PUBLIC_RECORD=on` in the build environment, rebuild and deploy. The panel
    polls at most once per minute, pauses when hidden or off-screen, renders `pre_live` with the
    approved date (or "to be announced"), `live` fields verbatim, and `unavailable` with no
    numbers. Keep the Signal Board on fixtures and its illustrative overlay regardless.
 
-### Legal and Meridian indexing
+### Legal indexing
 
 Full packet: `docs/launch/3-legal-and-indexing.md`. Summary:
 
@@ -271,9 +271,9 @@ Full packet: `docs/launch/3-legal-and-indexing.md`. Summary:
 2. Agents apply counsel's values verbatim and confirm `npm run legal:check` passes (no markers left).
 3. Set `NEXT_PUBLIC_LEGAL_INDEXED=on` in the **build** environment and rebuild/redeploy. The gate
    (`src/lib/indexing.ts`) flips robots metadata, DRAFT labels and sitemap inclusion for
-   `/legal/**` + `/meridian` together — no per-page `robots` edits. Preview hosts stay noindex
+   `/legal/**` together — no per-page `robots` edits. Preview hosts stay noindex
    via `src/proxy.ts` regardless. Rollback: build with the var off.
-4. Until then this repo keeps all legal pages and `/meridian` noindex and out of the sitemap by default.
+4. Until then this repo keeps all legal pages noindex and out of the sitemap by default.
 
 ### Cookieless analytics (optional CF beacon)
 
