@@ -325,7 +325,7 @@ export default function MeridianPage() {
         title="Be first when Meridian opens."
         lede={
           waitlistOpen
-            ? "One field and a consent box. Double opt-in, unsubscribe in one click, and no performance marketing."
+            ? "The list is for news only: Meridian is not offered to customers. Double opt-in, unsubscribe in one click, and no performance marketing."
             : "One field when it is ready. For now the signup route is still being connected, so nothing is collected and nothing is promised."
         }
       >
