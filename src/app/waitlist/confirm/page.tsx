@@ -1,15 +1,11 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import WaitlistConfirmTracker from "@/components/WaitlistConfirmTracker";
 import { isWaitlistEnabled } from "@/lib/meridian-forms";
+import { pageMetadata } from "@/lib/metadata";
 import p from "@/styles/pages.module.css";
 
-export const metadata: Metadata = {
-  title: "Waitlist",
-  description: "Confirm or manage a Meridian waitlist signup.",
-  robots: { index: false, follow: false },
-};
+export const metadata = pageMetadata("waitlist");
 
 const states: Record<string, { title: string; text: string }> = {
   confirmed: {

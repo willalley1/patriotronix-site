@@ -31,6 +31,7 @@
   - Store (7): tax registrations, pricing-error/cancellation wording, shipping title/risk terms, product compliance/restriction list, chargeback process, destination-state limitations, recall/safety-notice procedure.
   - Terms (3): trademark status, jurisdiction-specific consumer rights wording, enforceability wording.
   - Component (1): `LegalDocument.tsx` draft notice line.
+- **Owner decision 2026-12-22:** `/meridian` is indexed ahead of counsel's review, as a pre-launch teaser. The six documents stay noindex.
 - **Claims register system of record:** [PENDING OWNER INPUT]
 
 ## Public legal research notes (RESEARCH ONLY - NOT LEGAL ADVICE)
