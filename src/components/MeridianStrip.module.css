@@ -77,7 +77,7 @@
   font-family: var(--font-family-mono);
   font-size: 9px;
   letter-spacing: 0.12em;
-  color: var(--color-silk-dim);
+  color: var(--color-muted);
 }
 
 .name {

@@ -86,7 +86,7 @@
   font-size: 10px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-silk-dim);
+  color: var(--color-muted);
 }
 
 .collectionCta {
@@ -342,7 +342,7 @@
   font-size: 10.5px;
   line-height: 1.7;
   letter-spacing: 0.02em;
-  color: var(--color-silk-dim);
+  color: var(--color-muted);
 }
 
 .note a {
@@ -865,7 +865,7 @@
   font-family: var(--font-family-mono);
   font-size: 10.5px;
   line-height: 1.6;
-  color: var(--color-silk-dim);
+  color: var(--color-muted);
 }
 
 .pagination {
