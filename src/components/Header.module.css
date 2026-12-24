@@ -230,7 +230,7 @@
   font-family: var(--font-family-mono);
   font-size: 9.5px;
   letter-spacing: 0.04em;
-  color: var(--color-silk-dim);
+  color: var(--color-muted);
 }
 
 /* Two classes so this beats the global .btn defaults regardless of stylesheet order. */

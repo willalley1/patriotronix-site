@@ -297,7 +297,7 @@
   font-family: var(--font-family-mono);
   font-size: 10px;
   line-height: 1.6;
-  color: var(--color-silk-dim);
+  color: var(--color-muted);
 }
 
 .chipActive {
@@ -513,7 +513,7 @@ textarea.input {
   font-family: var(--font-family-mono);
   font-size: 10px;
   line-height: 1.6;
-  color: var(--color-silk-dim);
+  color: var(--color-muted);
 }
 
 .errorText {
