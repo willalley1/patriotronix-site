@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import styles from "@/components/store/store.module.css";
 import p from "@/styles/pages.module.css";
 
 export default function NotFound() {
@@ -10,9 +11,36 @@ export default function NotFound() {
           <p className={p.kicker}>404 / TRACE NOT FOUND</p>
           <h1 className={p.h1}>That route is not on the board.</h1>
           <p className={p.lede}>
-            The page you asked for does not exist, or it has not been built yet. The three arms are
-            all here.
+            The page you asked for does not exist, or it has not been built yet. Search the store
+            or jump to one of the three arms.
           </p>
+
+          <form
+            className={styles.searchForm}
+            action="/store/search"
+            method="get"
+            role="search"
+            aria-label="Search the store"
+            style={{ marginTop: 24 }}
+          >
+            <div className={`${styles.field} ${styles.searchField}`}>
+              <label className={styles.label} htmlFor="not-found-search">
+                Search products
+              </label>
+              <input
+                className={styles.input}
+                id="not-found-search"
+                name="q"
+                type="search"
+                placeholder="Product, brand or part"
+                required
+              />
+            </div>
+            <button className="btn btnPrimary" type="submit">
+              Search
+            </button>
+          </form>
+
           <div className={p.ctas}>
             <Link href="/" className="btn btnPrimary">
               Back to the homepage

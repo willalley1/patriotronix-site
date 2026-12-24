@@ -2,8 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { MeridianBoard } from "@/components/MeridianBoard";
+import PublicRecordPanel from "@/components/PublicRecordPanel";
 import { Section } from "@/components/Section";
 import { WaitlistCapture } from "@/components/WaitlistCapture";
+import { legalRobots } from "@/lib/indexing";
+import { isWaitlistEnabled } from "@/lib/meridian-forms";
 import p from "@/styles/pages.module.css";
 
 import styles from "./page.module.css";
@@ -13,6 +16,10 @@ export const metadata: Metadata = {
   description:
     "Meridian is Patriotronix's own multi-venue trading system: a fixed pipeline, hard risk gates and a trace of every decision. Pre-launch, paper trading, no performance figures.",
   alternates: { canonical: "/meridian" },
+  // Plan §14: counsel sign-off gates indexing. legalRobots() stays noindex
+  // until NEXT_PUBLIC_LEGAL_INDEXED=on at build (sign-off record:
+  // docs/launch/legal-signoff-record.md). See src/lib/indexing.ts.
+  robots: legalRobots(),
 };
 
 const cards = [
@@ -118,6 +125,7 @@ const captions = [
 ] as const;
 
 export default function MeridianPage() {
+  const waitlistOpen = isWaitlistEnabled();
   return (
     <>
       <header className={p.hero}>
@@ -132,7 +140,7 @@ export default function MeridianPage() {
             </p>
             <div className={p.ctas}>
               <Link href="#waitlist" className="btn btnPrimary">
-                Join the waitlist
+                {waitlistOpen ? "Join the waitlist" : "Waitlist status"}
               </Link>
               <Link href="#board" className="btn">
                 See the board
@@ -201,6 +209,7 @@ export default function MeridianPage() {
         lede="The board replays recorded-shape pipeline traces. It shows the shape of the system and the language it uses; it is not a live feed and it carries no trading result."
       >
         <MeridianBoard />
+        <PublicRecordPanel />
 
         <div className={styles.captions}>
           {captions.map((caption) => (
@@ -314,7 +323,11 @@ export default function MeridianPage() {
         index="07"
         name="WAITLIST"
         title="Be first when Meridian opens."
-        lede="One field when it is ready. For now the signup route is still being connected, so nothing is collected and nothing is promised."
+        lede={
+          waitlistOpen
+            ? "One field and a consent box. Double opt-in, unsubscribe in one click, and no performance marketing."
+            : "One field when it is ready. For now the signup route is still being connected, so nothing is collected and nothing is promised."
+        }
       >
         <WaitlistCapture />
       </Section>
