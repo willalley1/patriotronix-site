@@ -87,7 +87,7 @@
   font-family: var(--font-family-mono);
   font-size: 10.5px;
   line-height: 1.65;
-  color: var(--color-silk-dim);
+  color: var(--color-muted);
 }
 
 .errorText {
