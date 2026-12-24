@@ -1,16 +1,9 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import LegalDocument from "@/components/legal/LegalDocument";
-import { legalRobots } from "@/lib/indexing";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Store terms (draft)",
-  description:
-    "Draft terms of sale for the Patriotronix store: orders, pricing, Stripe checkout and tax, shipping, returns, warranty and defects.",
-  alternates: { canonical: "/legal/store" },
-  robots: legalRobots(),
-};
+export const metadata = pageMetadata("legalStore");
 
 export default function StoreTermsDraftPage() {
   return (

@@ -181,8 +181,9 @@ Fonts are self-hosted through `next/font/google`; `globals.css` only re-points M
 | Route | State |
 |---|---|
 | `/` | Homepage: three arms, Meridian strip, live D1 store shelf, services, proof, capture |
-| `/meridian` | Story, illustrative Signal Board, gated public-record panel, process, safety, engineering, FAQ, gated waitlist. Noindex until counsel approval |
+| `/meridian` | Story, illustrative Signal Board, gated public-record panel, process, safety, engineering, FAQ, gated waitlist. Indexed as a pre-launch teaser |
 | `/software` | Six service lines, process, engagements, visibly labelled representative work |
+| `/software/*` | One page per service line; copy in `src/lib/services.ts` |
 | `/store` | Storefront from D1: collections, featured/latest stock, trust row, honest empty state |
 | `/store/collections/[handle]` | Collection browse: URL filters (brand, min/max price, in stock), sort and 24-per-page paging |
 | `/store/products/[handle]` | Product detail: gallery, variants, stock, box, compatibility, specs, facts, supplier, shipping/returns draft note, datasheet, notify, Product JSON-LD |
@@ -204,14 +205,24 @@ Fonts are self-hosted through `next/font/google`; `globals.css` only re-points M
 | `/legal/meridian` | Meridian disclosure draft |
 | `/legal/claims` | Claims register draft |
 | `/waitlist/confirm` | Double opt-in landing page for Meridian's redirect |
-| `/sitemap.xml` | Dynamic from active products and collections; legal and `/meridian` excluded |
-| `/opengraph-image`, `/twitter-image` | Generated default 1200×630 share image |
+| `/sitemap.xml` | Dynamic from active products and collections; apex pages from `src/lib/pages.ts`; legal drafts excluded |
+| `/opengraph-image`, `/twitter-image` | Generated default 1200×630 share image (store pages and fallback) |
 
 ## SEO and indexing
 
 The sitemap is generated per request from active products and collections; if D1 is unavailable it
-falls back to the base public routes. `/meridian` and every `/legal` page are `noindex` and stay
-out of the sitemap until counsel approves them. Root metadata includes Organization JSON-LD,
+falls back to the base public routes. Every `/legal` page is `noindex` and stays out
+of the sitemap until counsel approves it. `/meridian` is indexed ahead of counsel's review (owner's
+decision, 2026-12-22); `/legal`, `/legal/claims` and `/legal/meridian` say so, so change their wording
+with it.
+
+`src/lib/pages.ts` holds the title, description, `indexed` setting and preview image of every apex
+page. The robots tag, the sitemap and the link preview are all built from it. Preview images are
+committed in `public/og/` and repeat the page's kicker and heading; after changing those in
+`pages.ts`, run `npm run og:build` (Node 22.18+, downloads two fonts) and commit the PNGs.
+`robots.txt` blocks nothing, because a crawler has to fetch a page to see its `noindex`.
+
+Root metadata includes Organization JSON-LD,
 canonical handling, Open Graph/Twitter metadata and the default share image; product pages add
 Product JSON-LD with live variants and offers. The workspace preview hosts are noindex through
 `src/proxy.ts`.
@@ -225,9 +236,7 @@ Product JSON-LD with live variants and offers. The workspace preview hosts are n
 - **Store payments:** checkout stays closed until Stripe keys, shipping rates, tax registrations,
   Resend sender and a live test order are configured. No products, prices, stock or bundles exist
   until the owner enters real data in `/admin`.
-- **Legal and Meridian indexing:** pending counsel sign-off.
-- **Analytics token:** optional Cloudflare Web Analytics token is not configured; first-party
-  cookieless events and 90-day cleanup are built.
+- **Legal indexing:** pending counsel sign-off.
 
 ## Deploys
 
