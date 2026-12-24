@@ -1,16 +1,9 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import LegalDocument from "@/components/legal/LegalDocument";
-import { legalRobots } from "@/lib/indexing";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Website terms (draft)",
-  description:
-    "Draft website terms of use for patriotronix.com: acceptable use, intellectual property, disclaimers, liability and governing law.",
-  alternates: { canonical: "/legal/terms" },
-  robots: legalRobots(),
-};
+export const metadata = pageMetadata("legalTerms");
 
 export default function TermsDraftPage() {
   return (

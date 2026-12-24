@@ -1,16 +1,9 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import LegalDocument from "@/components/legal/LegalDocument";
-import { legalRobots } from "@/lib/indexing";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Accessibility statement (draft)",
-  description:
-    "Draft accessibility statement for patriotronix.com: WCAG 2.2 AA target, measures taken, known gaps and how to report a barrier.",
-  alternates: { canonical: "/legal/accessibility" },
-  robots: legalRobots(),
-};
+export const metadata = pageMetadata("legalAccessibility");
 
 export default function AccessibilityDraftPage() {
   return (

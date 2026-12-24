@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 
@@ -13,13 +12,12 @@ import {
 } from "@/lib/store/catalog";
 import { getDb } from "@/lib/store/db";
 import { isWaitlistEnabled } from "@/lib/meridian-forms";
+import { pageMetadata } from "@/lib/metadata";
 
 import styles from "./page.module.css";
 import storeStyles from "@/components/store/store.module.css";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-};
+export const metadata = pageMetadata("home");
 
 const services = [
   {
