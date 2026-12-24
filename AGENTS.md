@@ -5,12 +5,25 @@ engine repo is **read-only** from here: never edit, commit or copy changes into 
 
 ## Source of truth
 
-The plan is `deliverables/patriotronix-website-plan.md` in the Meridian checkout (on the owner's
-machine, `A:\Trading bot`). If this repo and the plan disagree, the plan wins — fix the code, or note
+The plan is `docs/website/patriotronix-website-plan.md` in the Meridian checkout (on the owner's
+machine, `A:\Trading bot`; moved from `deliverables/` on 2026-12-16). If this repo and the plan disagree, the plan wins — fix the code, or note
 the gap. Do not invent copy to fill a hole.
+
+**Store override (owner decision 2026-12-10):** `docs/adr/0001-store-without-shopify.md` supersedes
+the Shopify decisions in plan §2, §8.1 and §11. The store is built in this repo on D1 + R2 + Stripe
+Checkout/Tax + Resend, with the admin behind Cloudflare Access. For those sections, the ADR wins over
+the plan; the Meridian checkout stays read-only.
 
 ## Non-negotiables
 
+- **American, never partisan** (owner, 2026-12-18): "a patriotic AMERICAN company, not red or blue,
+  r or d, north or south, American." Copy, imagery, product choices and partners stay nonpartisan.
+  The American flag and plain patriotic language are fine. Party names, candidates, slogans, colors
+  used as a party signal, regional or Civil-War symbols, and political commentary are never fine.
+  When unsure, leave it out and ask the owner.
+- **Defense content follows `docs/defense-mission.md`.** Mission only: no product concept, design,
+  specification or capability claim for anything in development. Store defense items are passive and
+  protective only, shipped only to US states that allow each item.
 - **No invented facts.** No performance figures, client names, testimonials, stock, prices or product
   data. Placeholder copy stays visibly labelled.
 - **No copy trading, ever.** The site never implies Meridian trades for a customer.
@@ -23,12 +36,12 @@ the gap. Do not invent copy to fill a hole.
 - **The waitlist stays closed** until Meridian's edge Worker has the route, CORS for this site and a
   confirmation email (plan §7.4). Do not enable a form that cannot deliver an address anywhere.
 - **Previews are noindex.** `src/proxy.ts` sends `X-Robots-Tag: noindex, nofollow` to every host
-  except `patriotronix.com` and `www.patriotronix.com`. Never widen that allowlist to a preview
-  host, and never deploy a preview without the header.
-- **Search settings live in `src/lib/pages.ts`.** Never set `robots` or `openGraph` in a page or add a
-  sitemap entry by hand. The owner chose to index `/meridian` as a pre-launch teaser. `/legal` stays
-  `indexed: false` while its documents are drafts. `/legal` states Meridian's search status and the
-  lack of analytics: if either changes, change its wording in the same commit.
+  except `patriotronix.com` and `www.patriotronix.com` (and `store.patriotronix.com` once
+  `docs/store-departments.md` lands; owner-approved 2026-12-18). Never widen that allowlist to a
+  preview host, and never deploy a preview without the header.
+- **Search settings live in `src/lib/pages.ts`.** Never set `robots` or `openGraph` in an apex page or
+  add its sitemap entry by hand. `/legal/**` waits for counsel's sign-off. `/meridian` is indexed
+  ahead of it (owner's decision, 2026-12-22); the legal pages state this, so change both together.
 - **LF line endings** — `.gitattributes` pins them because `tokens:check` hashes file bytes.
 
 ## Before you commit

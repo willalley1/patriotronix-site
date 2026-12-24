@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { site } from "@/lib/site";
+import { storeUrl } from "@/lib/store/urls";
 
 /**
  * Nothing is disallowed here on purpose. A crawler that may not fetch a page
@@ -10,6 +11,7 @@ import { site } from "@/lib/site";
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [{ userAgent: "*", allow: "/" }],
-    sitemap: `${site.url}/sitemap.xml`,
+    // The store host publishes its own sitemap of departments and products.
+    sitemap: [`https://${site.domain}/sitemap.xml`, storeUrl("/sitemap.xml")],
   };
 }

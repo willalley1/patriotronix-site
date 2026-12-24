@@ -13,7 +13,7 @@ it does.
   position size. If a change would make it look like live performance, do not make it.
 - No secrets in this repo. No calls to `control`, `home`, or any owner-authenticated endpoint.
 - Never compute, sum, re-round or reformat a published number. Display the string the API returned.
-- The plan is the source of truth: `meridian-trading/deliverables/patriotronix-website-plan.md`
+- The plan is the source of truth: `meridian-trading/docs/website/patriotronix-website-plan.md`
   §6.5 (public data), §7.2–7.5 (Meridian page, board, waitlist, claims).
 
 ## 1. What exists today

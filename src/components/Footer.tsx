@@ -25,11 +25,14 @@ export function Footer() {
             Site
           </h2>
           <ul className={styles.list}>
-            {nav.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href}>{item.label}</Link>
-              </li>
-            ))}
+                      {nav.map((item) => (
+            <li key={item.href}>
+              <Link href={item.href}>{item.label}</Link>
+            </li>
+          ))}
+            <li>
+              <Link href="/mission">Mission</Link>
+            </li>
             <li>
               <Link href="/contact">Contact</Link>
             </li>
@@ -50,7 +53,7 @@ export function Footer() {
               </li>
             ))}
             <li>
-              <Link href="/legal#ccpa">Do not sell or share my data</Link>
+              <Link href="/legal/privacy#ccpa">Do not sell or share my data</Link>
             </li>
           </ul>
         </nav>
