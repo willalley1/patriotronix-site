@@ -6,10 +6,11 @@ import { useEffect, useRef, useState } from "react";
 
 import { nav } from "@/lib/site";
 
+import CommandPalette from "./CommandPalette";
 import { Mark } from "./Mark";
 import styles from "./Header.module.css";
 
-export function Header() {
+export function Header({ waitlistEnabled = false }: { waitlistEnabled?: boolean }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -80,8 +81,12 @@ export function Header() {
         </nav>
 
         <div className={styles.actions}>
-          <Link href="/contact" className={`btn ${styles.cta}`}>
-            Start a project
+          <Link href="/store/cart" className={styles.cartLink}>
+            Cart
+          </Link>
+          <CommandPalette />
+          <Link href="/#waitlist" className={`btn ${styles.cta}`}>
+            {waitlistEnabled ? "Join the waitlist" : "Waitlist status"}
           </Link>
           <button
             ref={menuRef}
@@ -141,13 +146,18 @@ export function Header() {
 
             <div className={styles.panelFoot}>
               <Link
-                href="/contact"
+                href="/#waitlist"
                 className="btn btnPrimary"
                 onClick={() => setOpen(false)}
               >
-                Start a project
+                {waitlistEnabled ? "Join the waitlist" : "Waitlist status"}
               </Link>
-              <p className={styles.panelNote}>Meridian is pre-launch. The store opens soon.</p>
+              <Link href="/store/cart" className="btn" onClick={() => setOpen(false)}>
+                View cart
+              </Link>
+              <p className={styles.panelNote}>
+                Meridian is pre-launch. Store listings show live stock counts.
+              </p>
             </div>
           </div>
         </div>

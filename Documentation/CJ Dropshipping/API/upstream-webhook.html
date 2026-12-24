@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Webhook Mechanism | CJ Docs</title>
+    <meta name="generator" content="VuePress 1.9.10">
+    <link rel="icon" href="https://frontend.cjdropshipping.com/config-resource/cj/favicon.ico">
+    <link rel="shortcut icon" href="https://frontend.cjdropshipping.com/config-resource/cj/favicon.ico">
+    <meta name="description" content="CJ API enables developers to access CJ system.">
+    <meta name="keywords" content="aliexpress dropshipping api,autods non api,oberlo api,aliexpress api dropshipping,api dropshipping,aliexpress api for dropshipping,cjdropshipping api,amazon dropshipping api,dropshipping api integration,oberlo chrome extension aliexpress">
+    <meta name="googlebot" content="NOODP">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://frontend.cjdropshipping.com/config-resource/cj/share1200x900.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="900">
+    <meta property="og:title" content="CJdropshipping API - How To Connect Your Store To CJdropshipping">
+    <meta property="og:description" content="CJdropshipping API, link your store to CJdropshipping, import dropshipping products, Also includes AliExpress dropshipping API, AliExpress API for dropshipping, Amazon dropshipping API.">
+    <meta property="og:url" content="https://developers.cjdropshipping.com/">
+    <meta property="twitter:card" content="summary">
+    <meta property="twitter:type" content="article">
+    <meta property="twitter:domain" content="developers.cjdropshipping.com">
+    <meta property="twitter:image" content="https://frontend.cjdropshipping.com/config-resource/cj/share1200x900.jpg">
+    <meta property="twitter:title" content="CJdropshipping API - How To Connect Your Store To CJdropshipping">
+    <meta property="twitter:description" content="CJdropshipping API, link your store to CJdropshipping, import dropshipping products, Also includes AliExpress dropshipping API, AliExpress API for dropshipping, Amazon dropshipping API.">
+    <meta property="twitter:url" content="https://developers.cjdropshipping.com/">
+    <meta property="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="preload" href="/assets/css/0.styles.615007ee.css" as="style"><link rel="preload" href="/assets/js/app.7accdc62.js" as="script"><link rel="preload" href="/assets/js/2.0d336a7f.js" as="script"><link rel="preload" href="/assets/js/1.b74792b4.js" as="script"><link rel="preload" href="/assets/js/68.f46e6624.js" as="script"><link rel="prefetch" href="/assets/js/10.b233bc31.js"><link rel="prefetch" href="/assets/js/100.aac3de54.js"><link rel="prefetch" href="/assets/js/101.7065b793.js"><link rel="prefetch" href="/assets/js/102.c7015881.js"><link rel="prefetch" href="/assets/js/103.9e061924.js"><link rel="prefetch" href="/assets/js/104.f6444144.js"><link rel="prefetch" href="/assets/js/105.57e225a5.js"><link rel="prefetch" href="/assets/js/106.68f9fec8.js"><link rel="prefetch" href="/assets/js/107.48b1a5c7.js"><link rel="prefetch" href="/assets/js/108.09250abc.js"><link rel="prefetch" href="/assets/js/109.0063ed62.js"><link rel="prefetch" href="/assets/js/11.b3e26a10.js"><link rel="prefetch" href="/assets/js/110.48e50145.js"><link rel="prefetch" href="/assets/js/111.6a0e8492.js"><link rel="prefetch" href="/assets/js/112.670eaf11.js"><link rel="prefetch" href="/assets/js/113.aaa4567c.js"><link rel="prefetch" href="/assets/js/114.6c0ffeb5.js"><link rel="prefetch" href="/assets/js/115.bf8d993f.js"><link rel="prefetch" href="/assets/js/116.ac12894a.js"><link rel="prefetch" href="/assets/js/117.3ce4bd11.js"><link rel="prefetch" href="/assets/js/12.5d64c260.js"><link rel="prefetch" href="/assets/js/13.3859dbeb.js"><link rel="prefetch" href="/assets/js/14.ae92bda3.js"><link rel="prefetch" href="/assets/js/15.d20abf40.js"><link rel="prefetch" href="/assets/js/16.d996f16e.js"><link rel="prefetch" href="/assets/js/17.3f1c04d3.js"><link rel="prefetch" href="/assets/js/18.715ee485.js"><link rel="prefetch" href="/assets/js/19.16b8315d.js"><link rel="prefetch" href="/assets/js/20.54599c12.js"><link rel="prefetch" href="/assets/js/21.c28c2974.js"><link rel="prefetch" href="/assets/js/22.be506e8a.js"><link rel="prefetch" href="/assets/js/23.927149b7.js"><link rel="prefetch" href="/assets/js/24.eb40673c.js"><link rel="prefetch" href="/assets/js/25.10836883.js"><link rel="prefetch" href="/assets/js/26.b42122e4.js"><link rel="prefetch" href="/assets/js/27.86144803.js"><link rel="prefetch" href="/assets/js/28.1811e9da.js"><link rel="prefetch" href="/assets/js/29.a2b6103b.js"><link rel="prefetch" href="/assets/js/3.7223fab5.js"><link rel="prefetch" href="/assets/js/30.eb2945e8.js"><link rel="prefetch" href="/assets/js/31.b3841641.js"><link rel="prefetch" href="/assets/js/32.e62db333.js"><link rel="prefetch" href="/assets/js/33.96585e7f.js"><link rel="prefetch" href="/assets/js/34.8931d46a.js"><link rel="prefetch" href="/assets/js/35.b39d125a.js"><link rel="prefetch" href="/assets/js/36.052b1404.js"><link rel="prefetch" href="/assets/js/37.4b2aa7d7.js"><link rel="prefetch" href="/assets/js/38.bee99e6e.js"><link rel="prefetch" href="/assets/js/39.6d6fb204.js"><link rel="prefetch" href="/assets/js/4.faa8a981.js"><link rel="prefetch" href="/assets/js/40.b3a0e454.js"><link rel="prefetch" href="/assets/js/41.f4e3476c.js"><link rel="prefetch" href="/assets/js/42.245f4093.js"><link rel="prefetch" href="/assets/js/43.0b52aab1.js"><link rel="prefetch" href="/assets/js/44.75732f81.js"><link rel="prefetch" href="/assets/js/45.70d766ad.js"><link rel="prefetch" href="/assets/js/46.1da11bf3.js"><link rel="prefetch" href="/assets/js/47.b9d47c8a.js"><link rel="prefetch" href="/assets/js/48.662afe68.js"><link rel="prefetch" href="/assets/js/49.6b4cc0f2.js"><link rel="prefetch" href="/assets/js/5.cc643f93.js"><link rel="prefetch" href="/assets/js/50.b02f4261.js"><link rel="prefetch" href="/assets/js/51.aa55af2a.js"><link rel="prefetch" href="/assets/js/52.a0496115.js"><link rel="prefetch" href="/assets/js/53.fcb4d52f.js"><link rel="prefetch" href="/assets/js/54.a9a92245.js"><link rel="prefetch" href="/assets/js/55.a222ffc8.js"><link rel="prefetch" href="/assets/js/56.f3b0cd20.js"><link rel="prefetch" href="/assets/js/57.cd4135fd.js"><link rel="prefetch" href="/assets/js/58.654b8a14.js"><link rel="prefetch" href="/assets/js/59.d6d1b22d.js"><link rel="prefetch" href="/assets/js/6.167d47b3.js"><link rel="prefetch" href="/assets/js/60.040c0705.js"><link rel="prefetch" href="/assets/js/61.c76cd45b.js"><link rel="prefetch" href="/assets/js/62.46ada184.js"><link rel="prefetch" href="/assets/js/63.27e750d6.js"><link rel="prefetch" href="/assets/js/64.342bb30b.js"><link rel="prefetch" href="/assets/js/65.201aee2c.js"><link rel="prefetch" href="/assets/js/66.2ca16676.js"><link rel="prefetch" href="/assets/js/67.6f0abef5.js"><link rel="prefetch" href="/assets/js/69.66f400f3.js"><link rel="prefetch" href="/assets/js/7.0b63eaf8.js"><link rel="prefetch" href="/assets/js/70.31d7818e.js"><link rel="prefetch" href="/assets/js/71.86680708.js"><link rel="prefetch" href="/assets/js/72.3420e493.js"><link rel="prefetch" href="/assets/js/73.6491481f.js"><link rel="prefetch" href="/assets/js/74.0f5b0321.js"><link rel="prefetch" href="/assets/js/75.5c4f8afd.js"><link rel="prefetch" href="/assets/js/76.7144f3e0.js"><link rel="prefetch" href="/assets/js/77.15719abc.js"><link rel="prefetch" href="/assets/js/78.2297fd0b.js"><link rel="prefetch" href="/assets/js/79.39de7143.js"><link rel="prefetch" href="/assets/js/80.5d1add47.js"><link rel="prefetch" href="/assets/js/81.94d02c2e.js"><link rel="prefetch" href="/assets/js/82.480e52f0.js"><link rel="prefetch" href="/assets/js/83.4efc981e.js"><link rel="prefetch" href="/assets/js/84.98907e99.js"><link rel="prefetch" href="/assets/js/85.408c4c87.js"><link rel="prefetch" href="/assets/js/86.3f6192a3.js"><link rel="prefetch" href="/assets/js/87.45696370.js"><link rel="prefetch" href="/assets/js/88.638d5db1.js"><link rel="prefetch" href="/assets/js/89.ddd84e06.js"><link rel="prefetch" href="/assets/js/90.336de654.js"><link rel="prefetch" href="/assets/js/91.1b45226c.js"><link rel="prefetch" href="/assets/js/92.edb1b704.js"><link rel="prefetch" href="/assets/js/93.c3a4edaf.js"><link rel="prefetch" href="/assets/js/94.bbcfd9fa.js"><link rel="prefetch" href="/assets/js/95.6e012919.js"><link rel="prefetch" href="/assets/js/96.3d25e321.js"><link rel="prefetch" href="/assets/js/97.3840689e.js"><link rel="prefetch" href="/assets/js/98.1cd3f762.js"><link rel="prefetch" href="/assets/js/99.5922c570.js"><link rel="prefetch" href="/assets/js/vendors~docsearch.ae6b1de9.js">
+    <link rel="stylesheet" href="/assets/css/0.styles.615007ee.css">
+  </head>
+  <body>
+    <div id="app" data-server-rendered="true"><div class="theme-container"><header class="navbar"><div class="sidebar-button"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" viewBox="0 0 448 512" class="icon"><path fill="currentColor" d="M436 124H12c-6.627 0-12-5.373-12-12V80c0-6.627 5.373-12 12-12h424c6.627 0 12 5.373 12 12v32c0 6.627-5.373 12-12 12zm0 160H12c-6.627 0-12-5.373-12-12v-32c0-6.627 5.373-12 12-12h424c6.627 0 12 5.373 12 12v32c0 6.627-5.373 12-12 12zm0 160H12c-6.627 0-12-5.373-12-12v-32c0-6.627 5.373-12 12-12h424c6.627 0 12 5.373 12 12v32c0 6.627-5.373 12-12 12z"></path></svg></div> <a href="/en/" class="home-link router-link-active"><img src="/images/logo.png" alt="CJ Docs" class="logo"> <span class="site-name can-hide">CJ Docs</span></a> <div class="links"><div class="search-box"><input aria-label="Search" autocomplete="off" spellcheck="false" value=""> <!----></div> <nav class="nav-links can-hide"><div class="nav-item"><a href="/en/summary/" class="nav-link">
+  Home
+</a></div><div class="nav-item"><a href="/en/api/introduction.html" class="nav-link">
+  API
+</a></div><div class="nav-item"><a href="/en/publication/notice.html" class="nav-link">
+  Notice
+</a></div><div class="nav-item"><a href="/en/about.html" class="nav-link">
+  Contact
+</a></div><div class="nav-item"><div class="dropdown-wrapper"><button type="button" aria-label="Select language" class="dropdown-title"><span class="title">Languages</span> <span class="arrow down"></span></button> <button type="button" aria-label="Select language" class="mobile-dropdown-title"><span class="title">Languages</span> <span class="arrow right"></span></button> <ul class="nav-dropdown" style="display:none;"><li class="dropdown-item"><!----> <a href="/en/api/start/webhook.html" aria-current="page" class="nav-link router-link-exact-active router-link-active">
+  English
+</a></li><li class="dropdown-item"><!----> <a href="/zh/api/start/webhook.html" class="nav-link">
+  简体中文
+</a></li></ul></div></div> <!----></nav></div></header> <div class="sidebar-mask"></div> <aside class="sidebar"><nav class="nav-links"><div class="nav-item"><a href="/en/summary/" class="nav-link">
+  Home
+</a></div><div class="nav-item"><a href="/en/api/introduction.html" class="nav-link">
+  API
+</a></div><div class="nav-item"><a href="/en/publication/notice.html" class="nav-link">
+  Notice
+</a></div><div class="nav-item"><a href="/en/about.html" class="nav-link">
+  Contact
+</a></div><div class="nav-item"><div class="dropdown-wrapper"><button type="button" aria-label="Select language" class="dropdown-title"><span class="title">Languages</span> <span class="arrow down"></span></button> <button type="button" aria-label="Select language" class="mobile-dropdown-title"><span class="title">Languages</span> <span class="arrow right"></span></button> <ul class="nav-dropdown" style="display:none;"><li class="dropdown-item"><!----> <a href="/en/api/start/webhook.html" aria-current="page" class="nav-link router-link-exact-active router-link-active">
+  English
+</a></li><li class="dropdown-item"><!----> <a href="/zh/api/start/webhook.html" class="nav-link">
+  简体中文
+</a></li></ul></div></div> <!----></nav>  <ul class="sidebar-links"><li><section class="sidebar-group depth-0"><p class="sidebar-heading open"><span></span> <!----></p> <ul class="sidebar-links sidebar-group-items"><li><a href="/en/api/introduction.html" class="sidebar-link">Introduction</a></li><li><section class="sidebar-group is-sub-group depth-1"><a href="/en/api/start" class="sidebar-heading clickable router-link-active open"><span>Start</span> <!----></a> <ul class="sidebar-links sidebar-group-items"><li><a href="/en/api/start/development.html" class="sidebar-link">Development</a></li><li><a href="/en/api/start/apikey.html" class="sidebar-link">How to Get API Key</a></li><li><a href="/en/api/start/token.html" class="sidebar-link">Get Access-token</a></li><li><a href="/en/api/start/utils.html" class="sidebar-link">Practical Tool</a></li><li><a href="/en/api/start/Orders-Synchronization-Processing.html" class="sidebar-link">Orders Synchronization Processing</a></li><li><a href="/en/api/start/Products-Synchronization-Processing.html" class="sidebar-link">Products Synchronization Processing</a></li><li><a href="/en/api/start/webhook.html" aria-current="page" class="active sidebar-link">Webhook</a><ul class="sidebar-sub-headers"><li class="sidebar-sub-header"><a href="/en/api/start/webhook.html#introduction" class="sidebar-link">Introduction</a></li><li class="sidebar-sub-header"><a href="/en/api/start/webhook.html#setup-procedure" class="sidebar-link">Setup Procedure</a><ul class="sidebar-sub-headers"><li class="sidebar-sub-header"><a href="/en/api/start/webhook.html#webhook-configuration-requirements" class="sidebar-link">Webhook Configuration Requirements</a></li></ul></li><li class="sidebar-sub-header"><a href="/en/api/start/webhook.html#list-of-topics" class="sidebar-link">List of topics</a><ul class="sidebar-sub-headers"><li class="sidebar-sub-header"><a href="/en/api/start/webhook.html#product-message" class="sidebar-link">Product Message</a></li><li class="sidebar-sub-header"><a href="/en/api/start/webhook.html#stock-message" class="sidebar-link">Stock Message</a></li><li class="sidebar-sub-header"><a href="/en/api/start/webhook.html#order-message" class="sidebar-link">Order message</a></li><li class="sidebar-sub-header"><a href="/en/api/start/webhook.html#logistics-message" class="sidebar-link">Logistics message</a></li><li class="sidebar-sub-header"><a href="/en/api/start/webhook.html#makeup-bill-message" class="sidebar-link">Makeup Bill Message</a></li><li class="sidebar-sub-header"><a href="/en/api/start/webhook.html#private-order-message" class="sidebar-link">Private Order Message</a></li><li class="sidebar-sub-header"><a href="/en/api/start/webhook.html#wallet-message" class="sidebar-link">Wallet Message</a></li></ul></li><li class="sidebar-sub-header"><a href="/en/api/start/webhook.html#listening-example" class="sidebar-link">Listening example</a><ul class="sidebar-sub-headers"><li class="sidebar-sub-header"><a href="/en/api/start/webhook.html#dispute-message" class="sidebar-link">Dispute Message</a></li><li class="sidebar-sub-header"><a href="/en/api/start/webhook.html#example" class="sidebar-link">Example</a></li></ul></li></ul></li><li><a href="/en/api/start/sandbox.html" class="sidebar-link">Sandbox</a></li><li><a href="/en/api/start/limit.html" class="sidebar-link">Interface Call Restrictions</a></li><li><a href="/en/api/api2/standard/points.html" class="sidebar-link">Points Resource Rules</a></li></ul></section></li><li><a href="/en/api/api2/mcp.html" class="sidebar-link">MCP Integration</a></li><li><section class="sidebar-group is-sub-group depth-1"><a href="/en/api/api2/" class="sidebar-heading clickable"><span>API</span> <!----></a> <ul class="sidebar-links sidebar-group-items"><li><section class="sidebar-group is-sub-group depth-2"><p class="sidebar-heading open"><span>Standard</span> <!----></p> <ul class="sidebar-links sidebar-group-items"><li><a href="/en/api/api2/standard/definition.html" class="sidebar-link">Interface Definition</a></li><li><a href="/en/api/api2/standard/field.html" class="sidebar-link">Interface Field Definition</a></li><li><a href="/en/api/api2/standard/ps-code.html" class="sidebar-link">Appendix 1：Global Error Codes</a></li><li><a href="/en/api/api2/standard/ps-country.html" class="sidebar-link">Appendix 2：Country Code</a></li><li><a href="/en/api/api2/standard/ps-Platforms.html" class="sidebar-link">Appendix 3：Platforms</a></li><li><a href="/en/api/api2/standard/ps-product-property.html" class="sidebar-link">Appendix 4：Product Logistics Property</a></li></ul></section></li><li><section class="sidebar-group is-sub-group depth-2"><p class="sidebar-heading"><span>Interface</span> <!----></p> <ul class="sidebar-links sidebar-group-items"><li><a href="/en/api/api2/api/auth.html" class="sidebar-link">1 Authentication</a></li><li><a href="/en/api/api2/api/setting.html" class="sidebar-link">2 Setting</a></li><li><a href="/en/api/api2/api/product.html" class="sidebar-link">3 Product</a></li><li><a href="/en/api/api2/api/storage.html" class="sidebar-link">4 Storage</a></li><li><a href="/en/api/api2/api/shopping.html" class="sidebar-link">5 Shopping</a></li><li><a href="/en/api/api2/api/logistic.html" class="sidebar-link">6 Logistic</a></li><li><a href="/en/api/api2/api/dispute.html" class="sidebar-link">7 Dispute</a></li><li><a href="/en/api/api2/api/webhook.html" class="sidebar-link">8 Webhook</a></li><li><a href="/en/api/api2/api/shop.html" class="sidebar-link">9 Shop</a></li><li><a href="/en/api/api2/api/ticket.html" class="sidebar-link">10 Ticket</a></li><li><a href="/en/api/api2/api/aidata.html" class="sidebar-link">11 AI Data</a></li><li><a href="/en/api/api2/api/listed.html" class="sidebar-link">12 Listing</a></li><li><a href="/en/api/api2/api/supplier.html" class="sidebar-link">13 Supplier</a></li><li><a href="/en/api/api2/api/fulfillment.html" class="sidebar-link">14 3PL Fulfillment</a></li></ul></section></li></ul></section></li></ul></section></li></ul> </aside> <main class="page"> <div class="theme-default-content content__default"><h1 id="webhook-mechanism"><a href="#webhook-mechanism" class="header-anchor">#</a> Webhook Mechanism</h1> <h2 id="introduction"><a href="#introduction" class="header-anchor">#</a> Introduction</h2> <p>Product details including addition, deletion &amp; modification of variants.</p> <h2 id="setup-procedure"><a href="#setup-procedure" class="header-anchor">#</a> Setup Procedure</h2> <ul><li>1）Set up message monitoring and reference.<a href="/en/api/api2/api/webhook.html">webhook</a></li> <li>2）Set up client monitoring interface, example as below(Java).</li> <li>3）Test monitoring.</li></ul> <h3 id="webhook-configuration-requirements"><a href="#webhook-configuration-requirements" class="header-anchor">#</a> Webhook Configuration Requirements</h3> <h4 id="_1-protocol-requirements"><a href="#_1-protocol-requirements" class="header-anchor">#</a> 1. Protocol Requirements</h4> <ul><li><strong>Supported Protocols</strong>: HTTPS</li> <li><strong>Encryption</strong>: TLS 1.2 or TLS 1.3 recommended for secure transmission</li> <li><strong>Request Method</strong>: POST</li> <li><strong>Content Type</strong>: <code>Content-Type: application/json</code></li></ul> <h4 id="_2-signature-authentication"><a href="#_2-signature-authentication" class="header-anchor">#</a> 2. Signature Authentication</h4> <p>To make sure the Webhook request really comes from CJ, please verify the signature of every incoming request.</p> <p><strong>1. Signing algorithm</strong></p> <ul><li>Algorithm: HMAC-SHA256, encoded as standard Base64 (padding kept).</li> <li>Secret: string form of your <code>openId</code> (e.g. <code>12312</code> -&gt; <code>&quot;12312&quot;</code>).</li> <li>Message: the raw JSON string of the HTTP request body.</li> <li>Output: the Base64-encoded HMAC-SHA256 bytes. CJ sends this value through the <code>sign</code> HTTP header.</li></ul> <p><strong>2. About openId</strong></p> <ul><li>How to get it: call the <a href="/en/api/api2/api/auth.html#_1-1-get-access-token-post">Get Access Token API</a>; the response returns your <code>openId</code>.</li> <li>How to use it: save the <code>openId</code> in your system. After registering the Webhook, use this <code>openId</code> as the HMAC secret to compute the signature for every incoming push and compare with the <code>sign</code> header.</li></ul> <p><strong>3. Verification steps</strong></p> <ol><li>Read the <code>sign</code> value from the request header (signature issued by CJ).</li> <li>Read the raw bytes of the request body. <strong>Use the original body you received</strong> — do not deserialize and re-serialize, otherwise field order may differ and the signature will not match.</li> <li>Use <code>openId</code> as the secret and the body string as the message, compute HMAC-SHA256 and Base64-encode it.</li> <li>Compare the computed signature against the <code>sign</code> header as plain strings. Accept the request when they match; reject otherwise.</li></ol> <div class="custom-block tip"><p class="custom-block-title">Security notice</p> <p>The <code>openId</code> delivered in Webhook pushes is the <strong>same</strong> value returned by the <a href="/en/api/api2/api/auth.html#_1-1-get-access-token-post">Get Access Token API</a>; it serves as both your account identifier and the signing secret. <strong>Never share your Webhook receiver URL, the raw push payload, or any logs/screenshots that contain the <code>openId</code> with any third party</strong> (integration providers, ERP plugins, third-party debugging tools, etc.). Leaking the <code>openId</code> allows others to forge valid signatures, impersonate CJ pushes against your endpoint, or correlate your account identity. Mask the <code>openId</code> before forwarding traffic for support or debugging.</p></div> <p><strong>4. Sample code – generating a signature (Java)</strong></p> <div class="language-java extra-class"><pre class="language-java"><code><span class="token keyword">import</span> <span class="token import"><span class="token namespace">javax<span class="token punctuation">.</span>crypto<span class="token punctuation">.</span></span><span class="token class-name">Mac</span></span><span class="token punctuation">;</span>
+<span class="token keyword">import</span> <span class="token import"><span class="token namespace">javax<span class="token punctuation">.</span>crypto<span class="token punctuation">.</span>spec<span class="token punctuation">.</span></span><span class="token class-name">SecretKeySpec</span></span><span class="token punctuation">;</span>
+<span class="token keyword">import</span> <span class="token import"><span class="token namespace">java<span class="token punctuation">.</span>util<span class="token punctuation">.</span></span><span class="token class-name">Base64</span></span><span class="token punctuation">;</span>
+
+<span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">SignUtil</span> <span class="token punctuation">{</span>
+
+    <span class="token comment">/**
+     * Compute the signature.
+     *
+     * @param openId   developer openId returned by the Get Access Token API, saved in your system
+     * @param bodyJson raw JSON string of the request body
+     * @return Base64-encoded HMAC-SHA256 signature
+     */</span>
+    <span class="token keyword">public</span> <span class="token keyword">static</span> <span class="token class-name">String</span> <span class="token function">encrypt</span><span class="token punctuation">(</span><span class="token class-name">Long</span> openId<span class="token punctuation">,</span> <span class="token class-name">String</span> bodyJson<span class="token punctuation">)</span> <span class="token keyword">throws</span> <span class="token class-name">Exception</span> <span class="token punctuation">{</span>
+        <span class="token class-name">String</span> secret <span class="token operator">=</span> openId<span class="token punctuation">.</span><span class="token function">toString</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token class-name">Mac</span> mac <span class="token operator">=</span> <span class="token class-name">Mac</span><span class="token punctuation">.</span><span class="token function">getInstance</span><span class="token punctuation">(</span><span class="token string">&quot;HmacSHA256&quot;</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        mac<span class="token punctuation">.</span><span class="token function">init</span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token class-name">SecretKeySpec</span><span class="token punctuation">(</span>secret<span class="token punctuation">.</span><span class="token function">getBytes</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token string">&quot;HmacSHA256&quot;</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">byte</span><span class="token punctuation">[</span><span class="token punctuation">]</span> bytes <span class="token operator">=</span> mac<span class="token punctuation">.</span><span class="token function">doFinal</span><span class="token punctuation">(</span>bodyJson<span class="token punctuation">.</span><span class="token function">getBytes</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">return</span> <span class="token class-name">Base64</span><span class="token punctuation">.</span><span class="token function">getEncoder</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">encodeToString</span><span class="token punctuation">(</span>bytes<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div><p>Invocation example and expected output:</p> <div class="language-java extra-class"><pre class="language-java"><code><span class="token keyword">long</span> openId <span class="token operator">=</span> <span class="token number">123L</span><span class="token punctuation">;</span>
+<span class="token comment">// Request body — exactly the same JSON string (and field order) pushed by CJ.</span>
+<span class="token comment">// Note: the CJ server uses fastjson, which serializes keys in alphabetical order.</span>
+<span class="token class-name">String</span> body <span class="token operator">=</span> <span class="token string">&quot;{\&quot;messageId\&quot;:\&quot;123111\&quot;,\&quot;messageType\&quot;:\&quot;INSERT\&quot;,\&quot;params\&quot;:\&quot;123\&quot;,\&quot;type\&quot;:\&quot;PRODUCT\&quot;}&quot;</span><span class="token punctuation">;</span>
+<span class="token class-name">String</span> sign <span class="token operator">=</span> <span class="token class-name">SignUtil</span><span class="token punctuation">.</span><span class="token function">encrypt</span><span class="token punctuation">(</span>openId<span class="token punctuation">,</span> body<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// Expected signature: AHxoGFMoS/4mZfJ5vFes5//Pz2QibFQhh3GlrTtnWpk=</span>
+</code></pre></div><p><strong>5. Sample code – verifying a signature (Java + Spring Boot)</strong></p> <div class="language-java extra-class"><pre class="language-java"><code><span class="token keyword">import</span> <span class="token import"><span class="token namespace">org<span class="token punctuation">.</span>springframework<span class="token punctuation">.</span>web<span class="token punctuation">.</span>bind<span class="token punctuation">.</span>annotation<span class="token punctuation">.</span></span><span class="token class-name">PostMapping</span></span><span class="token punctuation">;</span>
+<span class="token keyword">import</span> <span class="token import"><span class="token namespace">org<span class="token punctuation">.</span>springframework<span class="token punctuation">.</span>web<span class="token punctuation">.</span>bind<span class="token punctuation">.</span>annotation<span class="token punctuation">.</span></span><span class="token class-name">RequestBody</span></span><span class="token punctuation">;</span>
+<span class="token keyword">import</span> <span class="token import"><span class="token namespace">org<span class="token punctuation">.</span>springframework<span class="token punctuation">.</span>web<span class="token punctuation">.</span>bind<span class="token punctuation">.</span>annotation<span class="token punctuation">.</span></span><span class="token class-name">RequestHeader</span></span><span class="token punctuation">;</span>
+<span class="token keyword">import</span> <span class="token import"><span class="token namespace">org<span class="token punctuation">.</span>springframework<span class="token punctuation">.</span>web<span class="token punctuation">.</span>bind<span class="token punctuation">.</span>annotation<span class="token punctuation">.</span></span><span class="token class-name">RestController</span></span><span class="token punctuation">;</span>
+
+<span class="token annotation punctuation">@RestController</span>
+<span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">WebhookController</span> <span class="token punctuation">{</span>
+
+    <span class="token comment">/** openId returned by the Get Access Token API and saved in your system */</span>
+    <span class="token keyword">private</span> <span class="token keyword">static</span> <span class="token keyword">final</span> <span class="token class-name">Long</span> <span class="token constant">OPEN_ID</span> <span class="token operator">=</span> <span class="token number">12312L</span><span class="token punctuation">;</span>
+
+    <span class="token annotation punctuation">@PostMapping</span><span class="token punctuation">(</span><span class="token string">&quot;/webhook/cj&quot;</span><span class="token punctuation">)</span>
+    <span class="token keyword">public</span> <span class="token class-name">Object</span> <span class="token function">receive</span><span class="token punctuation">(</span><span class="token annotation punctuation">@RequestHeader</span><span class="token punctuation">(</span><span class="token string">&quot;sign&quot;</span><span class="token punctuation">)</span> <span class="token class-name">String</span> sign<span class="token punctuation">,</span>
+                          <span class="token annotation punctuation">@RequestBody</span> <span class="token class-name">String</span> body<span class="token punctuation">)</span> <span class="token keyword">throws</span> <span class="token class-name">Exception</span> <span class="token punctuation">{</span>
+        <span class="token class-name">String</span> expected <span class="token operator">=</span> <span class="token class-name">SignUtil</span><span class="token punctuation">.</span><span class="token function">encrypt</span><span class="token punctuation">(</span><span class="token constant">OPEN_ID</span><span class="token punctuation">,</span> body<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>expected<span class="token punctuation">.</span><span class="token function">equals</span><span class="token punctuation">(</span>sign<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token keyword">throw</span> <span class="token keyword">new</span> <span class="token class-name">RuntimeException</span><span class="token punctuation">(</span><span class="token string">&quot;sign verify failed&quot;</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        <span class="token comment">// signature verified — continue with business logic</span>
+        <span class="token keyword">return</span> <span class="token string">&quot;{\&quot;code\&quot;:200,\&quot;result\&quot;:\&quot;success\&quot;,\&quot;message\&quot;:\&quot;ok\&quot;}&quot;</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div><p><strong>6. Sample code – generating and verifying a signature (Python)</strong></p> <div class="language-python extra-class"><pre class="language-python"><code><span class="token keyword">import</span> base64
+<span class="token keyword">import</span> hashlib
+<span class="token keyword">import</span> hmac
+
+<span class="token keyword">def</span> <span class="token function">encrypt</span><span class="token punctuation">(</span>open_id<span class="token punctuation">:</span> <span class="token builtin">int</span><span class="token punctuation">,</span> body<span class="token punctuation">:</span> <span class="token builtin">bytes</span><span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> <span class="token builtin">str</span><span class="token punctuation">:</span>
+    <span class="token triple-quoted-string string">&quot;&quot;&quot;
+    Compute the signature.
+
+    :param open_id: developer openId returned by the Get Access Token API
+    :param body:    raw bytes of the HTTP request body (do not deserialize and re-serialize)
+    :return:        Base64-encoded HMAC-SHA256 signature
+    &quot;&quot;&quot;</span>
+    secret <span class="token operator">=</span> <span class="token builtin">str</span><span class="token punctuation">(</span>open_id<span class="token punctuation">)</span><span class="token punctuation">.</span>encode<span class="token punctuation">(</span><span class="token string">&quot;utf-8&quot;</span><span class="token punctuation">)</span>
+    digest <span class="token operator">=</span> hmac<span class="token punctuation">.</span>new<span class="token punctuation">(</span>secret<span class="token punctuation">,</span> body<span class="token punctuation">,</span> hashlib<span class="token punctuation">.</span>sha256<span class="token punctuation">)</span><span class="token punctuation">.</span>digest<span class="token punctuation">(</span><span class="token punctuation">)</span>
+    <span class="token keyword">return</span> base64<span class="token punctuation">.</span>b64encode<span class="token punctuation">(</span>digest<span class="token punctuation">)</span><span class="token punctuation">.</span>decode<span class="token punctuation">(</span><span class="token string">&quot;utf-8&quot;</span><span class="token punctuation">)</span>
+
+
+<span class="token comment"># Generation example</span>
+open_id <span class="token operator">=</span> <span class="token number">123</span>
+body <span class="token operator">=</span> <span class="token string">b'{&quot;messageId&quot;:&quot;123111&quot;,&quot;messageType&quot;:&quot;INSERT&quot;,&quot;params&quot;:&quot;123&quot;,&quot;type&quot;:&quot;PRODUCT&quot;}'</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span>encrypt<span class="token punctuation">(</span>open_id<span class="token punctuation">,</span> body<span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token comment"># Expected signature: AHxoGFMoS/4mZfJ5vFes5//Pz2QibFQhh3GlrTtnWpk=</span>
+</code></pre></div><p>Flask-based verification example (the same idea applies to FastAPI and other frameworks — the key is to read the <strong>raw body bytes</strong> before any middleware mutates them):</p> <div class="language-python extra-class"><pre class="language-python"><code><span class="token keyword">from</span> flask <span class="token keyword">import</span> Flask<span class="token punctuation">,</span> request<span class="token punctuation">,</span> abort<span class="token punctuation">,</span> jsonify
+<span class="token keyword">import</span> hmac
+
+OPEN_ID <span class="token operator">=</span> <span class="token number">12312</span>  <span class="token comment"># saved after calling the Get Access Token API</span>
+app <span class="token operator">=</span> Flask<span class="token punctuation">(</span>__name__<span class="token punctuation">)</span>
+
+
+<span class="token decorator annotation punctuation">@app<span class="token punctuation">.</span>post</span><span class="token punctuation">(</span><span class="token string">&quot;/webhook/cj&quot;</span><span class="token punctuation">)</span>
+<span class="token keyword">def</span> <span class="token function">receive</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    sign <span class="token operator">=</span> request<span class="token punctuation">.</span>headers<span class="token punctuation">.</span>get<span class="token punctuation">(</span><span class="token string">&quot;sign&quot;</span><span class="token punctuation">,</span> <span class="token string">&quot;&quot;</span><span class="token punctuation">)</span>
+    raw_body <span class="token operator">=</span> request<span class="token punctuation">.</span>get_data<span class="token punctuation">(</span><span class="token punctuation">)</span>  <span class="token comment"># bytes — must be the raw body</span>
+    expected <span class="token operator">=</span> encrypt<span class="token punctuation">(</span>OPEN_ID<span class="token punctuation">,</span> raw_body<span class="token punctuation">)</span>
+    <span class="token comment"># Use hmac.compare_digest for constant-time comparison to avoid timing attacks</span>
+    <span class="token keyword">if</span> <span class="token keyword">not</span> hmac<span class="token punctuation">.</span>compare_digest<span class="token punctuation">(</span>expected<span class="token punctuation">,</span> sign<span class="token punctuation">)</span><span class="token punctuation">:</span>
+        abort<span class="token punctuation">(</span><span class="token number">401</span><span class="token punctuation">)</span>
+    <span class="token keyword">return</span> jsonify<span class="token punctuation">(</span><span class="token punctuation">{</span><span class="token string">&quot;code&quot;</span><span class="token punctuation">:</span> <span class="token number">200</span><span class="token punctuation">,</span> <span class="token string">&quot;result&quot;</span><span class="token punctuation">:</span> <span class="token string">&quot;success&quot;</span><span class="token punctuation">,</span> <span class="token string">&quot;message&quot;</span><span class="token punctuation">:</span> <span class="token string">&quot;ok&quot;</span><span class="token punctuation">}</span><span class="token punctuation">)</span>
+</code></pre></div><blockquote><p><strong>Notes</strong>:</p> <ol><li>Always sign and verify against the <strong>raw body string</strong> that you received, not against any re-serialized object.</li> <li>The signing algorithm <strong>does not use API Key</strong>. The secret is the <code>openId</code> string itself.</li> <li><code>openId</code> is not carried in the request header — use the <code>openId</code> you saved on your side to compute the signature.</li></ol></blockquote> <h4 id="_3-response-specifications"><a href="#_3-response-specifications" class="header-anchor">#</a> 3. Response Specifications</h4> <ul><li><strong>Success Status Code</strong>: <code>200 OK</code></li> <li><strong>Timeout</strong>: Response must be returned within <strong>3 seconds</strong><br>
+(Avoid long-running or complex business logic to ensure prompt response)</li> <li><strong>No retry</strong>: if your endpoint fails to return <code>200 OK</code> (or times out), that message is <strong>not</strong> resent. Keep your endpoint highly available and reconcile via the business query APIs. Sustained failures trigger the auto-close mechanism; re-register the webhook to recover.</li></ul> <h2 id="list-of-topics"><a href="#list-of-topics" class="header-anchor">#</a> List of topics</h2> <div class="custom-block tip"><p class="custom-block-title">When are these messages sent?</p> <p>This chapter only describes the <strong>message payloads</strong>. For <strong>when each topic</strong> (product / stock / order / logistics / makeup / privateOrder / wallet) <strong>fires a push</strong> — which field changes trigger a message and which ones do not — see <a href="/en/api/api2/api/webhook.html">API V2.0 Webhook</a>, section &quot;3.5 Trigger Points by Topic&quot;.</p></div> <h3 id="product-message"><a href="#product-message" class="header-anchor">#</a> Product Message</h3> <h4 id="product"><a href="#product" class="header-anchor">#</a> PRODUCT</h4> <p>Occurs when a product is created or updated.</p> <ul><li>Sample Payload</li></ul> <div class="language- extra-class"><pre class="language-text"><code>{
+    &quot;messageId&quot;: &quot;ca72a4834cd14b9588e88ce206f614a0&quot;,
+    &quot;type&quot;: &quot;PRODUCT&quot;,
+    &quot;messageType&quot;: &quot;UPDATE&quot;,
+    &quot;params&quot;: {
+        &quot;categoryId&quot;: null,
+        &quot;categoryName&quot;: null,
+        &quot;pid&quot;: &quot;1424608189734850560&quot;,
+        &quot;productDescription&quot;: &quot;xxxxxx&quot;,
+        &quot;productImage&quot;: null,
+        &quot;productName&quot;: null,
+        &quot;productNameEn&quot;: null,
+        &quot;productProperty1&quot;: null,
+        &quot;productProperty2&quot;: null,
+        &quot;productProperty3&quot;: null,
+        &quot;productSellPrice&quot;: null,
+        &quot;productSku&quot;: null,
+        &quot;productStatus&quot;: null,
+        &quot;fields&quot; : [
+            &quot;productDescription&quot;
+        ]
+    }
+}
+</code></pre></div><table><thead><tr><th>Parameter</th> <th>Definition</th> <th>Type</th> <th>Required</th> <th>Length</th> <th>Note</th></tr></thead> <tbody><tr><td>messageId</td> <td>Message Id</td> <td>string</td> <td>Y</td> <td>200</td> <td>Message Id</td></tr> <tr><td>type</td> <td>Data Type</td> <td>string</td> <td>Y</td> <td>20</td> <td>PRODUCT</td></tr> <tr><td>messageType</td> <td>Message type</td> <td>string</td> <td>Y</td> <td>15</td> <td>INSERT、UPDATE、DELETE</td></tr> <tr><td>params</td> <td></td> <td>object</td> <td>Y</td> <td>5</td> <td></td></tr> <tr><td>- categoryId</td> <td>category Id</td> <td>string</td> <td>Y</td> <td>200</td> <td></td></tr> <tr><td>- categoryName</td> <td>category Name</td> <td>string</td> <td>Y</td> <td>200</td> <td></td></tr> <tr><td>- pid</td> <td>product id</td> <td>string</td> <td>Y</td> <td>200</td> <td></td></tr> <tr><td>- productDescription</td> <td>product description</td> <td>string</td> <td>Y</td> <td>2000</td> <td></td></tr> <tr><td>- productImage</td> <td>product image</td> <td>string</td> <td>Y</td> <td>200</td> <td></td></tr> <tr><td>- productName</td> <td>product name</td> <td>string</td> <td>Y</td> <td>200</td> <td></td></tr> <tr><td>- productNameEn</td> <td>product name(english)</td> <td>string</td> <td>Y</td> <td>200</td> <td></td></tr> <tr><td>- productProperty1</td> <td>product property</td> <td>string</td> <td>Y</td> <td>200</td> <td></td></tr> <tr><td>- productProperty2</td> <td>product property</td> <td>string</td> <td>Y</td> <td>200</td> <td></td></tr> <tr><td>- productProperty3</td> <td>product property</td> <td>string</td> <td>Y</td> <td>200</td> <td></td></tr> <tr><td>- productSellPrice</td> <td>product sell price</td> <td>double</td> <td>Y</td> <td>20</td> <td></td></tr> <tr><td>- productSku</td> <td>product sku</td> <td>string</td> <td>Y</td> <td>200</td> <td></td></tr> <tr><td>- productStatus</td> <td>product status</td> <td>int</td> <td>Y</td> <td>5</td> <td>status:2-Off sale, 3-On Sale</td></tr> <tr><td>- fields</td> <td>fields list</td> <td>list</td> <td>Y</td> <td>5</td> <td></td></tr></tbody></table> <p>Product Status</p> <table><thead><tr><th>ProductStatus</th> <th>Description</th></tr></thead> <tbody><tr><td>2</td> <td>Off sale</td></tr> <tr><td>3</td> <td>On Sale</td></tr></tbody></table> <h4 id="inbound-message-for-variant"><a href="#inbound-message-for-variant" class="header-anchor">#</a> Inbound message for Variant</h4> <div class="language- extra-class"><pre class="language-text"><code>{
+    &quot;messageId&quot;: &quot;7cceede817dc47ed9748328b64353c5c&quot;,
+    &quot;type&quot;: &quot;VARIANT&quot;,
+    &quot;messageType&quot;: &quot;UPDATE&quot;,
+    &quot;params&quot;: {
+        &quot;vid&quot;: &quot;1424608152007086080&quot;,
+        &quot;variantName&quot;: null,
+        &quot;variantWeight&quot;: null,
+        &quot;variantLength&quot;: null,
+        &quot;variantWidth&quot;: null,
+        &quot;variantHeight&quot;: null,
+        &quot;variantImage&quot;: null,
+        &quot;variantSku&quot;: null,
+        &quot;variantKey&quot;: null,
+        &quot;variantSellPrice&quot;: null,
+        &quot;variantStatus&quot;: null,
+        &quot;variantValue1&quot;: null,
+        &quot;variantValue2&quot;: null,
+        &quot;variantValue3&quot;: null,
+        &quot;fields&quot; : [
+            &quot;variantLength&quot;
+        ],
+    }
+}
+</code></pre></div><table><thead><tr><th>Parameter</th> <th>Definition</th> <th>Type</th> <th>Required</th> <th>Length</th> <th>Note</th></tr></thead> <tbody><tr><td>messageId</td> <td>Message id</td> <td>string</td> <td>Y</td> <td>50</td> <td>Message Id</td></tr> <tr><td>type</td> <td>Data Type</td> <td>string</td> <td>Y</td> <td>20</td> <td>VARIANT</td></tr> <tr><td>messageType</td> <td>Message Type</td> <td>string</td> <td>Y</td> <td>15</td> <td>INSERT、UPDATE、DELETE</td></tr> <tr><td>params</td> <td></td> <td>object</td> <td>Y</td> <td></td> <td></td></tr> <tr><td>- vid</td> <td>variant Id</td> <td>string</td> <td>Y</td> <td>50</td> <td></td></tr> <tr><td>- variantName</td> <td>variant name</td> <td>string</td> <td>Y</td> <td>200</td> <td></td></tr> <tr><td>- variantWeight</td> <td>variant weight, unit:g</td> <td>int</td> <td>Y</td> <td></td> <td></td></tr> <tr><td>- variantLength</td> <td>variant length, unit:mm</td> <td>int</td> <td>Y</td> <td></td> <td></td></tr> <tr><td>- variantWidth</td> <td>variant width, unit:mm</td> <td>int</td> <td>Y</td> <td></td> <td></td></tr> <tr><td>- variantHeight</td> <td>variant height, unit:mm</td> <td>int</td> <td>Y</td> <td></td> <td></td></tr> <tr><td>- variantImage</td> <td>variant image</td> <td>string</td> <td>Y</td> <td>200</td> <td></td></tr> <tr><td>- variantSku</td> <td>variant sku</td> <td>string</td> <td>Y</td> <td>200</td> <td></td></tr> <tr><td>- variantKey</td> <td>variant key</td> <td>string</td> <td>Y</td> <td>200</td> <td></td></tr> <tr><td>- variantSellPrice</td> <td>variant sell price, USD</td> <td>double</td> <td>Y</td> <td></td> <td></td></tr> <tr><td>- variantStatus</td> <td>variant status</td> <td>int</td> <td>Y</td> <td>5</td> <td></td></tr> <tr><td>- variantValue1</td> <td>variant value1</td> <td>string</td> <td>Y</td> <td>100</td> <td></td></tr> <tr><td>- variantValue2</td> <td>variant value2</td> <td>string</td> <td>Y</td> <td>100</td> <td></td></tr> <tr><td>- variantValue3</td> <td>variant value3</td> <td>string</td> <td>Y</td> <td>100</td> <td></td></tr> <tr><td>- fields</td> <td>fields list</td> <td>list</td> <td>Y</td> <td>5</td> <td></td></tr></tbody></table> <p>Variant Status</p> <table><thead><tr><th>variantStatus</th> <th>Description</th></tr></thead> <tbody><tr><td>0</td> <td>Off sale</td></tr> <tr><td>1</td> <td>On sale</td></tr></tbody></table> <h3 id="stock-message"><a href="#stock-message" class="header-anchor">#</a> Stock Message</h3> <div class="language- extra-class"><pre class="language-text"><code>{
+    &quot;messageId&quot;: &quot;ca72a4834cd14b9588e88ce206f614a0&quot;,
+    &quot;type&quot;: &quot;STOCK&quot;,
+    &quot;messageType&quot;: &quot;UPDATE&quot;,
+    &quot;params&quot;: {
+        &quot;1424608152007086080&quot;: [
+            {
+                &quot;vid&quot;: &quot;1424608152007086080&quot;,
+                &quot;areaId&quot;: &quot;2&quot;,
+                &quot;areaEn&quot;: &quot;US Warehouse&quot;,
+                &quot;countryCode&quot;: &quot;US&quot;,
+                &quot;storageNum&quot;: 12
+            }
+        ],
+        &quot;AE7DB9BC-4290-4C85-B8A6-F8957F3DB053&quot;: [
+            {
+                &quot;vid&quot;: &quot;AE7DB9BC-4290-4C85-B8A6-F8957F3DB053&quot;,
+                &quot;areaId&quot;: &quot;2&quot;,
+                &quot;areaEn&quot;: &quot;US Warehouse&quot;,
+                &quot;countryCode&quot;: &quot;US&quot;,
+                &quot;storageNum&quot;: 1
+            }
+        ]
+    }
+}
+</code></pre></div><h3 id="order-message"><a href="#order-message" class="header-anchor">#</a> Order message</h3> <blockquote><p>Private inventory outbound orders reuse this <strong>Order message (ORDER)</strong> topic: once the order webhook is enabled you will receive them. Unlike regular orders, a private inventory outbound order is pushed at <strong>creation</strong> time as a <code>messageType=INSERT</code> message, distinguishable by <code>params.privateOutboundOrder=true</code>.</p></blockquote> <div class="language- extra-class"><pre class="language-text"><code>{
+    &quot;messageId&quot;: &quot;7cceede817dc47ed9748328b64353c5c&quot;,
+    &quot;type&quot;: &quot;ORDER&quot;,
+    &quot;messageType&quot;: &quot;UPDATE&quot;,
+    &quot;params&quot;: {
+        &quot;orderNumber&quot;: &quot;api_52f268d40b8d460e82c0683955e63cc9&quot;,
+        &quot;cjOrderId&quot;: &quot;210823100016290555&quot;,
+        &quot;orderStatus&quot;: &quot;CREATED&quot;,
+        &quot;logisticName&quot;: &quot;CJPacket Ordinary&quot;,
+        &quot;trackNumber&quot;: null,
+        &quot;createDate&quot;: &quot;2021-08-23 11:31:45&quot;,
+        &quot;updateDate&quot;: &quot;2021-08-23 11:31:45&quot;,
+        &quot;payDate&quot;: null,
+        &quot;deliveryDate&quot;: null,
+        &quot;completeDate&quot;: null,
+        &quot;privateOutboundOrder&quot;: false,
+        &quot;orderItems&quot;: [
+            &quot;vid&quot;: &quot;1392053744945991680&quot;,
+			&quot;quantity&quot;: 1,
+			&quot;sellPrice&quot;: 0.57,
+            &quot;lineItemId&quot;: &quot;2505170958390976500&quot;,
+            &quot;storeLineItemId&quot;: &quot;16045188153625&quot;,
+            &quot;productionOrderStatus&quot;: 1,
+            &quot;abnormalType&quot;: [
+                6,
+                9
+            ]
+        ]
+    }
+}
+</code></pre></div><table><thead><tr><th>Parameter</th> <th>Definition</th> <th>Type</th> <th>Required</th> <th>Length</th> <th>Note</th></tr></thead> <tbody><tr><td>messageId</td> <td>Message id</td> <td>string</td> <td>Y</td> <td>50</td> <td>Message Id</td></tr> <tr><td>type</td> <td>Data Type</td> <td>string</td> <td>Y</td> <td>20</td> <td>ORDER</td></tr> <tr><td>messageType</td> <td>Message Type</td> <td>string</td> <td>Y</td> <td>15</td> <td>INSERT、UPDATE、DELETE、ORDER_CONNNECTED: This type requires special attention：The product has been re-associated in the CJ system, and the order status has been updated from incomplete to complete. At this point, The actual CJ order id is returned in this message.</td></tr> <tr><td>params</td> <td></td> <td>object</td> <td>Y</td> <td></td> <td></td></tr> <tr><td>- cjOrderId</td> <td>CJ order id</td> <td>string</td> <td>Y</td> <td>200</td> <td></td></tr> <tr><td>- orderNum</td> <td>Customer order number</td> <td>string</td> <td>Y</td> <td>200</td> <td>Will be deprecated, please use orderNumber instead</td></tr> <tr><td>- orderNumber</td> <td>Customer order number</td> <td>string</td> <td>Y</td> <td>200</td> <td></td></tr> <tr><td>- orderStatus</td> <td>CJ order status</td> <td>string</td> <td>Y</td> <td>200</td> <td></td></tr> <tr><td>- logisticName</td> <td>logistic name</td> <td>string</td> <td>Y</td> <td>200</td> <td></td></tr> <tr><td>- trackNumber</td> <td>track number</td> <td>string</td> <td>Y</td> <td>200</td> <td></td></tr> <tr><td>- trackingUrl</td> <td>tracking URL</td> <td>string</td> <td>N</td> <td>200</td> <td></td></tr> <tr><td>- trackingProvider</td> <td>tracking provider</td> <td>string</td> <td>N</td> <td>200</td> <td></td></tr> <tr><td>- updateDate</td> <td>update date</td> <td>string</td> <td>Y</td> <td>200</td> <td></td></tr> <tr><td>- createDate</td> <td>create date</td> <td>string</td> <td>Y</td> <td>200</td> <td></td></tr> <tr><td>- payDate</td> <td>pay date</td> <td>string</td> <td>Y</td> <td>200</td> <td></td></tr> <tr><td>- deliveryDate</td> <td>delivery date</td> <td>string</td> <td>Y</td> <td>200</td> <td></td></tr> <tr><td>- completeDate</td> <td>complete date</td> <td>string</td> <td>Y</td> <td>200</td> <td></td></tr> <tr><td>- privateOutboundOrder</td> <td>Whether a private inventory outbound order</td> <td>boolean</td> <td></td> <td></td> <td>true=private inventory outbound order (pushed at creation as messageType=INSERT), false=regular order</td></tr> <tr><td>- orderItems</td> <td>order item list</td> <td>List</td> <td></td> <td></td> <td></td></tr> <tr><td>-- vid</td> <td>Variant Id</td> <td>string</td> <td>200</td> <td></td> <td></td></tr> <tr><td>-- quantity</td> <td>quantity</td> <td>int</td> <td>20</td> <td></td> <td></td></tr> <tr><td>-- sellPrice</td> <td>Sell Price</td> <td>BigDecimal</td> <td>（18，2）</td> <td>unit：$（USA）</td> <td></td></tr> <tr><td>-- storeLineItemId</td> <td>The lineItemId of your store order</td> <td>string</td> <td>125</td> <td></td> <td></td></tr> <tr><td>-- lineItemId</td> <td>Unique ID of the order item in CJ</td> <td>string</td> <td>50</td> <td></td> <td></td></tr> <tr><td>-- productionOrderStatus</td> <td>Production Status</td> <td>Number</td> <td>1</td> <td>1=Pending Order, 2=Pending Production, 3=In Production, 4=Production Completed, 5=Production Abnormality</td> <td></td></tr> <tr><td>-- abnormalType</td> <td>Abnormal Reason</td> <td>int[]</td> <td></td> <td>6= Image link error, 9= Production drawings don't match the renderings, 10=   Missing hanging ring, 11= Mismatch between die-cutting diagram and printing diagram, 12= uneven edges, 13= letters not connected, 14= Missing order images</td> <td></td></tr></tbody></table> <h4 id="order-splitting-message"><a href="#order-splitting-message" class="header-anchor">#</a> Order splitting message</h4> <div class="language- extra-class"><pre class="language-text"><code>{
+    &quot;messageId&quot;: &quot;7cceede817dc47ed9748328b64353c5c&quot;,
+    &quot;type&quot;: &quot;ORDERSPLIT&quot;,
+    &quot;messageType&quot;: &quot;UPDATE&quot;,
+    &quot;params&quot;: {
+        &quot;originalOrderId&quot;: &quot;original order id&quot;,
+        &quot;splitOrderList&quot;: [
+            {
+                &quot;createAt&quot;:1673490845706,
+                &quot;orderCode&quot;:&quot;SD1613355441583259648-2&quot;,
+                &quot;orderStatus&quot;:300,
+                &quot;productList&quot;:[
+                {
+                    &quot;sku&quot;:&quot;CJNSSYLY01043-Claret-S&quot;,
+                    &quot;vid&quot;:&quot;2547992D-CEE1-4BFD-99AC-9E30354F771F&quot;,
+                    &quot;quantity&quot;:1,
+                    &quot;productCode&quot;:&quot;1613355657229205504&quot;
+                },
+                {
+                    &quot;sku&quot;:&quot;CJJSAQXF00016-Orange&quot;,
+                    &quot;vid&quot;:&quot;A9C95BCB-D824-4AA1-A389-E86F3CCB10EF&quot;,
+                    &quot;quantity&quot;:1,
+                    &quot;productCode&quot;:&quot;1613355657229205506&quot;
+                },
+                {
+                    &quot;sku&quot;:&quot;CJNSSYCS03214-Photo Color-XXL&quot;,
+                    &quot;vid&quot;:&quot;E5FED43E-F9DE-483F-ADCE-8C95D3380315&quot;,
+                    &quot;quantity&quot;:1,
+                    &quot;productCode&quot;:&quot;1613355657229205507&quot;
+                }
+                ]
+            },
+            {
+                &quot;createAt&quot;:1673490845706,
+                &quot;orderCode&quot;:&quot;SD1613355441583259648-1&quot;,
+                &quot;orderStatus&quot;:300,
+                &quot;productList&quot;:[
+                    {
+                        &quot;sku&quot;:&quot;CJNSSYLY01043-White-M&quot;,
+                        &quot;vid&quot;:&quot;0550DFC6-7FF7-4662-AE7D-B4DF0E4EB24A&quot;,
+                        &quot;quantity&quot;:1,
+                        &quot;productCode&quot;:&quot;1613355657229205505&quot;
+                    }
+                ]
+            }
+        ],
+        &quot;orderSplitTime&quot;: &quot;拆单时间&quot;
+    }
+}
+</code></pre></div><table><thead><tr><th>Parameter</th> <th>Definition</th> <th>Type</th> <th>Required</th> <th>Length</th> <th>Note</th></tr></thead> <tbody><tr><td>messageId</td> <td>Message id</td> <td>string</td> <td>Y</td> <td>50</td> <td>Message Id</td></tr> <tr><td>type</td> <td>Data Type</td> <td>string</td> <td>Y</td> <td>20</td> <td>ORDERSPLIT</td></tr> <tr><td>messageType</td> <td>Message Type</td> <td>string</td> <td>Y</td> <td>15</td> <td>INSERT、UPDATE、DELETE</td></tr> <tr><td>params</td> <td></td> <td>Object</td> <td>Y</td> <td></td> <td></td></tr> <tr><td>- originalOrderId</td> <td>Original CJ order id</td> <td>string</td> <td>N</td> <td>200</td> <td></td></tr> <tr><td>- orderSplitTime</td> <td>Order Split Date</td> <td>string</td> <td>N</td> <td>200</td> <td></td></tr> <tr><td>- splitOrderList</td> <td>Order List</td> <td>Order[]</td> <td>N</td> <td></td> <td></td></tr> <tr><td>- - orderCode</td> <td>CJ order id</td> <td>string</td> <td>N</td> <td>200</td> <td></td></tr> <tr><td>- - createAt</td> <td>Create date</td> <td>string</td> <td>N</td> <td>200</td> <td></td></tr> <tr><td>- - orderStatus</td> <td>Order status</td> <td>int</td> <td>N</td> <td>11</td> <td></td></tr> <tr><td>- - productList</td> <td>Product Information List</td> <td>Product[]</td> <td>N</td> <td>200</td> <td></td></tr> <tr><td>- - - productCode</td> <td>product code</td> <td>string</td> <td>N</td> <td>200</td> <td></td></tr> <tr><td>- - - vid</td> <td>Variant id</td> <td>string</td> <td>N</td> <td>200</td> <td></td></tr> <tr><td>- - - quantity</td> <td>Quantity</td> <td>int</td> <td>N</td> <td>10</td> <td></td></tr> <tr><td>- - - sku</td> <td>Sku</td> <td>string</td> <td>N</td> <td>50</td> <td></td></tr></tbody></table> <h4 id="source-product-creation-result"><a href="#source-product-creation-result" class="header-anchor">#</a> Source product creation result</h4> <div class="language- extra-class"><pre class="language-text"><code>{
+    &quot;messageId&quot;: &quot;7cceede817dc47ed9748328b64353c5c&quot;,
+    &quot;type&quot;: &quot;SOURCINGCREATE&quot;,
+    &quot;messageType&quot;: &quot;UPDATE&quot;,
+    &quot;params&quot;: {
+        &quot;cjProductId&quot;:&quot;0550DFC6-7FF7-4662-AE7D-B4DF0E4EB24A&quot;,
+        &quot;cjVariantId&quot;:&quot;0550DFC6-7FF7-4662-AE7D-B4DF0E4EB24A&quot;,
+        &quot;cjVariantSku&quot;:&quot;CJ123582565212&quot;,
+        &quot;cjSourcingId&quot;:&quot;125522&quot;,
+        &quot;status&quot;: &quot;completed&quot;,
+        &quot;failReason&quot;:&quot;&quot;,
+        &quot;createDate&quot;: &quot;2023-02-07 00:00:00&quot;
+    }
+}
+</code></pre></div><table><thead><tr><th>返回字段</th> <th>字段意思</th> <th>字段类型</th> <th>Required</th> <th>长度</th> <th>备注</th></tr></thead> <tbody><tr><td>messageId</td> <td>Message id</td> <td>string</td> <td>Y</td> <td>50</td> <td>Message Id</td></tr> <tr><td>type</td> <td>Data Type</td> <td>string</td> <td>Y</td> <td>20</td> <td>ORDERSPLIT</td></tr> <tr><td>messageType</td> <td>Message Type</td> <td>string</td> <td>Y</td> <td>15</td> <td>INSERT、UPDATE、DELETE</td></tr> <tr><td>params</td> <td></td> <td>Object</td> <td>Y</td> <td></td> <td></td></tr> <tr><td>- cjProductId</td> <td>CJ product id</td> <td>string</td> <td>N</td> <td>100</td> <td></td></tr> <tr><td>- cjVariantId</td> <td>CJ variant id</td> <td>string</td> <td>N</td> <td>100</td> <td></td></tr> <tr><td>- cjVariantSku</td> <td>CJ variant sku</td> <td>string</td> <td>N</td> <td>50</td> <td></td></tr> <tr><td>- cjSourcingId</td> <td>CJ sourcing Id</td> <td>string</td> <td>N</td> <td>50</td> <td></td></tr> <tr><td>- status</td> <td>status</td> <td>string</td> <td>N</td> <td>20</td> <td></td></tr> <tr><td>- failReason</td> <td>fail reason</td> <td>string</td> <td>N</td> <td>20</td> <td></td></tr> <tr><td>- createDate</td> <td>create date</td> <td>String</td> <td>N</td> <td>50</td> <td></td></tr></tbody></table> <h3 id="logistics-message"><a href="#logistics-message" class="header-anchor">#</a> Logistics message</h3> <div class="language- extra-class"><pre class="language-text"><code>{
+    &quot;messageId&quot;: &quot;7cceede817dc47ed9748328b64353c5c&quot;,
+    &quot;type&quot;: &quot;LOGISTIC&quot;,
+    &quot;messageType&quot;: &quot;UPDATE&quot;,
+    &quot;openId&quot;: 12312,
+     &quot;params&quot;: {
+        &quot;orderId&quot;: &quot;210823100016290555&quot;,
+        &quot;storeOrderNumbers&quot;: [&quot;orderNum1&quot;],
+        &quot;logisticName&quot;: &quot;CJPacket Ordinary&quot;,
+        &quot;trackingNumber&quot;: &quot;number12345678&quot;,
+        &quot;trackingProvider&quot;: &quot;USPS&quot;,
+        &quot;trackingStatus&quot;: 12,
+        &quot;logisticsTrackEvents&quot;: &quot;[{\&quot;status\&quot;:12,\&quot;activity\&quot;:\&quot; Delivered, PO Box\&quot;,\&quot;location\&quot;:\&quot; NENANA,AK 99760\&quot;,\&quot;eventTime\&quot;:\&quot;2024-01-18 07:59:22\&quot;,\&quot;statusDesc\&quot;:\&quot;Delivered\&quot;,\&quot;thirdActivity\&quot;:\&quot;Delivered, PO Box\&quot;,\&quot;thirdLocation\&quot;:\&quot;NENANA,AK 99760\&quot;,\&quot;thirdEventTime\&quot;:\&quot;2024-01-18 07:59:22\&quot;}]&quot;
+    }
+}
+</code></pre></div><table><thead><tr><th>Parameter</th> <th>Definition</th> <th>Type</th> <th>Required</th> <th>Length</th> <th>Note</th></tr></thead> <tbody><tr><td>messageId</td> <td>Message Id</td> <td>string</td> <td>Y</td> <td>200</td> <td>Message Id</td></tr> <tr><td>type</td> <td>Data Type</td> <td>string</td> <td>Y</td> <td>200</td> <td>LOGISTIC</td></tr> <tr><td>messageType</td> <td>Message Type</td> <td>string</td> <td>Y</td> <td>15</td> <td>INSERT、UPDATE、DELETE</td></tr> <tr><td>params</td> <td></td> <td>object</td> <td>Y</td> <td></td> <td></td></tr> <tr><td>- orderId</td> <td>CJ order id</td> <td>string</td> <td>Y</td> <td>200</td> <td>210823100016290555</td></tr> <tr><td>- storeOrderNumbers</td> <td>Store order ids</td> <td>string[]</td> <td>Y</td> <td>200</td> <td>[&quot;orderNum1&quot;]</td></tr> <tr><td>- logisticName</td> <td>logistic name</td> <td>string</td> <td>Y</td> <td>200</td> <td>CJPacket Ordinary</td></tr> <tr><td>- trackingNumber</td> <td>tracking number</td> <td>string</td> <td>Y</td> <td>200</td> <td>number12345678</td></tr> <tr><td>- trackingUrl</td> <td>tracking URL</td> <td>string</td> <td>N</td> <td>200</td> <td></td></tr> <tr><td>- trackingProvider</td> <td>logistics service provider</td> <td>string</td> <td>N</td> <td>200</td> <td>From order logistics info; may be empty for historical data, please handle null values</td></tr> <tr><td>- trackingStatus</td> <td>tracking status</td> <td>int</td> <td>Y</td> <td>20</td> <td>See <a href="#trackingstatus">trackingStatus</a> below</td></tr> <tr><td>- logisticsTrackEvents</td> <td>logistics track events</td> <td>string</td> <td>Y</td> <td>200</td> <td>JSON array serialized as a string, see <a href="#logisticstrackevents">logisticsTrackEvents</a> below</td></tr></tbody></table> <h4 id="trackingstatus"><a href="#trackingstatus" class="header-anchor">#</a> trackingStatus</h4> <table><thead><tr><th>trackingStatus</th> <th>Description</th></tr></thead> <tbody><tr><td>0</td> <td>No tracking information available at the moment</td></tr> <tr><td>1</td> <td>Warehouse Shipped Out</td></tr> <tr><td>2</td> <td>Forwarder Warehouse Received</td></tr> <tr><td>3</td> <td>Forwarder Return Initiated</td></tr> <tr><td>4</td> <td>Forwarder Shipment Dispatched</td></tr> <tr><td>5</td> <td>First-Leg International Transit</td></tr> <tr><td>6</td> <td>Arrived at Destination Country</td></tr> <tr><td>7</td> <td>Customs Clearance Initiated</td></tr> <tr><td>8</td> <td>Customs Clearance Completed</td></tr> <tr><td>9</td> <td>Last-Mile Pickup</td></tr> <tr><td>10</td> <td>Out For Delivery</td></tr> <tr><td>11</td> <td>Ready For Pickup</td></tr> <tr><td>12</td> <td>Delivered</td></tr> <tr><td>13</td> <td>Delivery Failed / Exception</td></tr> <tr><td>14</td> <td>Return</td></tr></tbody></table> <h4 id="logisticstrackevents"><a href="#logisticstrackevents" class="header-anchor">#</a> logisticsTrackEvents</h4> <p><code>logisticsTrackEvents</code> is a JSON array <strong>serialized as a string</strong>; parse it before use. Each element is one tracking event:</p> <table><thead><tr><th>Field</th> <th>Type</th> <th>Description</th></tr></thead> <tbody><tr><td>status</td> <td>int</td> <td>Status code of this event</td></tr> <tr><td>statusDesc</td> <td>string</td> <td>Status description of this event, e.g. <code>Delivered</code></td></tr> <tr><td>activity</td> <td>string</td> <td>Event description</td></tr> <tr><td>location</td> <td>string</td> <td>Event location</td></tr> <tr><td>eventTime</td> <td>string</td> <td>Event time, e.g. <code>2024-01-18 07:59:22</code></td></tr> <tr><td>thirdActivity</td> <td>string</td> <td>Event description as returned by the forwarder (raw data)</td></tr> <tr><td>thirdLocation</td> <td>string</td> <td>Event location as returned by the forwarder (raw data)</td></tr> <tr><td>thirdEventTime</td> <td>string</td> <td>Event time as returned by the forwarder (raw data)</td></tr></tbody></table> <p>Example (after parsing):</p> <div class="language-json extra-class"><pre class="language-json"><code><span class="token punctuation">[</span>
+  <span class="token punctuation">{</span>
+    <span class="token property">&quot;status&quot;</span><span class="token operator">:</span> <span class="token number">12</span><span class="token punctuation">,</span>
+    <span class="token property">&quot;statusDesc&quot;</span><span class="token operator">:</span> <span class="token string">&quot;Delivered&quot;</span><span class="token punctuation">,</span>
+    <span class="token property">&quot;activity&quot;</span><span class="token operator">:</span> <span class="token string">&quot; Delivered, PO Box&quot;</span><span class="token punctuation">,</span>
+    <span class="token property">&quot;location&quot;</span><span class="token operator">:</span> <span class="token string">&quot; NENANA,AK 99760&quot;</span><span class="token punctuation">,</span>
+    <span class="token property">&quot;eventTime&quot;</span><span class="token operator">:</span> <span class="token string">&quot;2024-01-18 07:59:22&quot;</span><span class="token punctuation">,</span>
+    <span class="token property">&quot;thirdActivity&quot;</span><span class="token operator">:</span> <span class="token string">&quot;Delivered, PO Box&quot;</span><span class="token punctuation">,</span>
+    <span class="token property">&quot;thirdLocation&quot;</span><span class="token operator">:</span> <span class="token string">&quot;NENANA,AK 99760&quot;</span><span class="token punctuation">,</span>
+    <span class="token property">&quot;thirdEventTime&quot;</span><span class="token operator">:</span> <span class="token string">&quot;2024-01-18 07:59:22&quot;</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">]</span>
+</code></pre></div><blockquote><p>Fields without a value may be omitted from an event, and fields not listed above may also appear. Parse defensively and ignore unknown fields.</p></blockquote> <h3 id="makeup-bill-message"><a href="#makeup-bill-message" class="header-anchor">#</a> Makeup Bill Message</h3> <h4 id="makeup"><a href="#makeup" class="header-anchor">#</a> MAKEUP</h4> <p>Occurs when a makeup bill is created, canceled or paid.</p> <p>Pushed to the registered <code>makeup</code> callback URL (see <a href="/en/api/api2/api/webhook.html">webhook setting</a> for registration).</p> <table><thead><tr><th>messageType</th> <th>Trigger</th> <th>params.status</th></tr></thead> <tbody><tr><td><code>INSERT</code></td> <td>Makeup bill created</td> <td><code>CREATED</code></td></tr> <tr><td><code>CANCEL</code></td> <td>Makeup bill canceled</td> <td><code>CANCELED</code></td></tr> <tr><td><code>PAID</code></td> <td>Makeup bill paid (completed)</td> <td><code>PAID</code></td></tr></tbody></table> <ul><li>Sample Payload</li></ul> <div class="language- extra-class"><pre class="language-text"><code>{
+    &quot;messageId&quot;: &quot;f3c2a1d09e8b4c5da6b7c8d9e0f1a2b3&quot;,
+    &quot;type&quot;: &quot;MAKEUP&quot;,
+    &quot;messageType&quot;: &quot;PAID&quot;,
+    &quot;openId&quot;: 12312,
+    &quot;params&quot;: {
+        &quot;orderId&quot;: &quot;BT2606061320024499900&quot;,
+        &quot;relationOrderId&quot;: &quot;SD2606060858539645300&quot;,
+        &quot;payOrderId&quot;: &quot;2605260000000001&quot;,
+        &quot;amount&quot;: 12.35,
+        &quot;reason&quot;: &quot;Postage difference&quot;,
+        &quot;type&quot;: 1,
+        &quot;diffUseType&quot;: 0,
+        &quot;status&quot;: &quot;PAID&quot;,
+        &quot;createDate&quot;: &quot;2026-06-04 10:00:00&quot;,
+        &quot;paymentDate&quot;: &quot;2026-06-04 12:00:00&quot;
+    }
+}
+</code></pre></div><blockquote><p><strong>Order number notes</strong>:</p> <ul><li><code>orderId</code> is the <strong>makeup bill number</strong>, always prefixed with <code>BT</code> (e.g. <code>BT2606061320024499900</code>); it is the unique id of this makeup bill, same as <code>orderCode</code> in the makeup list.</li> <li><code>relationOrderId</code> is the <strong>original CJ order</strong> this makeup bill is attached to; its type depends on the original order, e.g. private inventory outbound order <code>SD2606060858539645300</code>, dropshipping/direct orders, etc. Use it to look up the original order via the order query API.</li></ul></blockquote> <table><thead><tr><th>Parameter</th> <th>Definition</th> <th>Type</th> <th>Required</th> <th>Length</th> <th>Note</th></tr></thead> <tbody><tr><td>messageId</td> <td>Message Id</td> <td>string</td> <td>Y</td> <td>200</td> <td>Unique message ID; use it as an idempotency key on the consumer side</td></tr> <tr><td>type</td> <td>Data Type</td> <td>string</td> <td>Y</td> <td>20</td> <td>MAKEUP</td></tr> <tr><td>messageType</td> <td>Message Type</td> <td>string</td> <td>Y</td> <td>15</td> <td>INSERT-created, CANCEL-canceled, PAID-paid</td></tr> <tr><td>openId</td> <td>Open Id</td> <td>number</td> <td>Y</td> <td></td> <td></td></tr> <tr><td>params</td> <td></td> <td>object</td> <td>Y</td> <td></td> <td></td></tr> <tr><td>- orderId</td> <td>Makeup bill number</td> <td>string</td> <td>Y</td> <td>200</td> <td><strong><code>BT</code> prefix</strong>, unique id of this makeup bill, same as <code>orderCode</code> in the makeup list, e.g. <code>BT2606061320024499900</code></td></tr> <tr><td>- relationOrderId</td> <td>Original CJ order number</td> <td>string</td> <td>Y</td> <td>200</td> <td>The original order being made up; type varies (private inventory outbound <code>SD…</code>, dropshipping/direct, etc.), e.g. <code>SD2606060858539645300</code></td></tr> <tr><td>- payOrderId</td> <td>Makeup payment order number</td> <td>string</td> <td>N</td> <td>200</td> <td>Returned after payment</td></tr> <tr><td>- amount</td> <td>Makeup amount</td> <td>double</td> <td>Y</td> <td>(18,2)</td> <td>Unit: $ (USD)</td></tr> <tr><td>- reason</td> <td>Makeup reason</td> <td>string</td> <td>N</td> <td>500</td> <td>English</td></tr> <tr><td>- type</td> <td>Bill type</td> <td>int</td> <td>Y</td> <td>5</td> <td>1=makeup</td></tr> <tr><td>- diffUseType</td> <td>Makeup purpose</td> <td>int</td> <td>Y</td> <td>5</td> <td>0=order makeup, 1=Balance Top-up, 2=Repayment, 3=Transfer Shipping Fee</td></tr> <tr><td>- status</td> <td>Makeup bill status</td> <td>string</td> <td>Y</td> <td>20</td> <td>CREATED / CANCELED / PAID</td></tr> <tr><td>- createDate</td> <td>Create time</td> <td>string</td> <td>Y</td> <td>50</td> <td>yyyy-MM-dd HH:mm:ss</td></tr> <tr><td>- paymentDate</td> <td>Payment time</td> <td>string</td> <td>N</td> <td>50</td> <td>Returned when PAID</td></tr></tbody></table> <p>Status</p> <table><thead><tr><th>Status</th> <th>Description</th></tr></thead> <tbody><tr><td>CREATED</td> <td>Makeup bill created</td></tr> <tr><td>CANCELED</td> <td>Makeup bill canceled</td></tr> <tr><td>PAID</td> <td>Makeup bill paid</td></tr></tbody></table> <h3 id="private-order-message"><a href="#private-order-message" class="header-anchor">#</a> Private Order Message</h3> <h4 id="private-order"><a href="#private-order" class="header-anchor">#</a> PRIVATE_ORDER</h4> <p>Occurs when a private order (SY order / private inventory order) status changes.</p> <p>Pushed to the registered <code>privateOrder</code> callback URL (see <a href="/en/api/api2/api/webhook.html">webhook setting</a> for registration) when a private order (order number prefixed with <code>SY</code>) changes status. Only SY orders are pushed (dropshipping/deposit orders excluded).</p> <ul><li>Sample Payload</li></ul> <div class="language- extra-class"><pre class="language-text"><code>{
+    &quot;messageId&quot;: &quot;a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6&quot;,
+    &quot;type&quot;: &quot;PRIVATE_ORDER&quot;,
+    &quot;messageType&quot;: &quot;UPDATE&quot;,
+    &quot;openId&quot;: 12312,
+    &quot;params&quot;: {
+        &quot;orderId&quot;: &quot;SY2606061320024499900&quot;,
+        &quot;orderNumber&quot;: &quot;shop_order_123&quot;,
+        &quot;status&quot;: &quot;SHIPPED&quot;,
+        &quot;orderType&quot;: 2,
+        &quot;createDate&quot;: &quot;2026-06-04 10:00:00&quot;,
+        &quot;paymentDate&quot;: &quot;2026-06-04 12:00:00&quot;,
+        &quot;deliveryDate&quot;: &quot;2026-06-05 09:00:00&quot;,
+        &quot;completeDate&quot;: null
+    }
+}
+</code></pre></div><table><thead><tr><th>Parameter</th> <th>Definition</th> <th>Type</th> <th>Required</th> <th>Length</th> <th>Note</th></tr></thead> <tbody><tr><td>messageId</td> <td>Message Id</td> <td>string</td> <td>Y</td> <td>200</td> <td>Unique message ID; use it as an idempotency key on the consumer side</td></tr> <tr><td>type</td> <td>Data Type</td> <td>string</td> <td>Y</td> <td>20</td> <td>PRIVATE_ORDER</td></tr> <tr><td>messageType</td> <td>Message Type</td> <td>string</td> <td>Y</td> <td>15</td> <td>UPDATE - status change</td></tr> <tr><td>openId</td> <td>Open Id</td> <td>number</td> <td>Y</td> <td></td> <td></td></tr> <tr><td>params</td> <td></td> <td>object</td> <td>Y</td> <td></td> <td></td></tr> <tr><td>- orderId</td> <td>Private order number</td> <td>string</td> <td>Y</td> <td>200</td> <td>Number rule: fixed <strong><code>SY</code></strong> prefix + 19-digit number (snowflake id), e.g. <code>SY2606061320024499900</code></td></tr> <tr><td>- orderNumber</td> <td>Store order number</td> <td>string</td> <td>N</td> <td>200</td> <td></td></tr> <tr><td>- status</td> <td>Order status name</td> <td>string</td> <td>Y</td> <td>30</td> <td>See status table below</td></tr> <tr><td>- orderType</td> <td>Order type</td> <td>int</td> <td>Y</td> <td>5</td> <td><code>2</code>=stock-up (private inventory order / SY order). The private-order webhook currently only pushes SY orders, so orderType is always <code>2</code></td></tr> <tr><td>- createDate</td> <td>Create time</td> <td>string</td> <td>Y</td> <td>50</td> <td>yyyy-MM-dd HH:mm:ss</td></tr> <tr><td>- paymentDate</td> <td>Payment time</td> <td>string</td> <td>N</td> <td>50</td> <td>Returned when paid</td></tr> <tr><td>- deliveryDate</td> <td>Dispatch (outbound) time</td> <td>string</td> <td>N</td> <td>50</td> <td>Returned when shipped</td></tr> <tr><td>- completeDate</td> <td>Completion time</td> <td>string</td> <td>N</td> <td>50</td> <td>Returned when completed</td></tr></tbody></table> <p>Status</p> <table><thead><tr><th>status</th> <th>Description</th></tr></thead> <tbody><tr><td>WAIT_PAY</td> <td>Awaiting payment</td></tr> <tr><td>PAYMENT_INCOMING</td> <td>Payment incoming</td></tr> <tr><td>PAID</td> <td>Paid, pending</td></tr> <tr><td>WAIT_SHIPMENT</td> <td>Awaiting dispatch</td></tr> <tr><td>INTERCEPTING / INTERCEPT</td> <td>Intercepting / intercepted</td></tr> <tr><td>SHIPPED</td> <td>Dispatched</td></tr> <tr><td>COMPLETED</td> <td>Completed</td></tr> <tr><td>OVER</td> <td>Closed</td></tr> <tr><td>CANCELLED</td> <td>Canceled</td></tr> <tr><td>REFUND_COMPLETE</td> <td>Dispute refund completed</td></tr> <tr><td>RESEND_OVER</td> <td>Dispute resend completed</td></tr></tbody></table> <h3 id="wallet-message"><a href="#wallet-message" class="header-anchor">#</a> Wallet Message</h3> <h4 id="wallet"><a href="#wallet" class="header-anchor">#</a> WALLET</h4> <p>Occurs when a wallet billing record is created, or its amount or status changes.</p> <p>Pushed to the registered <code>wallet</code> callback URL (see &quot;6 Wallet Notifications&quot; in <a href="/en/api/api2/api/webhook.html">webhook setting</a> for registration and subscription rules). The data comes from the same billing record table as My CJ → Wallet → Billing History.</p> <table><thead><tr><th>messageType</th> <th>When</th></tr></thead> <tbody><tr><td><code>CREATED</code></td> <td>A new billing record is created</td></tr> <tr><td><code>UPDATED</code></td> <td>The amount (amount, fee, balance before, balance after) or status of an existing record changes</td></tr></tbody></table> <ul><li>Sample Payload</li></ul> <div class="language- extra-class"><pre class="language-text"><code>{
+    &quot;messageId&quot;: &quot;5b0f3c2e-8a1d-3e4f-9c7b-2d6e8f1a4b3c&quot;,
+    &quot;messageType&quot;: &quot;CREATED&quot;,
+    &quot;params&quot;: {
+        &quot;id&quot;: &quot;2100000000000000001&quot;,
+        &quot;orderId&quot;: &quot;SD2610230000000000001&quot;,
+        &quot;type&quot;: &quot;4&quot;,
+        &quot;status&quot;: &quot;1&quot;,
+        &quot;createDate&quot;: 1792742400000,
+        &quot;amount&quot;: 12.35,
+        &quot;feeAmount&quot;: 0.0,
+        &quot;balanceBefore&quot;: 120.5,
+        &quot;balanceAfter&quot;: 132.85,
+        &quot;currency&quot;: &quot;USD&quot;,
+        &quot;eventTime&quot;: 1792742399000
+    },
+    &quot;type&quot;: &quot;WALLET&quot;
+}
+</code></pre></div><table><thead><tr><th>Parameter</th> <th>Definition</th> <th>Type</th> <th>Required</th> <th>Length</th> <th>Note</th></tr></thead> <tbody><tr><td>messageId</td> <td>Message Id</td> <td>string</td> <td>Y</td> <td>200</td> <td>Unique message ID, generated from the message content; unchanged when the same message is delivered again. Use it as an idempotency key on the consumer side</td></tr> <tr><td>type</td> <td>Data Type</td> <td>string</td> <td>Y</td> <td>20</td> <td>WALLET</td></tr> <tr><td>messageType</td> <td>Message Type</td> <td>string</td> <td>Y</td> <td>15</td> <td>CREATED - new record, UPDATED - amount or status changed</td></tr> <tr><td>params</td> <td></td> <td>object</td> <td>Y</td> <td></td> <td></td></tr> <tr><td>- id</td> <td>Billing record ID</td> <td>string</td> <td>Y</td> <td>32</td> <td>The same as the <code>id</code> returned by &quot;Query Billing History&quot;</td></tr> <tr><td>- orderId</td> <td>Related order number</td> <td>string</td> <td>N</td> <td>200</td> <td>The related number recorded on the billing record; depending on the transaction type it may be an order number, a sub-order number, a dispute number, etc., so it cannot always be used to query an order. Omitted when there is none, and may be an empty string</td></tr> <tr><td>- type</td> <td>Transaction type code</td> <td>string</td> <td>Y</td> <td>5</td> <td>Internal payment code, not the same code set as <code>tradeType</code> in &quot;Query Billing History&quot;; see &quot;6.3 Transaction Type Codes&quot; in <a href="/en/api/api2/api/webhook.html">webhook setting</a></td></tr> <tr><td>- status</td> <td>Record status</td> <td>string</td> <td>Y</td> <td>1</td> <td>0 Pending, 1 Success, 2 Failed, 3 Frozen, 4 Failed(Canceled), 5 / 6 Pending (withdrawal in progress); a payment cancelled by the customer is pushed as 2 (in Billing History, order payment, deposit, CJ PRIME and store purchase records then show Failed(Canceled))</td></tr> <tr><td>- createDate</td> <td>Create time</td> <td>number</td> <td>Y</td> <td>13</td> <td>UTC milliseconds; the same instant as <code>createDate</code> in &quot;Query Billing History&quot;</td></tr> <tr><td>- amount</td> <td>Amount</td> <td>number</td> <td>N</td> <td>(18,2)</td> <td>USD; the same as <code>copeMoney</code> in &quot;Query Billing History&quot; (all values observed so far are non-negative). Compare <code>balanceBefore</code> and <code>balanceAfter</code> to tell whether and how the wallet balance changed</td></tr> <tr><td>- feeAmount</td> <td>Fee</td> <td>number</td> <td>N</td> <td>(18,2)</td> <td>The raw value recorded on the billing record (all values observed so far are 0)</td></tr> <tr><td>- balanceBefore</td> <td>Balance before</td> <td>number</td> <td>N</td> <td>(18,2)</td> <td>USD; combined wallet balance, see &quot;6.2&quot; in <a href="/en/api/api2/api/webhook.html">webhook setting</a></td></tr> <tr><td>- balanceAfter</td> <td>Balance after</td> <td>number</td> <td>N</td> <td>(18,2)</td> <td>USD; same basis as balanceBefore</td></tr> <tr><td>- currency</td> <td>Currency</td> <td>string</td> <td>Y</td> <td>3</td> <td>Always USD</td></tr> <tr><td>- eventTime</td> <td>Change time</td> <td>number</td> <td>N</td> <td>13</td> <td>When this change was written to the billing record, UTC milliseconds, second precision; for <code>UPDATED</code> it is the time of this change</td></tr></tbody></table> <blockquote><p>Fields in <code>params</code> that have no value (<code>null</code>) are omitted entirely. Some records do not carry balances (e.g. payments made directly with PayPal, a bank card or other third-party channels, and refunds returned to them); <code>balanceBefore</code> and <code>balanceAfter</code> are then omitted. The same message may be delivered more than once (same <code>messageId</code>); deduplicate by <code>messageId</code>. Messages are not guaranteed to arrive in order; overwrite by <code>params.id</code> and keep the later <code>eventTime</code>. Do not calculate the balance by adding up messages. Reply <code>200</code> to the registration test message (<code>messageId</code> = <code>wallet-registration-check</code>) and do not book it.</p></blockquote> <h2 id="listening-example"><a href="#listening-example" class="header-anchor">#</a> Listening example</h2> <h3 id="dispute-message"><a href="#dispute-message" class="header-anchor">#</a> Dispute Message</h3> <h4 id="dispute-info"><a href="#dispute-info" class="header-anchor">#</a> DISPUTE_INFO</h4> <p>Pushed to the callback URL registered for the <code>dispute</code> topic (see
+<a href="/en/api/api2/api/webhook.html">Webhook setting</a>) when a dispute changes state.</p> <div class="custom-block warning"><p class="custom-block-title">Trigger: status changes only</p> <p>This message is pushed <strong>only</strong> on the following dispute transitions: created, canceled,
+refused, refund agreed, reissue agreed.</p> <p><strong>A new reply from CJ support does NOT trigger this message.</strong> To detect &quot;the other side
+replied&quot;, use the <code>updateDate</code> field returned by the
+<a href="/en/api/api2/api/dispute.html">dispute list</a> endpoint, or poll
+<a href="/en/api/api2/api/dispute.html">Query dispute messages</a>.</p></div> <div class="custom-block warning"><p class="custom-block-title">This message covers less than the dispute query endpoints</p> <p>Only disputes on orders that can be resolved to a store are pushed, whereas the query/reply
+dispute endpoints cover <strong>all disputes under your account</strong> (including Excel-imported,
+dropshipping and manually created orders).</p> <p>So you may find a dispute that the API <strong>can read and reply to, but never delivers a webhook
+for</strong>. That is expected behaviour, not a delivery failure. Do not treat webhooks as a complete
+list of your disputes — reconcile periodically against the dispute list endpoint.</p></div> <h4 id="dispute-message-body"><a href="#dispute-message-body" class="header-anchor">#</a> Dispute message body</h4> <div class="language- extra-class"><pre class="language-text"><code>{
+    &quot;messageId&quot;: &quot;8a5a4bee89624c1d92c5c97fc5ffe80b&quot;,
+    &quot;type&quot;: &quot;DISPUTE_INFO&quot;,
+    &quot;messageType&quot;: &quot;UPDATE&quot;,
+    &quot;params&quot;: {
+        &quot;orderId&quot;: &quot;DR2607310110220326400&quot;,
+        &quot;orderNumber&quot;: &quot;SJ2026073109102101&quot;,
+        &quot;disputeId&quot;: &quot;SH2607310111281298500&quot;,
+        &quot;disputeReason&quot;: &quot;Unfulfilled Order Cancellation&quot;,
+        &quot;disputeType&quot;: 1,
+        &quot;status&quot;: 1,
+        &quot;productInfoList&quot;: [
+            {
+                &quot;lineItemId&quot;: &quot;2607310110230320300&quot;,
+                &quot;productId&quot;: &quot;2607080144540646400&quot;,
+                &quot;variantId&quot;: &quot;2607080144550640600&quot;,
+                &quot;price&quot;: 158.73,
+                &quot;quantity&quot;: 5
+            }
+        ]
+    }
+}
+</code></pre></div><table><thead><tr><th>Field</th> <th>Definition</th> <th>Type</th> <th>Length</th> <th>Note</th></tr></thead> <tbody><tr><td>messageId</td> <td>Message Id</td> <td>string</td> <td>200</td> <td></td></tr> <tr><td>type</td> <td>Data type</td> <td>string</td> <td>200</td> <td>always <strong><code>DISPUTE_INFO</code></strong></td></tr> <tr><td>messageType</td> <td>Message type</td> <td>string</td> <td>15</td> <td>INSERT, UPDATE, DELETE</td></tr> <tr><td>params</td> <td></td> <td>object</td> <td></td> <td></td></tr> <tr><td>- orderId</td> <td>CJ order id</td> <td>string</td> <td>200</td> <td></td></tr> <tr><td>- orderNumber</td> <td>Store order number</td> <td>string</td> <td>200</td> <td></td></tr> <tr><td>- disputeId</td> <td>Dispute id</td> <td>string</td> <td>200</td> <td>use it to call the dispute message endpoints</td></tr> <tr><td>- businessDisputeId</td> <td>Business dispute id</td> <td>string</td> <td>200</td> <td>may be empty</td></tr> <tr><td>- disputeReason</td> <td>Dispute reason</td> <td>string</td> <td>200</td> <td></td></tr> <tr><td>- disputeType</td> <td>Dispute type</td> <td>integer</td> <td>10</td> <td>1 - refund, 2 - reissue</td></tr> <tr><td>- status</td> <td>Push status</td> <td>integer</td> <td>10</td> <td><strong>a number</strong>, see the table below</td></tr> <tr><td>- refuseReason</td> <td>Refuse reason</td> <td>string</td> <td>500</td> <td>present only when status=3</td></tr> <tr><td>- refundAmount</td> <td>Refund amount</td> <td>BigDecimal</td> <td>(18,2)</td> <td>in $ (USD), present only when status=4</td></tr> <tr><td>- totalAmount</td> <td>Order total amount</td> <td>BigDecimal</td> <td>(18,2)</td> <td>in $ (USD), present only when status=4</td></tr> <tr><td>- reissueOrderId</td> <td>Reissue order id</td> <td>string</td> <td>100</td> <td>present only when status=5</td></tr> <tr><td>- trackingNumber</td> <td>Reissue tracking no.</td> <td>string</td> <td>100</td> <td>present only when status=5</td></tr> <tr><td>- finallyDate</td> <td>Final processing time</td> <td>string</td> <td>50</td> <td>format <code>yyyy-MM-dd HH:mm:ss</code></td></tr> <tr><td>- remark</td> <td>Remark</td> <td>string</td> <td>500</td> <td>reserved; rarely sent at present</td></tr> <tr><td>- vouche</td> <td>Voucher</td> <td>string</td> <td>500</td> <td>reserved; rarely sent at present</td></tr> <tr><td>- refundNotes</td> <td>Refund notes</td> <td>string</td> <td>500</td> <td>reserved; rarely sent at present</td></tr> <tr><td>- productInfoList</td> <td>Product info</td> <td>Object[]</td> <td></td> <td></td></tr> <tr><td>- - lineItemId</td> <td>lineItem id</td> <td>string</td> <td>100</td> <td></td></tr> <tr><td>- - productId</td> <td>Product id</td> <td>string</td> <td>200</td> <td></td></tr> <tr><td>- - variantId</td> <td>Variant id</td> <td>string</td> <td>200</td> <td></td></tr> <tr><td>- - parentProductId</td> <td>Parent product id</td> <td>string</td> <td>200</td> <td>for bundle/POD items; absent otherwise</td></tr> <tr><td>- - parentVariantId</td> <td>Parent variant id</td> <td>string</td> <td>200</td> <td>same as above</td></tr> <tr><td>- - price</td> <td>Product price</td> <td>BigDecimal</td> <td>(18,2)</td> <td>in $ (USD)</td></tr> <tr><td>- - quantity</td> <td>Quantity</td> <td>integer</td> <td>10</td> <td></td></tr></tbody></table> <p>status values (<strong>note these are numbers, not strings</strong>)</p> <table><thead><tr><th>Value</th> <th>Meaning</th> <th>When it fires</th> <th>Extra fields carried</th></tr></thead> <tbody><tr><td>1</td> <td>Dispute created</td> <td>dispute created; or out-of-stock notice</td> <td>—</td></tr> <tr><td>2</td> <td>Dispute canceled</td> <td>dispute canceled</td> <td>—</td></tr> <tr><td>3</td> <td>Dispute refused</td> <td>dispute refused</td> <td><code>refuseReason</code></td></tr> <tr><td>4</td> <td>Refund agreed</td> <td>refund completed</td> <td><code>refundAmount</code>, <code>totalAmount</code></td></tr> <tr><td>5</td> <td>Reissue agreed</td> <td>reissue agreed</td> <td><code>reissueOrderId</code>, <code>trackingNumber</code></td></tr></tbody></table> <blockquote><p>All other fields (<code>orderId</code> / <code>orderNumber</code> / <code>disputeId</code> / <code>disputeReason</code> / <code>disputeType</code> /
+<code>businessDisputeId</code> / <code>productInfoList</code> …) may appear under any status.
+<code>finallyDate</code> is not sent while the dispute has no final outcome yet (typically status=1).</p></blockquote> <div class="custom-block warning"><p class="custom-block-title">The body carries no openId; fields appear only when present</p> <p>The pushed body has <strong>only 4 top-level keys</strong>: <code>messageId</code> / <code>type</code> / <code>messageType</code> / <code>params</code>.
+It does <strong>not</strong> include <code>openId</code>. The signing secret is your own openId (available in your open
+platform account info) — it is not carried in the payload.</p> <p>Fields inside <code>params</code> <strong>appear only when they have a value</strong>; null fields are omitted rather
+than sent as <code>&quot;key&quot;: null</code>. For example a newly created dispute (status=1) carries no
+<code>refuseReason</code> / <code>refundAmount</code> / <code>reissueOrderId</code> / <code>finallyDate</code>. Parse defensively — do not
+assume a key is always present.</p> <p>The example above is taken from a <strong>real push</strong> captured on 2026-09-21, for <strong>status=1
+(dispute created)</strong>. Other statuses carry additional fields — see the status table below.</p></div> <div class="custom-block tip"><p class="custom-block-title">A validation request is sent at registration time</p> <p>When you call the webhook setting endpoint, CJ first sends a test payload with <strong>exactly the
+same structure</strong> to the callback URL you provided, to verify connectivity. Your service must
+return <strong>HTTP 200 within 3 seconds</strong>, otherwise registration fails. Make sure the validation
+payload also deserializes correctly — in particular, <code>status</code> is a number.</p> <p>⚠️ <strong>The validation payload and the real push payload are not identical</strong>: the validation payload
+additionally carries <code>openId</code> and has no <code>productInfoList</code>. Write your parser against the real
+push payload shown above, not against the validation payload.</p></div> <h3 id="example"><a href="#example" class="header-anchor">#</a> Example</h3> <div class="language- extra-class"><pre class="language-text"><code>package com.cj.cn.controller;
+
+import com.alibaba.fastjson.JSON;
+import com.cj.cn.constant.callback.domain.CallbackParams;
+import com.cj.cn.util.result.Result;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+/**
+ * CJ Webhook Listening Example
+ *
+ * @author : kay
+ */
+@RestController
+@RequestMapping(&quot;/webhookListener&quot;)
+@Slf4j
+public class TestController {
+
+    @PostMapping(&quot;/productMessage&quot;)
+    public Result productMessage(@RequestBody @Validated CallbackParams query) {
+        log.info(&quot;product message:{}&quot;, JSON.toJSONString(query));
+        return Result.success(Boolean.TRUE);
+    }
+}
+</code></pre></div><div class="language- extra-class"><pre class="language-text"><code>package com.cj.cn.constant.callback.domain;
+
+import lombok.Data;
+
+/**
+ * @author : kay
+ */
+@Data
+public class CallbackParams {
+    private String messageId;
+    private String type;
+    private Object params;
+}
+</code></pre></div><div class="language- extra-class"><pre class="language-text"><code>package com.cj.cn.constant.callback.domain;
+
+import lombok.Getter;
+import org.springframework.util.StringUtils;
+
+/**
+ * @author : kay
+ */
+@Getter
+public enum CallbackBusinessTypeEnum {
+    PRODUCT,
+    VARIANT,
+    STOCK;
+
+    public static CallbackBusinessTypeEnum create(String name) {
+        if (!StringUtils.isEmpty(name)) {
+            for (CallbackBusinessTypeEnum typeEnum: CallbackBusinessTypeEnum.values()) {
+                if (typeEnum.name().equals(name.toUpperCase())) {
+                    return typeEnum;
+                }
+            }
+        }
+        return null;
+    }
+}
+</code></pre></div></div> <footer class="page-edit"><!----> <!----></footer> <div class="page-nav"><p class="inner"><span class="prev">
+      ←
+      <a href="/en/api/start/Products-Synchronization-Processing.html" class="prev">
+        Products Synchronization Processing
+      </a></span> <span class="next"><a href="/en/api/start/sandbox.html">
+        Sandbox
+      </a>
+      →
+    </span></p></div> </main></div><div class="global-ui"><!----></div></div>
+    <script src="/assets/js/app.7accdc62.js" defer></script><script src="/assets/js/2.0d336a7f.js" defer></script><script src="/assets/js/1.b74792b4.js" defer></script><script src="/assets/js/68.f46e6624.js" defer></script>
+  </body>
+</html>

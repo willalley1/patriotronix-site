@@ -103,19 +103,6 @@
   text-align: right;
 }
 
-.factLink {
-  color: var(--color-gold);
-  text-align: right;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.asideNote a {
-  color: var(--color-gold);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 .asideNote {
   margin-top: 14px;
   padding-top: 12px;
