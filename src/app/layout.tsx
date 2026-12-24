@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { Chakra_Petch, IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
 
+import { Analytics } from "@/components/Analytics";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { pages } from "@/lib/pages";
+import MobileCaptureBar from "@/components/MobileCaptureBar";
+import { isWaitlistEnabled } from "@/lib/meridian-forms";
 import { site } from "@/lib/site";
 
 import "./globals.css";
@@ -29,27 +31,70 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
-/** Defaults only. Each page sets its own search and sharing tags with `pageMetadata`. */
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL(`https://${site.domain}`),
   title: {
-    default: pages.home.fullTitle,
-    template: `%s · ${site.name}`,
+    default: "Patriotronix — systems, silicon, software",
+    template: "%s · Patriotronix",
   },
   description: site.positioning,
   applicationName: site.name,
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    title: "Patriotronix — systems, silicon, software",
+    description: site.positioning,
+    url: `https://${site.domain}`,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Patriotronix — systems, silicon, software",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Patriotronix — systems, silicon, software",
+    description: site.positioning,
+    images: ["/twitter-image"],
+  },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const waitlistEnabled = isWaitlistEnabled();
+  const organizationJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `https://${site.domain}/#organization`,
+    name: site.name,
+    url: `https://${site.domain}`,
+    description: site.positioning,
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "general enquiries",
+      email: site.contactEmail,
+    },
+  };
   return (
     <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <body>
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        <Header />
+        <Header waitlistEnabled={waitlistEnabled} />
         <main id="main">{children}</main>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
         <Footer />
+        <MobileCaptureBar enabled={waitlistEnabled} />
+        <Analytics />
       </body>
     </html>
   );

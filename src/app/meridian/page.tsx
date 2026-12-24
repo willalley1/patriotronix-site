@@ -1,8 +1,10 @@
 import Link from "next/link";
 
 import { MeridianBoard } from "@/components/MeridianBoard";
+import PublicRecordPanel from "@/components/PublicRecordPanel";
 import { Section } from "@/components/Section";
 import { WaitlistCapture } from "@/components/WaitlistCapture";
+import { isWaitlistEnabled } from "@/lib/meridian-forms";
 import { pageMetadata } from "@/lib/metadata";
 import p from "@/styles/pages.module.css";
 
@@ -113,6 +115,7 @@ const captions = [
 ] as const;
 
 export default function MeridianPage() {
+  const waitlistOpen = isWaitlistEnabled();
   return (
     <>
       <header className={p.hero}>
@@ -127,7 +130,7 @@ export default function MeridianPage() {
             </p>
             <div className={p.ctas}>
               <Link href="#waitlist" className="btn btnPrimary">
-                Join the waitlist
+                {waitlistOpen ? "Join the waitlist" : "Waitlist status"}
               </Link>
               <Link href="#board" className="btn">
                 See the board
@@ -196,6 +199,7 @@ export default function MeridianPage() {
         lede="The board replays recorded-shape pipeline traces. It shows the shape of the system and the language it uses; it is not a live feed and it carries no trading result."
       >
         <MeridianBoard />
+        <PublicRecordPanel />
 
         <div className={styles.captions}>
           {captions.map((caption) => (
@@ -309,7 +313,11 @@ export default function MeridianPage() {
         index="07"
         name="WAITLIST"
         title="Be first when Meridian opens."
-        lede="One field when it is ready. For now the signup route is still being connected, so nothing is collected and nothing is promised."
+        lede={
+          waitlistOpen
+            ? "One field and a consent box. Double opt-in, unsubscribe in one click, and no performance marketing."
+            : "One field when it is ready. For now the signup route is still being connected, so nothing is collected and nothing is promised."
+        }
       >
         <WaitlistCapture />
       </Section>

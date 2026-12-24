@@ -126,11 +126,6 @@ export const services: Record<ServiceKey, Service> = {
       "What exists today: code, data feeds, order flow.",
       "The incident or limit behind the request, without credentials or account details.",
     ],
-    example: {
-      tag: "REPRESENTATIVE · CLIENT WITHHELD",
-      title: "Market-data pipeline",
-      text: "A venue-normalised quote and book pipeline with gap detection and replay. Problem: three feeds, three timestamp conventions, one confusing incident. Approach: normalise at the edge, record everything, alert on silence.",
-    },
     related: ["customSoftware", "dataDashboards", "developerTools"],
   },
 
@@ -180,11 +175,6 @@ export const services: Record<ServiceKey, Service> = {
       "How the device is powered and where it will live.",
       "What it does now, what it should do, and how many you plan to build.",
     ],
-    example: {
-      tag: "REPRESENTATIVE · CLIENT WITHHELD",
-      title: "Bench instrumentation",
-      text: "ESP32 firmware for a sensor rig: drivers, OTA updates and a local display that keeps working when Wi-Fi does not. Problem: readings that could not be trusted after a reboot. Approach: write state to flash, log the boot reason, show it.",
-    },
     related: ["dataDashboards", "customSoftware", "developerTools"],
   },
 
