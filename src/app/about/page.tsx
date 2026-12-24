@@ -63,8 +63,8 @@ export default function AboutPage() {
                 <span className={p.factValue}>Systems, silicon, software</span>
               </div>
               <div className={p.fact}>
-                <span className={p.factLabel}>Shipping to</span>
-                <span className={p.factValue}>United States</span>
+                <span className={p.factLabel}>Store</span>
+                <span className={p.factValue}>In-house · checkout off until configured</span>
               </div>
               <div className={p.fact}>
                 <span className={p.factLabel}>Flagship</span>
@@ -122,8 +122,8 @@ export default function AboutPage() {
               Each one makes the others less likely to be fiction.
             </p>
             <p className={p.note}>
-              Meridian claims are reviewed before launch. The disclosure page will state, in plain
-              language, that Meridian is software and nothing here is financial advice.
+              Meridian claims are reviewed before launch. The Meridian disclosure draft states, in
+              plain language, that Meridian is software and nothing here is financial advice.
             </p>
           </div>
         </div>
@@ -137,11 +137,23 @@ export default function AboutPage() {
       >
         <div className={p.grid3}>
           <article className={p.card}>
+            <span className={p.cardTag}>MISSION</span>
+            <h3 className={p.cardTitle}>Mission</h3>
+            <p className={p.cardText}>
+              Protecting individual American service members and approved American contractors —
+              especially away from vehicles, bases and heavy equipment. Draft wording, under owner
+              review.
+            </p>
+            <Link href="/mission" className={p.note}>
+              Read the mission →
+            </Link>
+          </article>
+          <article className={p.card}>
             <span className={p.cardTag}>SYSTEMS</span>
             <h3 className={p.cardTitle}>Meridian</h3>
             <p className={p.cardText}>
               The flagship build. Pre-launch, paper trading, with an illustrative board and a
-              waitlist that opens when the public feed does.
+              waitlist that stays gated until Meridian&apos;s routes, CORS and email are live.
             </p>
             <Link href="/meridian" className={p.note}>
               Inside Meridian →
@@ -151,8 +163,9 @@ export default function AboutPage() {
             <span className={p.cardTag}>PARTS</span>
             <h3 className={p.cardTitle}>Store</h3>
             <p className={p.cardText}>
-              Six collections and fifteen launch SKUs. Nothing is listed until it is in hand, with
-              a datasheet and a shipping time we can hit.
+              Products and collections come from the live inventory register. Nothing is listed
+              until it is in hand with a real price, stock count and whatever datasheet has been
+              supplied.
             </p>
             <Link href="/store" className={p.note}>
               See the shelf →
