@@ -217,27 +217,28 @@ export default function SoftwarePage() {
           </article>
 
           <article className={p.card}>
-            <span className={p.cardTag}>REPRESENTATIVE · CLIENT WITHHELD</span>
-            <h3 className={p.cardTitle}>Market-data pipeline</h3>
+            <span className={p.cardTag}>PLACEHOLDER · REPRESENTATIVE WORK</span>
+            <h3 className={p.cardTitle}>Market-data pipeline (example only)</h3>
             <p className={p.cardText}>
-              A venue-normalised quote and book pipeline with gap detection and replay. Problem:
-              three feeds, three timestamp conventions, one confusing incident. Approach: normalise
-              at the edge, record everything, alert on silence.
+              Placeholder copy pending owner approval and client permission. This is not a client
+              case study and not a claim of delivered work. The intended shape: a venue-normalised
+              quote and book pipeline with gap detection and replay.
             </p>
           </article>
 
           <article className={p.card}>
-            <span className={p.cardTag}>REPRESENTATIVE · CLIENT WITHHELD</span>
-            <h3 className={p.cardTitle}>Bench instrumentation</h3>
+            <span className={p.cardTag}>PLACEHOLDER · REPRESENTATIVE WORK</span>
+            <h3 className={p.cardTitle}>Bench instrumentation (example only)</h3>
             <p className={p.cardText}>
-              ESP32 firmware for a sensor rig: drivers, OTA updates and a local display that keeps
-              working when Wi-Fi does not. Problem: readings that could not be trusted after a
-              reboot. Approach: write state to flash, log the boot reason, show it.
+              Placeholder copy pending owner approval and client permission. This is not a client
+              case study and not a claim of delivered work. The intended shape: ESP32 firmware for
+              a sensor rig with drivers, OTA updates and a local display.
             </p>
           </article>
         </div>
         <p className={p.note}>
-          No logo wall, no invented testimonials. Named case studies go up when permission exists.
+          No logo wall, no invented testimonials. The two example cards above are visibly labelled
+          placeholders until the owner approves real case studies and permission exists.
         </p>
       </Section>
 
