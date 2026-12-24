@@ -183,6 +183,7 @@ Fonts are self-hosted through `next/font/google`; `globals.css` only re-points M
 | `/` | Homepage: three arms, Meridian strip, live D1 store shelf, services, proof, capture |
 | `/meridian` | Story, illustrative Signal Board, gated public-record panel, process, safety, engineering, FAQ, gated waitlist. Indexed as a pre-launch teaser |
 | `/software` | Six service lines, process, engagements, visibly labelled representative work |
+| `/software/*` | One page per service line; copy in `src/lib/services.ts` |
 | `/store` | Storefront from D1: collections, featured/latest stock, trust row, honest empty state |
 | `/store/collections/[handle]` | Collection browse: URL filters (brand, min/max price, in stock), sort and 24-per-page paging |
 | `/store/products/[handle]` | Product detail: gallery, variants, stock, box, compatibility, specs, facts, supplier, shipping/returns draft note, datasheet, notify, Product JSON-LD |
