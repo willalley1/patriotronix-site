@@ -1,16 +1,9 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import LegalDocument from "@/components/legal/LegalDocument";
-import { legalRobots } from "@/lib/indexing";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Meridian disclosure (draft)",
-  description:
-    "Draft Meridian disclosure: software not a fund, no custody, no advice, no performance figures before live, public records live-only and delayed.",
-  alternates: { canonical: "/legal/meridian" },
-  robots: legalRobots(),
-};
+export const metadata = pageMetadata("legalMeridian");
 
 export default function MeridianDisclosureDraftPage() {
   return (
@@ -22,8 +15,8 @@ export default function MeridianDisclosureDraftPage() {
       <p>
         <strong>DRAFT — PENDING COUNSEL.</strong> This disclosure applies to Meridian and to every
         Meridian statement on patriotronix.com. Meridian is Patriotronix&apos;s own pre-launch
-        trading system. Counsel sign-off is required before this page or the Meridian page is
-        indexed.
+        trading system. Counsel sign-off is required before this page is indexed. The
+        Meridian page is indexed by owner decision while counsel review is pending.
       </p>
 
       <h2>1. Software, not a fund or adviser</h2>

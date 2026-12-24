@@ -1,5 +1,8 @@
+import type { Page } from "./pages";
+
 /**
- * Counsel-approved indexing gate for /legal/** and /meridian.
+ * Counsel-approved indexing gate for /legal/**. /meridian left it on 2026-12-22,
+ * when the owner chose to list that page ahead of counsel's review.
  *
  * Default: OFF — those pages render `noindex` robots metadata and stay out of
  * the sitemap, exactly as shipped. Set `NEXT_PUBLIC_LEGAL_INDEXED=on` in the
@@ -12,21 +15,7 @@ export function counselApprovedIndexing(): boolean {
   return process.env.NEXT_PUBLIC_LEGAL_INDEXED === "on";
 }
 
-/** Robots metadata for counsel-gated pages: noindex until sign-off, indexable after. */
-export function legalRobots(): { index: boolean; follow: boolean } {
-  return counselApprovedIndexing()
-    ? { index: true, follow: true }
-    : { index: false, follow: true };
+/** Whether search engines may list a page, from its setting in `src/lib/pages.ts`. */
+export function isIndexed(page: { indexed: Page["indexed"] }): boolean {
+  return page.indexed === "after-counsel" ? counselApprovedIndexing() : page.indexed;
 }
-
-/** Apex routes that join the sitemap only under the same gate as `legalRobots()`. */
-export const COUNSEL_GATED_ROUTES = [
-  "/meridian",
-  "/legal",
-  "/legal/privacy",
-  "/legal/terms",
-  "/legal/store",
-  "/legal/accessibility",
-  "/legal/meridian",
-  "/legal/claims",
-] as const;

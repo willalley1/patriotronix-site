@@ -1,16 +1,8 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 import p from "@/styles/pages.module.css";
 
-export const metadata: Metadata = {
-  title: "Mission",
-  description:
-    "Patriotronix is building toward better protection for individual American service members and approved American contractors — especially when they are away from vehicles, bases and heavy equipment.",
-  alternates: { canonical: "/mission" },
-  // Default indexable. The owner reviews the wording before the page goes live;
-  // /meridian and /legal stay noindex — this gate is not in this file.
-  // See AGENTS.md: the page is indexable once the owner approves the copy.
-};
+export const metadata = pageMetadata("mission");
 
 const draftCopy = `
 Bring them home.

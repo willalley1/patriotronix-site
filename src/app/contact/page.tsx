@@ -1,18 +1,12 @@
-import type { Metadata } from "next";
-
 import ContactForm from "@/components/ContactForm";
 import { Section } from "@/components/Section";
 import { isContactFormEnabled } from "@/lib/meridian-forms";
 import { meridianApiOrigin } from "@/lib/meridian";
+import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 import p from "@/styles/pages.module.css";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description:
-    "Project enquiries, store support, Meridian questions and press. Replies within two business days.",
-  alternates: { canonical: "/contact" },
-};
+export const metadata = pageMetadata("contact");
 
 export default function ContactPage() {
   const formEnabled = isContactFormEnabled();
