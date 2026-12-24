@@ -180,9 +180,9 @@ Fonts are self-hosted through `next/font/google`; `globals.css` only re-points M
 
 | Route | State |
 |---|---|
-| `/` | Homepage: three arms, Meridian strip, live D1 store shelf, services, proof, capture |
+| `/` | Homepage: three arms, Meridian strip, live D1 store shelf, services, capture |
 | `/meridian` | Story, illustrative Signal Board, gated public-record panel, process, safety, engineering, FAQ, gated waitlist. Indexed as a pre-launch teaser |
-| `/software` | Six service lines, process, engagements, visibly labelled representative work |
+| `/software` | Six service lines, process, engagements, the Meridian build |
 | `/software/*` | One page per service line; copy in `src/lib/services.ts` |
 | `/store` | Storefront from D1: collections, featured/latest stock, trust row, honest empty state |
 | `/store/collections/[handle]` | Collection browse: URL filters (brand, min/max price, in stock), sort and 24-per-page paging |
@@ -308,8 +308,8 @@ Product JSON-LD with live variants and offers. The workspace preview hosts are n
 ## Claims
 
 No performance figures before live trading. No client names without permission. No hard-coded
-launch counts, no stale "opens soon" stock copy and no unapproved returns promise. Placeholder copy
-is labelled. Representative work cards on `/software` and proof slots on `/` are visibly
-placeholders pending owner approval. The Signal Board carries a permanent
+launch counts, no stale "opens soon" stock copy and no unapproved returns promise. No placeholder
+cards: the proof section on `/` and the client examples on `/software` stay off the site until the
+owner supplies approved facts and permission. The Signal Board carries a permanent
 `ILLUSTRATIVE — NOT CONNECTED TO ANY VENUE` overlay and must keep it. `/legal/claims` is the
 working claims register.
