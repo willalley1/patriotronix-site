@@ -136,6 +136,23 @@
   stroke-width: 2.5;
   stroke-linecap: round;
   stroke-linejoin: round;
+  stroke-dasharray: 260;
+  stroke-dashoffset: 260;
+  animation: draw 850ms var(--motion-easing-out) forwards;
+}
+
+.trace:nth-of-type(2) {
+  animation-delay: 110ms;
+}
+
+.trace:nth-of-type(3) {
+  animation-delay: 190ms;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 .traceLive {
@@ -353,6 +370,24 @@
   color: var(--color-muted);
 }
 
+.collection a {
+  display: block;
+}
+
+.collection a:hover .collectionName,
+.collection a:focus-visible .collectionName {
+  color: var(--color-gold);
+}
+
+.shelfProductsBlock {
+  margin-top: 28px;
+}
+
+.shelfProductsTitle {
+  margin-bottom: 16px;
+  font-size: clamp(20px, 2vw, 24px);
+}
+
 .shelfNotice {
   display: flex;
   flex-direction: column;
@@ -558,5 +593,21 @@
   .board {
     max-width: 360px;
     margin-inline: auto;
+  }
+
+  .shelfProductsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trace,
+  .traceLive,
+  .live i {
+    animation: none;
+  }
+
+  .trace {
+    stroke-dashoffset: 0;
   }
 }

@@ -1,0 +1,112 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 18px;
+  padding: clamp(18px, 2.4vw, 24px);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-sm);
+  background: var(--color-mask);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.kicker {
+  font-family: var(--font-family-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-copper);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-family-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-silk);
+}
+
+.status[data-state="live"] {
+  border-color: var(--color-lamp-green);
+  color: var(--color-lamp-green);
+}
+
+.status[data-state="pre_live"] {
+  border-color: var(--color-copper);
+  color: var(--color-gold);
+}
+
+.status[data-state="unavailable"] {
+  border-color: var(--color-lamp-red);
+  color: var(--color-lamp-red);
+}
+
+.headline {
+  font-family: var(--font-family-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-silk);
+}
+
+.body {
+  margin-top: 8px;
+  max-width: 70ch;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 22px;
+  margin: 0;
+}
+
+.field {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--color-rule-soft);
+  font-family: var(--font-family-mono);
+  font-size: 11px;
+}
+
+.field dt {
+  color: var(--color-muted);
+}
+
+.field dd {
+  margin: 0;
+  color: var(--color-silk);
+  overflow-wrap: anywhere;
+}
+
+.disclaimer {
+  padding-top: 12px;
+  border-top: 1px solid var(--color-rule-soft);
+  font-family: var(--font-family-mono);
+  font-size: 10px;
+  line-height: 1.7;
+  color: var(--color-silk-dim);
+}
+
+@media (max-width: 680px) {
+  .fields {
+    grid-template-columns: 1fr;
+  }
+}
