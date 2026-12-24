@@ -47,21 +47,6 @@ const services = [
   },
 ] as const;
 
-const proofSlots = [
-  {
-    label: "Years building systems",
-    text: "Exact figure and phrasing pending the owner’s approval.",
-  },
-  {
-    label: "The stack we run",
-    text: "The hardware and software we own, stated plainly, no benchmarks.",
-  },
-  {
-    label: "What we have shipped",
-    text: "Problem, approach and stack — no client names without permission.",
-  },
-] as const;
-
 function HeroBoard() {
   return (
     <div className={styles.board} aria-hidden="true">
@@ -360,29 +345,8 @@ export default async function HomePage() {
       </Section>
 
       <Section
-        index="05"
-        name="PROOF"
-        title="Proof, or nothing."
-        lede="Every claim on this site has to be verifiable or visibly labelled. This section is waiting on the owner’s approval, so it says exactly that."
-      >
-        <div className={styles.proofGrid}>
-          {proofSlots.map((slot) => (
-            <div key={slot.label} className={styles.proofSlot}>
-              <span className={styles.proofChip}>PLACEHOLDER COPY</span>
-              <h3 className={styles.proofLabel}>{slot.label}</h3>
-              <p className={styles.proofText}>{slot.text}</p>
-            </div>
-          ))}
-        </div>
-        <p className={styles.proofNote}>
-          No logos we do not have permission to use. No invented testimonials. No numbers without
-          a source.
-        </p>
-      </Section>
-
-      <Section
         id="waitlist"
-        index="06"
+        index="05"
         name="CAPTURE"
         title="Be first when Meridian opens."
         lede={
