@@ -11,6 +11,34 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
+  // Production hostnames (docs/domain-cutover.md §2). Exactly these, never a wildcard:
+  // a wildcard route would capture control., home. and meridian. traffic.
+  "routes": [
+    { "pattern": "patriotronix.com", "custom_domain": true },
+    { "pattern": "www.patriotronix.com", "custom_domain": true },
+    { "pattern": "store.patriotronix.com", "custom_domain": true }
+  ],
+  // Keep the noindexed workers.dev preview available after cutover.
+  "workers_dev": true,
+  // The store's catalog, carts, orders and inventory audit live in D1.
+  // Create the real database with `wrangler d1 create patriotronix-store` and paste
+  // its id here. Local development works with the placeholder id.
+  // database_id filled by antigravity after wrangler d1 create.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "patriotronix-store",
+      "database_id": "751c86f6-7e64-41fb-8f5b-324dcb250603",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Product images, datasheets and nightly database exports.
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "patriotronix-media"
+    }
+  ],
   // No WORKER_SELF_REFERENCE service binding yet: nothing here needs one.
   // Add it with the same name when the store starts revalidating (open-next.config.ts).
   "observability": {

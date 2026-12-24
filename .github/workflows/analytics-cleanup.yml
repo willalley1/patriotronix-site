@@ -1,0 +1,39 @@
+name: Analytics cleanup
+
+# Enforces the 90-day retention for cookieless first-party analytics events
+# (docs/store-operations.md §10, src/lib/analytics.ts cleanupOldAnalytics):
+# DELETE FROM analytics_events WHERE created_at < now - 90 days (created_at is
+# epoch milliseconds). Weekly; the same DELETE the Worker helper performs.
+on:
+  schedule:
+    - cron: "23 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      - name: Delete analytics events older than 90 days
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::notice::Analytics cleanup skipped: add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repo secrets."
+            exit 0
+          fi
+          CUTOFF=$(node -e "console.log(Date.now() - 90 * 24 * 60 * 60 * 1000)")
+          echo "Deleting analytics_events with created_at < $CUTOFF (90-day retention)"
+          npx wrangler d1 execute DB --remote \
+            --command "DELETE FROM analytics_events WHERE created_at < $CUTOFF"
