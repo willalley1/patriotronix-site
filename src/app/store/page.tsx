@@ -1,50 +1,101 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { connection } from "next/server";
 
 import { Section } from "@/components/Section";
-import { pageMetadata } from "@/lib/metadata";
-import { collections } from "@/lib/site";
+import { ProductCard } from "@/components/store/ProductCard";
+import styles from "@/components/store/store.module.css";
+import { getDb } from "@/lib/store/db";
+import { getEnv } from "@/lib/store/env";
+import {
+  countActiveProducts,
+  listActiveProducts,
+  listCollectionsWithCounts,
+} from "@/lib/store/catalog";
+import { departmentPath, listDepartments, listVisibleDepartments } from "@/lib/store/departments";
+import { storeUrl } from "@/lib/store/urls";
+import { readSettings } from "@/lib/store/settings";
+import { stripeConfigured } from "@/lib/store/stripe";
 import p from "@/styles/pages.module.css";
 
-export const metadata = pageMetadata("store");
+export const metadata: Metadata = {
+  title: "Store",
+  description:
+    "Patriotronix store: electronics listed from live stock records, with prices and availability shown as recorded.",
+  alternates: { canonical: storeUrl("/store") },
+  openGraph: {
+    title: "Patriotronix Store",
+    description:
+      "Electronics listed from live stock records, with prices and availability shown as recorded.",
+    url: storeUrl("/store"),
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Patriotronix Store" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Patriotronix Store",
+    description:
+      "Electronics listed from live stock records, with prices and availability shown as recorded.",
+    images: ["/twitter-image"],
+  },
+};
 
 const promises = [
   {
-    title: "Real stock counts",
-    text: "A number on the page means units on the shelf. No backorder theatre, no invented urgency.",
+    title: "Stock as recorded",
+    text: "Counts on these pages come from the inventory register at request time. A sold-out variant is marked sold out, not quietly backordered.",
   },
   {
-    title: "Datasheets linked",
-    text: "Every listing carries the supplier datasheet and a plain-language note on what it is for.",
+    title: "Datasheets when supplied",
+    text: "Where the owner has supplied a datasheet for a listing, it is linked from that product page. Nothing is linked that has not been supplied.",
   },
   {
-    title: "Compatibility notes",
-    text: "Voltage levels, required level shifting, known quirks. The caveats go on the page, not in support.",
-  },
-  {
-    title: "30-day returns",
-    text: "Unopened or defective, within 30 days. The policy will be published in full before checkout opens.",
+    title: "No purchase button when sold out",
+    text: "Sold-out variants offer a notify option instead of a purchase button. Shipping and tax are calculated at checkout when checkout is open.",
   },
 ] as const;
 
-export default function StorePage() {
+export default async function StorePage() {
+  await connection();
+
+  const db = await getDb();
+  const env = await getEnv();
+  const [collections, products, totalActive, settings, departments, allDepartments] =
+    await Promise.all([
+      listCollectionsWithCounts(db, { onlyVisibleDepartments: true }),
+      listActiveProducts(db, 24),
+      countActiveProducts(db),
+      readSettings(db),
+      // Departments obey "show only what can be bought": active and holding
+      // an active product. All ten start hidden (migration 0004).
+      listVisibleDepartments(db),
+      listDepartments(db),
+    ]);
+  const departmentTitleById = new Map(allDepartments.map((d) => [d.id, d.title]));
+  const paymentsConfigured = stripeConfigured(env);
+  const checkoutOpen = paymentsConfigured && settings.checkout_enabled;
+  const checkoutState = !paymentsConfigured
+    ? "Not configured yet"
+    : settings.checkout_enabled
+      ? "Open"
+      : "Closed";
+
   return (
     <>
       <header className={p.hero}>
         <div className={`container ${p.heroGrid}`}>
           <div>
-            <p className={p.kicker}>STORE / PRE-LAUNCH</p>
+            <p className={p.kicker}>STORE</p>
             <h1 className={p.h1}>Parts we actually put on boards.</h1>
             <p className={p.lede}>
-              A curated shop, not a catalogue dump. Six collections, fifteen SKUs at launch, chosen
-              because they are on our own bench — with real stock counts, datasheets and the caveats
-              that matter.
+              A curated electronics shop. Listings appear here when they have been entered with real
+              prices and stock; until then, the shelves below are the honest picture.
             </p>
             <div className={p.ctas}>
-              <Link href="/#waitlist" className="btn btnPrimary">
-                Get the opening notice
+              <Link href="/store/search" className="btn btnPrimary">
+                Search products
               </Link>
-              <Link href="/contact" className="btn">
-                Ask about stock
+              <Link href="/store/cart" className="btn">
+                View cart
               </Link>
             </div>
           </div>
@@ -54,11 +105,21 @@ export default function StorePage() {
             <div className={p.facts}>
               <div className={p.fact}>
                 <span className={p.factLabel}>State</span>
-                <span className={p.factValue}>Opening soon</span>
+                <span className={p.factValue}>
+                  {totalActive > 0 ? "Browsing stock" : "No stock listed"}
+                </span>
               </div>
               <div className={p.fact}>
-                <span className={p.factLabel}>Region</span>
-                <span className={p.factValue}>United States</span>
+                <span className={p.factLabel}>Departments listed</span>
+                <span className={p.factValue}>{departments.length}</span>
+              </div>
+              <div className={p.fact}>
+                <span className={p.factLabel}>Collections</span>
+                <span className={p.factValue}>{collections.length}</span>
+              </div>
+              <div className={p.fact}>
+                <span className={p.factLabel}>Listed products</span>
+                <span className={p.factValue}>{totalActive}</span>
               </div>
               <div className={p.fact}>
                 <span className={p.factLabel}>Currency</span>
@@ -66,16 +127,13 @@ export default function StorePage() {
               </div>
               <div className={p.fact}>
                 <span className={p.factLabel}>Checkout</span>
-                <span className={p.factValue}>Phase 2</span>
-              </div>
-              <div className={p.fact}>
-                <span className={p.factLabel}>Stock</span>
-                <span className={p.factValue}>Not listed</span>
+                <span className={p.factValue}>{checkoutState}</span>
               </div>
             </div>
             <p className={p.asideNote}>
-              Nothing is for sale yet. The shelf opens when there is real inventory in hand and a
-              shipping time we can hit.
+              {totalActive > 0
+                ? "Prices and stock below come from the inventory register when this page is loaded."
+                : "Nothing is for sale until a product with real stock is listed here."}
             </p>
           </aside>
         </div>
@@ -83,60 +141,135 @@ export default function StorePage() {
 
       <Section
         index="01"
-        name="COLLECTIONS"
-        title="Six shelves, deliberately narrow."
-        lede="Each collection starts with two to four SKUs, not two hundred thin listings. If a part is not in stock, it is not on the shelf."
+        name="DEPARTMENTS"
+        title="Browse by department."
+        lede="A department appears here only once it is listed and holds an active product. Empty departments are not shown as empty shelves."
       >
-        <div className={p.grid3}>
-          {collections.map((collection, index) => (
-            <article key={collection.name} className={p.card}>
-              <span className={p.cardTag}>{String(index + 1).padStart(2, "0")} · ARRIVING</span>
-              <h3 className={p.cardTitle}>{collection.name}</h3>
-              <p className={p.cardText}>{collection.note}</p>
-            </article>
-          ))}
-        </div>
+        {departments.length === 0 ? (
+          <div className={styles.emptyState}>
+            <h3 className={styles.emptyTitle}>No departments are listed yet.</h3>
+            <p className={styles.emptyText}>
+              Departments will be listed here when their first products have been entered with
+              real prices and stock.
+            </p>
+          </div>
+        ) : (
+          <div className={styles.collectionGrid}>
+            {departments.map((department, index) => (
+              <Link
+                key={department.id}
+                className={styles.collectionCard}
+                href={departmentPath(department.handle)}
+              >
+                <span className={styles.collectionIndex}>
+                  {String(index + 1).padStart(2, "0")} · DEPARTMENT
+                </span>
+                <span className={styles.collectionTitle}>{department.title}</span>
+                {department.description.trim() ? (
+                  <span className={styles.collectionText}>{department.description}</span>
+                ) : null}
+                <span className={styles.collectionMeta}>
+                  {department.product_count}{" "}
+                  {department.product_count === 1 ? "product" : "products"} listed
+                </span>
+                <span className={styles.collectionCta}>
+                  Browse department <span aria-hidden="true">→</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        )}
       </Section>
 
       <Section
         index="02"
-        name="STATUS"
-        title="What still has to happen."
-        lede="A store is a supply chain with a checkout on top. These are the pieces being put in place before anything is listed."
+        name="COLLECTIONS"
+        title="Browse the shelves."
+        lede="Collections are the store categories. Product counts come from active listings in the store database."
       >
-        <div className={p.grid2}>
-          <div className={p.panel}>
-            <h3 className={p.panelTitle}>Before the first listing</h3>
-            <ul className={p.list}>
-              <li>Supplier account opened and resale certificate on file.</li>
-              <li>Fifteen launch SKUs bought, counted and photographed.</li>
-              <li>Datasheets and compatibility notes checked by hand.</li>
-              <li>Packaging, scales and a shipping workflow that can hit the stated handling time.</li>
-            </ul>
-          </div>
-
-          <div className={p.panel}>
-            <h3 className={p.panelTitle}>What opens in phase 2</h3>
-            <p className={p.panelText}>
-              The site starts browsable with real stock and a &ldquo;notify me&rdquo; action. Checkout
-              opens once a real order has been picked, packed and shipped — not before. Prices and
-              stock will come from Shopify at display time, so the page cannot drift from the
-              register.
-            </p>
-            <p className={p.note}>
-              No countdown timers, no &ldquo;only 2 left&rdquo; unless the inventory data says so.
+        {collections.length === 0 ? (
+          <div className={styles.emptyState}>
+            <h3 className={styles.emptyTitle}>No collections are listed yet.</h3>
+            <p className={styles.emptyText}>
+              Collections are listed here once their department is listed and holds an active product.
             </p>
           </div>
-        </div>
+        ) : (
+          <div className={styles.collectionGrid}>
+            {collections.map((collection, index) => (
+              <Link
+                key={collection.id}
+                className={styles.collectionCard}
+                href={`/store/collections/${collection.handle}`}
+              >
+                <span className={styles.collectionIndex}>
+                  {String(index + 1).padStart(2, "0")} · COLLECTION
+                </span>
+                <span className={styles.collectionTitle}>{collection.title}</span>
+                {collection.description.trim() ? (
+                  <span className={styles.collectionText}>{collection.description}</span>
+                ) : null}
+                {collection.department_id &&
+                departmentTitleById.get(collection.department_id) ? (
+                  <span className={styles.collectionMeta}>
+                    {departmentTitleById.get(collection.department_id)}
+                  </span>
+                ) : null}
+                <span className={styles.collectionMeta}>
+                  {collection.product_count}{" "}
+                  {collection.product_count === 1 ? "product" : "products"} listed
+                </span>
+                <span className={styles.collectionCta}>
+                  Browse collection <span aria-hidden="true">→</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        )}
       </Section>
 
       <Section
         index="03"
+        name="FEATURED STOCK"
+        title={totalActive > 0 ? "Latest stock." : "The shelf is empty."}
+        lede="Active listings from the inventory register, with featured products first. Sold-out variants stay visible on their product pages with a notify option."
+      >
+        {totalActive === 0 ? (
+          <div className={styles.emptyState}>
+            <h3 className={styles.emptyTitle}>No stock has been listed yet</h3>
+            <p className={styles.emptyText}>
+              The collection shelves above are ready, but no active products have been listed yet.
+              Products will appear here once they are entered with prices and stock counts.
+            </p>
+            <p className={p.note}>
+              <Link href="/store/search">Search the store</Link> ·{" "}
+              <Link href="/store/cart">View cart</Link>
+            </p>
+          </div>
+        ) : (
+          <>
+            <div className={styles.productGrid}>
+              {products.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+            {totalActive > products.length ? (
+              <p className={p.note}>
+                Showing {products.length} of {totalActive} active products. Browse a collection
+                for filters, sorting and all listings.
+              </p>
+            ) : null}
+          </>
+        )}
+      </Section>
+
+      <Section
+        index="04"
         name="PROMISES"
         title="The boring promises."
-        lede="These are the four things that decide whether a technical buyer comes back. They are cheap to state and expensive to break."
+        lede="How this store behaves when something is — or is not — available to buy."
       >
-        <div className={p.grid2}>
+        <div className={p.grid3}>
           {promises.map((promise) => (
             <article key={promise.title} className={p.card}>
               <h3 className={p.cardTitle}>{promise.title}</h3>
@@ -145,8 +278,10 @@ export default function StorePage() {
           ))}
         </div>
         <p className={p.note}>
-          Shipping, tax and returns are calculated at checkout. US only at launch; no international
-          tax or VAT.
+          {checkoutOpen
+            ? "Checkout is open. Shipping and tax are calculated before payment."
+            : "Checkout is closed until payments and store settings are configured. Your cart is saved."}{" "}
+          Stock counts are shown only where the inventory register has a count.
         </p>
       </Section>
     </>

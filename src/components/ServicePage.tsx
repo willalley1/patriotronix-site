@@ -13,7 +13,8 @@ import styles from "./ServicePage.module.css";
 export function ServicePage({ service: key }: { service: ServiceKey }) {
   const page = pages[key];
   const service = services[key];
-  const url = `${site.url}${page.path}`;
+  const origin = `https://${site.domain}`;
+  const url = `${origin}${page.path}`;
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -26,16 +27,16 @@ export function ServicePage({ service: key }: { service: ServiceKey }) {
         url,
         provider: {
           "@type": "Organization",
-          "@id": `${site.url}/#organization`,
+          "@id": `${origin}/#organization`,
           name: site.name,
-          url: `${site.url}/`,
+          url: `${origin}/`,
         },
       },
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
-          { "@type": "ListItem", position: 2, name: "Software", item: `${site.url}/software` },
+          { "@type": "ListItem", position: 1, name: "Home", item: `${origin}/` },
+          { "@type": "ListItem", position: 2, name: "Software", item: `${origin}/software` },
           { "@type": "ListItem", position: 3, name: service.name, item: url },
         ],
       },

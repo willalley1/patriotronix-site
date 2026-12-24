@@ -1,0 +1,138 @@
+.page {
+  padding-block: clamp(36px, 5vw, 64px) clamp(56px, 7vw, 88px);
+}
+
+.body {
+  max-width: 78ch;
+}
+
+.body h2 {
+  margin-top: 2.1em;
+  font-size: clamp(22px, 2.6vw, 28px);
+}
+
+.body h3 {
+  margin-top: 1.7em;
+  font-size: 18px;
+}
+
+.body p,
+.body li {
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--color-muted);
+}
+
+.body p + p {
+  margin-top: 1em;
+}
+
+.body ul,
+.body ol {
+  margin-top: 0.8em;
+  padding-left: 1.3em;
+  list-style: square;
+}
+
+.body ol {
+  list-style: decimal;
+}
+
+.body li + li {
+  margin-top: 0.4em;
+}
+
+.body strong {
+  color: var(--color-silk);
+  font-weight: 600;
+}
+
+.body code {
+  font-family: var(--font-family-mono);
+  font-size: 0.88em;
+  color: var(--color-silk);
+}
+
+.notice {
+  max-width: 78ch;
+  margin-bottom: 30px;
+  padding: 16px 18px;
+  border: 1px solid var(--color-copper-dim);
+  border-radius: var(--radius-sm);
+  background: var(--color-mask);
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--color-muted);
+}
+
+.notice strong {
+  color: var(--color-gold);
+}
+
+.nav {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-rule-soft);
+}
+
+.nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  font-family: var(--font-family-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.nav a:hover,
+.nav a:focus-visible,
+.nav a[aria-current="page"] {
+  color: var(--color-gold);
+}
+
+.tableWrap {
+  margin-top: 18px;
+  overflow-x: auto;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-sm);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.table th,
+.table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--color-rule-soft);
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+.table th {
+  font-family: var(--font-family-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-copper);
+  background: var(--color-mask);
+}
+
+.table td {
+  color: var(--color-muted);
+}
+
+.table tr:last-child td {
+  border-bottom: 0;
+}
