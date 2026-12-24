@@ -199,47 +199,22 @@ export default function SoftwarePage() {
       <Section
         index="04"
         name="WORK"
-        title="The flagship, and the work we can describe."
-        lede="Meridian is our own build, so it can be described in full. Client work stays representative until we have written permission to name it."
+        title="The flagship build."
+        lede="Meridian is our own build, so it can be described in full. Client work goes up only with written permission."
       >
-        <div className={p.grid3}>
-          <article className={p.card}>
-            <span className={p.cardTag}>FLAGSHIP · INTERNAL</span>
-            <h3 className={p.cardTitle}>Meridian</h3>
-            <p className={p.cardText}>
-              A Rust execution core, a C++17 indicator library shared with ESP32-S3 firmware, and a
-              TypeScript dashboard. Multi-venue, risk-gated, trace-first. Described by architecture
-              and discipline — never by returns.
-            </p>
-            <Link href="/meridian" className={p.note}>
-              Read the system →
-            </Link>
-          </article>
-
-          <article className={p.card}>
-            <span className={p.cardTag}>PLACEHOLDER · REPRESENTATIVE WORK</span>
-            <h3 className={p.cardTitle}>Market-data pipeline (example only)</h3>
-            <p className={p.cardText}>
-              Placeholder copy pending owner approval and client permission. This is not a client
-              case study and not a claim of delivered work. The intended shape: a venue-normalised
-              quote and book pipeline with gap detection and replay.
-            </p>
-          </article>
-
-          <article className={p.card}>
-            <span className={p.cardTag}>PLACEHOLDER · REPRESENTATIVE WORK</span>
-            <h3 className={p.cardTitle}>Bench instrumentation (example only)</h3>
-            <p className={p.cardText}>
-              Placeholder copy pending owner approval and client permission. This is not a client
-              case study and not a claim of delivered work. The intended shape: ESP32 firmware for
-              a sensor rig with drivers, OTA updates and a local display.
-            </p>
-          </article>
-        </div>
-        <p className={p.note}>
-          No logo wall, no invented testimonials. The two example cards above are visibly labelled
-          placeholders until the owner approves real case studies and permission exists.
-        </p>
+        <article className={p.card}>
+          <span className={p.cardTag}>FLAGSHIP · INTERNAL</span>
+          <h3 className={p.cardTitle}>Meridian</h3>
+          <p className={p.cardText}>
+            A Rust execution core, a C++17 indicator library shared with ESP32-S3 firmware, and a
+            TypeScript dashboard. Multi-venue, risk-gated, trace-first. Described by architecture
+            and discipline — never by returns.
+          </p>
+          <Link href="/meridian" className={p.note}>
+            Read the system →
+          </Link>
+        </article>
+        <p className={p.note}>No logo wall, no invented testimonials.</p>
       </Section>
 
       <Section

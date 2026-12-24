@@ -2,7 +2,7 @@
 
 > **Status:** DRAFT. Owner approval recorded below per William Alley's explicit 2026-12-21/22 authorization.
 > **No attorney or legal counsel has reviewed or approved these documents.**
-> `NEXT_PUBLIC_LEGAL_INDEXED` remains `off` because `npm run legal:check` still reports **29** unresolved `[TO CONFIRM]` / `PLACEHOLDER COPY` markers across 8 files (reduced from 57 across 9 files after applying William's 2026-12-22 owner decisions).
+> `NEXT_PUBLIC_LEGAL_INDEXED` remains `off` because `npm run legal:check` still reports **28** unresolved `[TO CONFIRM]` / `PLACEHOLDER COPY` markers across 7 files (reduced from 57 across 9 files after applying William's 2026-12-22 owner decisions).
 
 - **Counsel (name/firm):** None (NOT counsel reviewed)
 - **Owner approver:** Will Alley (William Alley, sole proprietor)
@@ -22,15 +22,14 @@
   - Refunds: issued to the original payment method after the return is received.
 - **Tax note:** Stripe Tax head office set to `3441 Price Ave, Cincinnati, OH 45205, US` (test mode). Register Ohio in Stripe Tax once the Ohio vendor's license is issued.
 - **Meridian live date:** to be announced
-- **Documents covered (still DRAFT / noindex until remaining 29 markers resolved):** privacy / terms / store / accessibility / meridian / claims (+ /meridian page claims)
-- **Remaining blockers before `NEXT_PUBLIC_LEGAL_INDEXED=on` (29 markers):**
+- **Documents covered (still DRAFT / noindex until remaining 28 markers resolved):** privacy / terms / store / accessibility / meridian / claims (+ /meridian page claims)
+- **Remaining blockers before `NEXT_PUBLIC_LEGAL_INDEXED=on` (28 markers):**
   - Accessibility (5): audit date/auditor, known issues/target dates, response-time commitment, escalation route, review cadence/owner.
   - Claims (6): tax registrations status, owner approval/monitoring, published ranges approval, claims register system of record, owner name/role, counsel name/sign-off date.
   - Meridian (3): regulatory status/exemption analysis, counsel review of public field list, risk-factor wording.
   - Privacy (3): registered tax jurisdictions, suppression/retention period, unsent-row retention cap.
   - Store (7): tax registrations, pricing-error/cancellation wording, shipping title/risk terms, product compliance/restriction list, chargeback process, destination-state limitations, recall/safety-notice procedure.
   - Terms (3): trademark status, jurisdiction-specific consumer rights wording, enforceability wording.
-  - Homepage (1): `PLACEHOLDER COPY` proof slots on `src/app/page.tsx`.
   - Component (1): `LegalDocument.tsx` draft notice line.
 - **Claims register system of record:** [PENDING OWNER INPUT]
 

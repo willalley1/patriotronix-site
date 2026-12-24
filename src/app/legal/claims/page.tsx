@@ -51,18 +51,6 @@ const registerRows = [
     status: "Draft pending counsel · former 30-day claim removed",
   },
   {
-    claim: "Representative work cards on Software are examples, not client case studies.",
-    where: "Software page",
-    evidence: "Cards visibly labelled PLACEHOLDER · REPRESENTATIVE WORK.",
-    status: "Labelled placeholder · owner approval required",
-  },
-  {
-    claim: "Proof section statements (years, stack, shipped work).",
-    where: "Home proof section",
-    evidence: "Placeholder slots pending owner-approved facts.",
-    status: "Labelled placeholder",
-  },
-  {
     claim: "Reply within two business days.",
     where: "Contact and Software pages",
     evidence: "Operating target stated by the site copy.",
@@ -174,8 +162,8 @@ export default function ClaimsDraftPage() {
           store policy.
         </li>
         <li>
-          Labelled Software representative work cards as PLACEHOLDER · REPRESENTATIVE WORK with
-          explicit &ldquo;not a client case study&rdquo; text.
+          Removed the placeholder proof slots from the homepage and the example work cards from
+          Software. They return only with owner-approved facts and client permission.
         </li>
         <li>
           Kept Meridian&apos;s &ldquo;begins on a date to be announced&rdquo; wording and the
