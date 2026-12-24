@@ -1,17 +1,11 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { Section } from "@/components/Section";
-import { counselApprovedIndexing, legalRobots } from "@/lib/indexing";
+import { counselApprovedIndexing } from "@/lib/indexing";
+import { pageMetadata } from "@/lib/metadata";
 import p from "@/styles/pages.module.css";
 
-export const metadata: Metadata = {
-  title: "Legal",
-  description:
-    "Draft legal documents for Patriotronix: privacy, terms, store terms, accessibility, Meridian disclosure and claims register. All pending counsel review.",
-  alternates: { canonical: "/legal" },
-  robots: legalRobots(),
-};
+export const metadata = pageMetadata("legal");
 
 const documents = [
   {
@@ -100,8 +94,8 @@ export default function LegalPage() {
             </div>
             <p className={p.asideNote}>
               {approved
-                ? "Legal and Meridian pages are indexable following counsel sign-off recorded in docs/launch/legal-signoff-record.md."
-                : "Legal and Meridian pages stay noindex and out of the sitemap until counsel signs off."}{" "}
+                ? "Legal pages are indexable following counsel sign-off recorded in docs/launch/legal-signoff-record.md."
+                : "Legal pages stay noindex and out of the sitemap until counsel signs off. The Meridian page is indexed as a pre-launch page and has not been reviewed by counsel."}{" "}
               The stack described is the one actually built: this site, Cloudflare D1, R2, Stripe
               Checkout/Tax, Resend, Cloudflare Access and Turnstile, and Meridian&apos;s edge Worker
               for waitlist/contact when enabled.

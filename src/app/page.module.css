@@ -476,6 +476,16 @@
   font-weight: 600;
 }
 
+.serviceLink {
+  text-decoration: underline;
+  text-decoration-color: var(--color-copper);
+  text-underline-offset: 4px;
+}
+
+.serviceLink:hover {
+  color: var(--color-gold);
+}
+
 .serviceText {
   margin-top: 8px;
   font-size: 13.5px;

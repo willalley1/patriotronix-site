@@ -68,6 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const organizationJsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": `https://${site.domain}/#organization`,
     name: site.name,
     url: `https://${site.domain}`,
     description: site.positioning,

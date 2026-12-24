@@ -1,24 +1,18 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import LegalDocument from "@/components/legal/LegalDocument";
 import styles from "@/components/legal/LegalDocument.module.css";
-import { counselApprovedIndexing, legalRobots } from "@/lib/indexing";
+import { counselApprovedIndexing } from "@/lib/indexing";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Claims register (draft)",
-  description:
-    "Draft claims policy and register for Patriotronix: how public claims are evidenced, labelled or removed.",
-  alternates: { canonical: "/legal/claims" },
-  robots: legalRobots(),
-};
+export const metadata = pageMetadata("legalClaims");
 
 const registerRows = [
   {
     claim: "Meridian is pre-launch and paper trading; no performance figures are published.",
     where: "Home, Meridian, legal hub",
     evidence: "Approved plan §7.1, §7.5; Meridian status.",
-    status: "Rule · pending counsel sign-off for indexed Meridian page",
+    status: "Rule · Meridian page indexed by owner decision; counsel sign-off pending",
   },
   {
     claim: "Signal Board is illustrative and not connected to any venue.",
@@ -128,8 +122,8 @@ export default function ClaimsDraftPage() {
         </li>
         <li>
           {approved
-            ? "Legal and Meridian pages are indexable following counsel approval recorded in docs/launch/legal-signoff-record.md."
-            : "Legal and Meridian pages stay out of the sitemap and marked noindex until counsel approves them."}
+            ? "Legal pages are indexable following counsel approval recorded in docs/launch/legal-signoff-record.md."
+            : "Legal pages stay out of the sitemap and marked noindex until counsel approves them. The Meridian page is indexed by owner decision while counsel review is pending."}
         </li>
       </ul>
 
@@ -191,7 +185,7 @@ export default function ClaimsDraftPage() {
         is <strong>[TO CONFIRM: counsel name and sign-off date]</strong>.{" "}
         {approved
           ? "Those records exist (see docs/launch/legal-signoff-record.md); this page and the related pages are indexable."
-          : "Until those records exist, this page remains a draft and the related pages remain noindex."}
+          : "Until those records exist, this page remains a draft and the related legal pages remain noindex."}
       </p>
       <p>
         Related documents: <Link href="/legal/privacy">Privacy policy</Link> ·{" "}

@@ -86,7 +86,7 @@ test("the store sitemap lists only visible departments, their collections and pr
   expect(urls.some((url) => url.includes("/legal/"))).toBe(false);
 });
 
-test("the apex sitemap adds counsel-gated routes only when the indexing gate is on", async () => {
+test("the apex sitemap adds the legal pages only when the indexing gate is on", async () => {
   const original = process.env.NEXT_PUBLIC_LEGAL_INDEXED;
   process.env.NEXT_PUBLIC_LEGAL_INDEXED = "on";
   try {
@@ -117,6 +117,7 @@ test("the apex sitemap lists marketing pages only and never noindex routes", asy
   expect(urls).toContain("https://patriotronix.com/about");
   expect(urls).toContain("https://patriotronix.com/contact");
   expect(urls).not.toContain("https://patriotronix.com/store");
-  expect(urls.some((url) => url.includes("/meridian"))).toBe(false);
-  expect(urls.some((url) => url.includes("/legal/"))).toBe(false);
+  expect(urls).toContain("https://patriotronix.com/meridian");
+  expect(urls.some((url) => url.includes("/legal"))).toBe(false);
+  expect(urls.some((url) => url.includes("/waitlist"))).toBe(false);
 });

@@ -1,15 +1,11 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { Section } from "@/components/Section";
+import { pageMetadata } from "@/lib/metadata";
+import { serviceKeys, servicePath } from "@/lib/services";
 import p from "@/styles/pages.module.css";
 
-export const metadata: Metadata = {
-  title: "Software",
-  description:
-    "Rust and C++ systems, trading infrastructure, embedded firmware, AI automation and dashboards. Scoped in writing, built in weekly increments, handed over with docs.",
-  alternates: { canonical: "/software" },
-};
+export const metadata = pageMetadata("software");
 
 const services = [
   {
@@ -147,10 +143,14 @@ export default function SoftwarePage() {
         lede="Each line lists what it is and what you get. If the work does not fit, say so on the call and we will name the right shape."
       >
         <div className={p.grid3}>
-          {services.map((service) => (
+          {services.map((service, index) => (
             <article key={service.title} className={p.card}>
               <span className={p.cardTag}>{service.tag}</span>
-              <h3 className={p.cardTitle}>{service.title}</h3>
+              <h3 className={p.cardTitle}>
+                <Link href={servicePath(serviceKeys[index]!)} className={p.cardLink}>
+                  {service.title}
+                </Link>
+              </h3>
               <p className={p.cardText}>{service.text}</p>
             </article>
           ))}

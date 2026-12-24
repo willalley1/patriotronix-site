@@ -149,6 +149,16 @@
   line-height: 1.25;
 }
 
+.cardLink {
+  text-decoration: underline;
+  text-decoration-color: var(--color-copper);
+  text-underline-offset: 4px;
+}
+
+.cardLink:hover {
+  color: var(--color-gold);
+}
+
 .cardText {
   font-size: 14px;
   line-height: 1.6;

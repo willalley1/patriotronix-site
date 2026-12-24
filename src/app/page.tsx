@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 
@@ -13,13 +12,13 @@ import {
 } from "@/lib/store/catalog";
 import { getDb } from "@/lib/store/db";
 import { isWaitlistEnabled } from "@/lib/meridian-forms";
+import { pageMetadata } from "@/lib/metadata";
+import { serviceKeys, servicePath } from "@/lib/services";
 
 import styles from "./page.module.css";
 import storeStyles from "@/components/store/store.module.css";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-};
+export const metadata = pageMetadata("home");
 
 const services = [
   {
@@ -344,7 +343,11 @@ export default async function HomePage() {
               <span className={styles.serviceIndex}>
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <h3 className={styles.serviceTitle}>{service.title}</h3>
+              <h3 className={styles.serviceTitle}>
+                <Link href={servicePath(serviceKeys[index]!)} className={styles.serviceLink}>
+                  {service.title}
+                </Link>
+              </h3>
               <p className={styles.serviceText}>{service.text}</p>
             </article>
           ))}

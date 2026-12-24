@@ -32,6 +32,7 @@
   - Terms (3): trademark status, jurisdiction-specific consumer rights wording, enforceability wording.
   - Homepage (1): `PLACEHOLDER COPY` proof slots on `src/app/page.tsx`.
   - Component (1): `LegalDocument.tsx` draft notice line.
+- **Owner decision 2026-12-22:** `/meridian` is indexed ahead of counsel's review, as a pre-launch teaser. The six documents stay noindex.
 - **Claims register system of record:** [PENDING OWNER INPUT]
 
 ## Public legal research notes (RESEARCH ONLY - NOT LEGAL ADVICE)
