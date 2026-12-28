@@ -262,7 +262,7 @@ export function contactResponseOutcome(status: number): FormOutcome {
   }
   return {
     kind: "error",
-    text: `The contact form is not available right now. Email ${site.contactEmail} instead.`,
+    text: `The contact form is not available right now. Email ${site.mailboxes.contact} instead.`,
     field: "form",
   };
 }
@@ -319,7 +319,7 @@ export async function submitContact(
   if ("network" in result) {
     return {
       kind: "error",
-      text: `The contact form could not be reached. Check your connection or email ${site.contactEmail}.`,
+      text: `The contact form could not be reached. Check your connection or email ${site.mailboxes.contact}.`,
       field: "form",
     };
   }

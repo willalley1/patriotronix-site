@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import LegalDocument from "@/components/legal/LegalDocument";
+import { MailLink } from "@/components/MailLink";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata("legalStore");
@@ -54,15 +55,15 @@ export default function StoreTermsDraftPage() {
       <p>
         Returns are accepted within 30 days of delivery. The customer pays return shipping unless the item is defective or wrong. Print-on-demand items can be returned for defects or wrong items only. The earlier &ldquo;30-day returns&rdquo; text
         on marketing pages has been removed; no return window is promised until this section is
-        approved and published. To request a return of an item you already purchased, contact the
-        store through the <Link href="/contact">contact page</Link> with the order number.
+        approved and published. To request a return of an item you already purchased, email{" "}
+        <MailLink to="returns" /> with the order number.
       </p>
 
       <h2>5. Defective goods and warranty</h2>
       <p>
         Products may carry the manufacturer&apos;s warranty, where one exists.{" "}
-        Electronics carry the manufacturer&apos;s warranty. Other items carry a 30-day warranty against defects. If an item arrives damaged, defective or not as described, contact us
-        promptly and do not modify or resolder it before we respond. Nothing in these terms
+        Electronics carry the manufacturer&apos;s warranty. Other items carry a 30-day warranty against defects. If an item arrives damaged, defective or not as described, email{" "}
+        <MailLink to="support" /> promptly and do not modify or resolder it before we respond. Nothing in these terms
         excludes rights you have under applicable consumer law.
       </p>
 
@@ -71,7 +72,7 @@ export default function StoreTermsDraftPage() {
         Approved refunds are issued to the original payment method through Stripe. Processing time
         depends on the bank or card issuer. Refunded stock is returned to inventory once the refund
         is recorded. Refunds are issued to the original payment method after the return is received. If you
-        dispute a charge, please contact us first so we can look at the order.{" "}
+        dispute a charge, please email <MailLink to="billing" /> first so we can look at the order.{" "}
         <strong>[TO CONFIRM: chargeback and payment-dispute process.]</strong>
       </p>
 
@@ -97,7 +98,7 @@ export default function StoreTermsDraftPage() {
 
       <h2>9. Contact</h2>
       <p>
-        Store support: support@patriotronix.com or the{" "}
+        Store support: <MailLink to="support" /> or the{" "}
         <Link href="/contact">contact page</Link>. Include your order number and the variant SKU.
       </p>
     </LegalDocument>

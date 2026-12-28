@@ -1,3 +1,5 @@
+import { site } from "@/lib/site";
+
 import { loadAvailabilityMap } from "./availability";
 import { allRows } from "./db";
 import { orderConfirmationText, sendEmail, emailConfigured, shippingNotificationText } from "./email";
@@ -216,6 +218,7 @@ export async function sendRestockAlerts(
       to: row.email,
       subject: message.subject,
       text: message.text,
+      replyTo: site.mailboxes.support,
     });
     if (result.sent) {
       await db
