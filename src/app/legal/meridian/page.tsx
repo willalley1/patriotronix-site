@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import LegalDocument from "@/components/legal/LegalDocument";
+import { MailLink } from "@/components/MailLink";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata("legalMeridian");
@@ -102,7 +103,7 @@ export default function MeridianDisclosureDraftPage() {
         This disclosure is issued by Will Alley, doing business as Patriotronix,{" "}
         3441 Price Ave, Cincinnati, OH 45205, US. It is governed by the laws of{" "}
         Ohio. Questions can go to{" "}
-        legal@patriotronix.com.
+        <MailLink to="legal" />.
       </p>
     </LegalDocument>
   );

@@ -1,4 +1,7 @@
+import Link from "next/link";
+
 import ContactForm from "@/components/ContactForm";
+import { MailLink } from "@/components/MailLink";
 import { Section } from "@/components/Section";
 import { isContactFormEnabled } from "@/lib/meridian-forms";
 import { meridianApiOrigin } from "@/lib/meridian";
@@ -18,13 +21,13 @@ export default function ContactPage() {
             <p className={p.kicker}>CONTACT / PATRIOTRONIX</p>
             <h1 className={p.h1}>Tell us what has to work.</h1>
             <p className={p.lede}>
-              One inbox for project enquiries, store support, Meridian questions and press. A
-              useful first message is short: what the system does, what is failing, and when it
+              Project enquiries, store support, Meridian questions and press each have an address
+              here. A useful first message is short: what the system does, what is failing, and when it
               needs to be fixed.
             </p>
             <div className={p.ctas}>
-              <a href={`mailto:${site.contactEmail}`} className="btn btnPrimary">
-                Email {site.contactEmail}
+              <a href={`mailto:${site.mailboxes.contact}`} className="btn btnPrimary">
+                Email {site.mailboxes.contact}
               </a>
               <a href="#what-to-send" className="btn">
                 What to include
@@ -36,20 +39,24 @@ export default function ContactPage() {
             <span className={p.asideTitle}>CONTACT / ROUTING</span>
             <div className={p.facts}>
               <div className={p.fact}>
-                <span className={p.factLabel}>Project</span>
-                <span className={p.factValue}>[Project] …</span>
+                <span className={p.factLabel}>Projects, Meridian, press</span>
+                <MailLink to="contact" className={p.factValue} />
               </div>
               <div className={p.fact}>
                 <span className={p.factLabel}>Store support</span>
-                <span className={p.factValue}>[Store] …</span>
+                <MailLink to="support" className={p.factValue} />
               </div>
               <div className={p.fact}>
-                <span className={p.factLabel}>Meridian</span>
-                <span className={p.factValue}>[Meridian] …</span>
+                <span className={p.factLabel}>Orders</span>
+                <MailLink to="orders" className={p.factValue} />
               </div>
               <div className={p.fact}>
-                <span className={p.factLabel}>Press</span>
-                <span className={p.factValue}>[Press] …</span>
+                <span className={p.factLabel}>Returns</span>
+                <MailLink to="returns" className={p.factValue} />
+              </div>
+              <div className={p.fact}>
+                <span className={p.factLabel}>Billing</span>
+                <MailLink to="billing" className={p.factValue} />
               </div>
               <div className={p.fact}>
                 <span className={p.factLabel}>Reply</span>
@@ -57,7 +64,8 @@ export default function ContactPage() {
               </div>
             </div>
             <p className={p.asideNote}>
-              Put the reason in the subject line. It routes faster and it survives being forwarded.
+              For privacy, legal and accessibility requests, use the addresses on the{" "}
+              <Link href="/legal">legal pages</Link>.
             </p>
           </aside>
         </div>
@@ -103,16 +111,16 @@ export default function ContactPage() {
           <div className={p.panel}>
             <h3 className={p.panelTitle}>Direct address</h3>
             <p className={p.panelText}>
-              <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+              <a href={`mailto:${site.mailboxes.contact}`}>{site.mailboxes.contact}</a>
             </p>
             <p className={p.panelText}>
-              For store support, include the order number from your order confirmation when you
+              For store support, email <MailLink to="support" /> and include the order number from your order confirmation when you
               have one. For Meridian questions, note that Meridian is not offered to customers and
               is not financial advice.
             </p>
             <p className={p.note}>
-              Contact submissions will be stored by Meridian&apos;s edge Worker and kept for 24
-              months once the form is live.
+              Contact form messages are emailed to us, stored by Meridian&apos;s edge Worker and
+              kept for 24 months.
             </p>
           </div>
         </div>

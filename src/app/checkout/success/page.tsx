@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import styles from "@/components/store/store.module.css";
+import { MailLink } from "@/components/MailLink";
 import p from "@/styles/pages.module.css";
 
 export const metadata: Metadata = {
@@ -48,8 +49,8 @@ export default function CheckoutSuccessPage() {
                 expiring, download-capped links.
               </li>
               <li>
-                Questions about an order? <Link href="/contact">Contact us</Link> with the email
-                you used at checkout.
+                Questions about an order? Email <MailLink to="orders" /> from the address you used at
+                checkout.
               </li>
             </ul>
           </div>

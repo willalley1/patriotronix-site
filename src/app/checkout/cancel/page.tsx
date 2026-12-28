@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import styles from "@/components/store/store.module.css";
+import { MailLink } from "@/components/MailLink";
 import p from "@/styles/pages.module.css";
 
 export const metadata: Metadata = {
@@ -40,8 +41,7 @@ export default function CheckoutCancelPage() {
               <h2 className={styles.emptyTitle}>Something go wrong at checkout?</h2>
               <p className={styles.emptyText}>
                 If a card was declined or a page errored, your cart is still there. Try again from
-                the cart, or <Link href="/contact">contact us</Link> and we'll help work out what
-                happened.
+                the cart, or email <MailLink to="billing" /> and we'll help work out what happened.
               </p>
             </div>
           </div>

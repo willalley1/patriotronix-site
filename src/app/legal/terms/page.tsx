@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import LegalDocument from "@/components/legal/LegalDocument";
+import { MailLink } from "@/components/MailLink";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata("legalTerms");
@@ -120,7 +121,7 @@ export default function TermsDraftPage() {
       <p>
         We may update these terms by posting a revised draft or effective version. Continued use
         after an update means you accept the revised terms. Questions can be sent to{" "}
-        legal@patriotronix.com or the address on the{" "}
+        <MailLink to="legal" /> or the address on the{" "}
         <Link href="/contact">contact page</Link>. If any provision is held unenforceable, the
         remaining provisions stay in effect.
       </p>

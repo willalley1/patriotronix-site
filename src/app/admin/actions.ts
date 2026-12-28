@@ -1274,7 +1274,7 @@ export async function fulfilOrderAction(formData: FormData): Promise<ActionState
           `Carrier: ${parsed.data.carrier}`,
           `Tracking: ${parsed.data.tracking}`,
           "",
-          "Reply to this address if anything looks wrong.",
+          "Reply to this email if anything looks wrong.",
         ].join("\n"),
       });
       mailNote = result.sent ? " The buyer was emailed the tracking." : " The buyer email was not sent.";
