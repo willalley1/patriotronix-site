@@ -141,7 +141,7 @@ describe("Worker response outcomes", () => {
     expect(contactResponseOutcome(403)).toMatchObject({ kind: "error", field: "turnstile" });
     expect(contactResponseOutcome(429)).toMatchObject({ kind: "error", field: "form" });
     expect(contactResponseOutcome(503)).toMatchObject({ kind: "error", field: "form" });
-    expect(contactResponseOutcome(500).text).toContain("ops@patriotronix.com");
+    expect(contactResponseOutcome(500).text).toContain("contact@patriotronix.com");
   });
 });
 
@@ -186,7 +186,7 @@ describe("submit helpers", () => {
     );
     const contactError = await submitContact("https://edge.example.com", contactPayload, failing);
     expect(contactError.kind).toBe("error");
-    expect(contactError.text).toContain("ops@patriotronix.com");
+    expect(contactError.text).toContain("contact@patriotronix.com");
 
     const rateLimited = (async () => new Response("", { status: 429 })) as typeof fetch;
     expect((await submitWaitlist("https://edge.example.com", waitlistPayload, rateLimited)).text).toContain(

@@ -15,8 +15,8 @@ export function Footer() {
             <span>PATRIOTRONIX</span>
           </Link>
           <p className={styles.positioning}>{site.positioning}</p>
-          <a className={styles.mail} href={`mailto:${site.contactEmail}`}>
-            {site.contactEmail}
+          <a className={styles.mail} href={`mailto:${site.mailboxes.contact}`}>
+            {site.mailboxes.contact}
           </a>
         </div>
 

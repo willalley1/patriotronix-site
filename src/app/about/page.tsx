@@ -72,7 +72,7 @@ export default function AboutPage() {
               </div>
               <div className={p.fact}>
                 <span className={p.factLabel}>Contact</span>
-                <span className={p.factValue}>{site.contactEmail}</span>
+                <span className={p.factValue}>{site.mailboxes.contact}</span>
               </div>
             </div>
             <p className={p.asideNote}>

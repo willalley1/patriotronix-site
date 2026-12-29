@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import LegalDocument from "@/components/legal/LegalDocument";
+import { MailLink } from "@/components/MailLink";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata("legalPrivacy");
@@ -25,7 +26,7 @@ export default function PrivacyDraftPage() {
         The site is operated by Will Alley, doing business as Patriotronix, located at{" "}
         3441 Price Ave, Cincinnati, OH 45205, US. The legal jurisdiction for the
         entity is Ohio, United States (sole proprietorship). Privacy requests
-        can be sent to privacy@patriotronix.com or to the
+        can be sent to <MailLink to="privacy" /> or to the
         published contact address on the <Link href="/contact">contact page</Link>.
       </p>
 
@@ -60,7 +61,8 @@ export default function PrivacyDraftPage() {
         <li>
           <strong>Contact form (when switched on):</strong> name (optional), email address,
           subject, message and submission timestamp. These are stored by Meridian&apos;s edge
-          Worker, not in this site&apos;s D1 database.
+          Worker, not in this site&apos;s D1 database, and emailed to our contact mailbox through
+          Resend so we can reply.
         </li>
         <li>
           <strong>Cookieless analytics events:</strong> an allow-listed event name (for example
@@ -144,7 +146,7 @@ export default function PrivacyDraftPage() {
         opt out of sale or sharing, and to use an authorised agent. We do not sell or share personal
         information as those terms are used by the California Consumer Privacy Act, as amended by
         the CPRA. To exercise a right, contact{" "}
-        privacy@patriotronix.com. We will verify your request
+        <MailLink to="privacy" />. We will verify your request
         using information you provide and will not discriminate against you for exercising a right.
         <strong> [TO CONFIRM: counsel&apos;s state-specific notice language and response
         deadlines.]</strong>
@@ -169,7 +171,7 @@ export default function PrivacyDraftPage() {
       <p>
         We may update this policy. A revised version will show a new draft date and, after counsel
         approval, an effective date. Questions can be sent to{" "}
-        privacy@patriotronix.com or the published address on the{" "}
+        <MailLink to="privacy" /> or the published address on the{" "}
         <Link href="/contact">contact page</Link>.
       </p>
       <p>
