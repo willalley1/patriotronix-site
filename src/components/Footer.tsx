@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { legalLinks, nav, site } from "@/lib/site";
+import { legalLinks, mainSiteUrl, nav, site } from "@/lib/site";
 
 import { Mark } from "./Mark";
 import styles from "./Footer.module.css";
@@ -25,11 +25,11 @@ export function Footer() {
             Site
           </h2>
           <ul className={styles.list}>
-                      {nav.map((item) => (
-            <li key={item.href}>
-              <Link href={item.href}>{item.label}</Link>
-            </li>
-          ))}
+            {nav.map((item) => (
+              <li key={item.href}>
+                <Link href={mainSiteUrl(item.href)}>{item.label}</Link>
+              </li>
+            ))}
             <li>
               <Link href="/mission">Mission</Link>
             </li>
@@ -37,7 +37,7 @@ export function Footer() {
               <Link href="/contact">Contact</Link>
             </li>
             <li>
-              <Link href="/#waitlist">Waitlist</Link>
+              <Link href={mainSiteUrl("/#waitlist")}>Waitlist</Link>
             </li>
           </ul>
         </nav>

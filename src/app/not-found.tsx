@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import styles from "@/components/store/store.module.css";
+import { mainSiteUrl } from "@/lib/site";
 import p from "@/styles/pages.module.css";
 
 export default function NotFound() {
@@ -48,7 +49,7 @@ export default function NotFound() {
             <Link href="/meridian" className="btn">
               Meridian
             </Link>
-            <Link href="/software" className="btn">
+            <Link href={mainSiteUrl("/software")} className="btn">
               Software
             </Link>
           </div>
@@ -71,7 +72,7 @@ export default function NotFound() {
             </div>
             <div className={p.fact}>
               <span className={p.factLabel}>Services</span>
-              <Link className={p.factValue} href="/software">
+              <Link className={p.factValue} href={mainSiteUrl("/software")}>
                 /software
               </Link>
             </div>
