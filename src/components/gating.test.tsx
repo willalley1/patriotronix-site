@@ -67,7 +67,7 @@ describe("contact form and mobile capture bar", () => {
     expect(renderToStaticMarkup(<MobileCaptureBar enabled={false} />)).toBe("");
     const html = renderToStaticMarkup(<MobileCaptureBar enabled={true} />);
     expect(html).toContain('role="region"');
-    expect(html).toContain('href="/#waitlist"');
+    expect(html).toContain('href="https://patriotronix.com/#waitlist"');
     expect(html).toContain("Dismiss waitlist bar");
   });
 });
