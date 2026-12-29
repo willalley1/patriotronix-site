@@ -12,9 +12,8 @@ reserved by their owners:
   wherever they appear, including text inside source files in `src/`.
 - **Design tokens:** `src/app/meridian-tokens.css` and `tokens/`, which come from
   the separate Meridian project.
-- **Project documents:** everything in `docs/`.
-- **Third-party material:** everything in `Documentation/` that was written by
-  someone else (the `upstream-*` files). It stays under its owner's terms.
+- **Earlier documents:** the `docs/` and `Documentation/` folders found in older
+  commits. Third-party files there stay under their owners' terms.
 
 If you reuse the code, replace the names, logos, text and design tokens with
 your own, and do not suggest that Patriotronix made or endorses your version.
