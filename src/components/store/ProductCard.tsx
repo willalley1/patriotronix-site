@@ -1,6 +1,10 @@
 import Link from "next/link";
 
-import { mediaUrl, type ProductCard as ProductCardData } from "@/lib/store/catalog";
+import {
+  featuredCardBrand,
+  mediaUrl,
+  type ProductCard as ProductCardData,
+} from "@/lib/store/catalog";
 
 import { Price } from "./Price";
 import { StockState } from "./StockState";
@@ -8,12 +12,18 @@ import styles from "./store.module.css";
 
 type ProductCardProps = {
   product: ProductCardData;
+  /**
+   * Featured shelves set this: a supplier name imported as the brand is not
+   * printed as a customer brand. The supplier of record still shows on the
+   * product page. Collection/search cards keep the brand line as recorded.
+   */
+  featured?: boolean;
 };
 
-export function ProductCard({ product }: ProductCardProps) {
+export function ProductCard({ product, featured = false }: ProductCardProps) {
   const imageUrl = mediaUrl(product.image_key);
   const productHref = `/store/products/${product.handle}`;
-  const brand = product.brand.trim();
+  const brand = featured ? featuredCardBrand(product.brand) : product.brand.trim();
   const description = product.description.trim();
 
   return (

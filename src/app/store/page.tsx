@@ -62,7 +62,7 @@ export default async function StorePage() {
   const [collections, products, totalActive, settings, departments, allDepartments] =
     await Promise.all([
       listCollectionsWithCounts(db, { onlyVisibleDepartments: true }),
-      listActiveProducts(db, 24),
+      listActiveProducts(db, 24, { inStockOnly: true }),
       countActiveProducts(db),
       readSettings(db),
       // Departments obey "show only what can be bought": active and holding
@@ -231,15 +231,18 @@ export default async function StorePage() {
       <Section
         index="03"
         name="FEATURED STOCK"
-        title={totalActive > 0 ? "Latest stock." : "The shelf is empty."}
-        lede="Active listings from the inventory register, with featured products first. Sold-out variants stay visible on their product pages with a notify option."
+        title={products.length > 0 ? "Latest stock." : "The shelf is empty."}
+        lede="In-stock listings from the inventory register, with featured products first. Sold-out products do not take a featured slot; they stay visible in collections and on their product pages with a notify option."
       >
-        {totalActive === 0 ? (
+        {products.length === 0 ? (
           <div className={styles.emptyState}>
-            <h3 className={styles.emptyTitle}>No stock has been listed yet</h3>
+            <h3 className={styles.emptyTitle}>
+              {totalActive > 0 ? "Nothing in stock right now" : "No stock has been listed yet"}
+            </h3>
             <p className={styles.emptyText}>
-              The collection shelves above are ready, but no active products have been listed yet.
-              Products will appear here once they are entered with prices and stock counts.
+              {totalActive > 0
+                ? "Listings exist, but none has stock on hand, so this shelf stays empty rather than featuring sold-out products. Browse a collection to see every listing and its notify option."
+                : "The collection shelves above are ready, but no active products have been listed yet. Products will appear here once they are entered with prices and stock counts."}
             </p>
             <p className={p.note}>
               <Link href="/store/search">Search the store</Link> ·{" "}
@@ -250,13 +253,14 @@ export default async function StorePage() {
           <>
             <div className={styles.productGrid}>
               {products.map((product) => (
-                <ProductCard key={product.id} product={product} />
+                <ProductCard key={product.id} product={product} featured />
               ))}
             </div>
             {totalActive > products.length ? (
               <p className={p.note}>
-                Showing {products.length} of {totalActive} active products. Browse a collection
-                for filters, sorting and all listings.
+                Showing {products.length} in-stock {products.length === 1 ? "product" : "products"}{" "}
+                of {totalActive} active listings. Browse a collection for filters, sorting and all
+                listings, sold out included.
               </p>
             ) : null}
           </>
