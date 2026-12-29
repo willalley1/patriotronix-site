@@ -14,7 +14,7 @@
 - **Owner sign-off date:** 2026-12-22
 - **Effective date (all documents unless noted):** December 22, 2026
 - **Governing law & venue:** Ohio; Hamilton County, Ohio courts (small claims court permitted); no mandatory arbitration and no class-action waiver
-- **Contact emails:** `support@patriotronix.com`, `privacy@patriotronix.com`, `legal@patriotronix.com`, `accessibility@patriotronix.com`
+- **Contact emails:** `support@patriotronix.com`, `privacy@patriotronix.com`, `legal@patriotronix.com`, `accessibility@patriotronix.com`; `returns@patriotronix.com` and `billing@patriotronix.com` added to the store terms 2026-12-28
 - **Store policies confirmed by owner (2026-12-22):**
   - Shipping: ships in 3-7 business days, US only; flat $4.99 small electronics, $5.99 apparel and prints, free US shipping over $75.
   - Returns: 30-day window; customer pays return shipping unless defective or wrong; print-on-demand items returnable for defects or wrong items only.

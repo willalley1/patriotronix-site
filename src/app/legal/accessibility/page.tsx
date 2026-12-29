@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import LegalDocument from "@/components/legal/LegalDocument";
+import { MailLink } from "@/components/MailLink";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata("legalAccessibility");
@@ -72,7 +73,7 @@ export default function AccessibilityDraftPage() {
       <p>
         If you meet a barrier, tell us the page, what you were trying to do and the browser or
         assistive technology you were using. Contact{" "}
-        accessibility@patriotronix.com or Will Alley, doing business as Patriotronix, 3441 Price Ave, Cincinnati, OH 45205, US or use the{" "}
+        <MailLink to="accessibility" /> or Will Alley, doing business as Patriotronix, 3441 Price Ave, Cincinnati, OH 45205, US or use the{" "}
         <Link href="/contact">contact page</Link>. We will acknowledge the report{" "}
         <strong>[TO CONFIRM: response time commitment]</strong> and tell you what we can fix and
         when. If you are not satisfied with our response,{" "}

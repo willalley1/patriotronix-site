@@ -1,9 +1,13 @@
+import { site } from "@/lib/site";
+
 import { isPlaceholder, type StoreEnv } from "./env";
 
 export type EmailMessage = {
   to: string;
   subject: string;
   text: string;
+  /** Where a reply goes. Defaults to the orders mailbox. */
+  replyTo?: string;
 };
 
 export function emailConfigured(env: StoreEnv, fromEmail: string): boolean {
@@ -29,10 +33,12 @@ export async function sendEmail(
       headers: {
         authorization: `Bearer ${env.RESEND_API_KEY as string}`,
         "content-type": "application/json",
+        // Resend answers 403 when this header is missing, and Workers do not add one.
+        "user-agent": "patriotronix-site",
       },
       body: JSON.stringify({
         from: fromEmail,
-        reply_to: "orders@patriotronix.com",
+        reply_to: message.replyTo ?? site.mailboxes.orders,
         to: [message.to],
         subject: message.subject,
         text: message.text,
@@ -83,7 +89,9 @@ export function orderConfirmationText(input: {
     `Tax: ${input.tax}`,
     `Total: ${input.total}`,
     "",
-    "Reply to this address if anything looks wrong.",
+    "Reply to this email if anything looks wrong.",
+    `Returns: ${site.mailboxes.returns}`,
+    `Payment questions: ${site.mailboxes.billing}`,
   ].join("\n");
 }
 
@@ -103,6 +111,6 @@ export function shippingNotificationText(input: {
   if (input.trackingUrl) {
     lines.push(`Track package: ${input.trackingUrl}`);
   }
-  lines.push("", "Reply to this address if you have any questions about your shipment.");
+  lines.push("", "Reply to this email if you have any questions about your shipment.");
   return lines.join("\n");
 }

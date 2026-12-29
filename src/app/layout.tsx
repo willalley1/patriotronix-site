@@ -75,7 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "general enquiries",
-      email: site.contactEmail,
+      email: site.mailboxes.contact,
     },
   };
   return (
