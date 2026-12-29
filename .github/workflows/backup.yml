@@ -15,8 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
@@ -32,6 +32,13 @@ jobs:
             exit 0
           fi
           DAY=$(date +%F)
-          npx wrangler d1 export DB --remote --output "backup-$DAY.sql"
+          # This repository is public, so its logs are too. `d1 export` prints a
+          # signed URL that downloads the whole database for an hour: keep its
+          # output out of the log, including when it fails.
+          if ! npx wrangler d1 export DB --remote --output "backup-$DAY.sql" >/dev/null 2>&1; then
+            echo "::error::D1 export failed. Output is hidden because logs are public; run the export locally to see it."
+            exit 1
+          fi
+          test -s "backup-$DAY.sql"
           npx wrangler r2 object put "patriotronix-media/backups/db-$DAY.sql" \
             --file "backup-$DAY.sql" --remote
