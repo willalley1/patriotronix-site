@@ -14,3 +14,13 @@ build/
 next-env.d.ts
 tsconfig.tsbuildinfo
 .cutover/
+
+# Private working notes. This repository is public: agents read these from the
+# local checkout, and they must never be committed (see AGENTS.md).
+/docs/
+/Documentation/
+/.private-docs/
+
+# Local agent settings
+/.cursor/
+/.freebuff/
