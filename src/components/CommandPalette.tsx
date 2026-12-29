@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { mainSiteUrl } from "@/lib/site";
 import { formatCents } from "@/lib/store/money";
 
 import styles from "./Header.module.css";
@@ -290,7 +291,7 @@ export default function CommandPalette() {
                     {pageMatches.map((page) => (
                       <li key={page.href}>
                         <Link
-                          href={page.href}
+                          href={mainSiteUrl(page.href)}
                           className={styles.paletteItem}
                           data-palette-item
                           onClick={close}
