@@ -314,3 +314,8 @@ cards: the proof section on `/` and the client examples on `/software` stay off 
 owner supplies approved facts and permission. The Signal Board carries a permanent
 `ILLUSTRATIVE — NOT CONNECTED TO ANY VENUE` overlay and must keep it. `/legal/claims` is the
 working claims register.
+
+## License
+
+The code is under the [MIT License](LICENSE). The brand, site content, design tokens and documents
+are not; see [NOTICE.md](NOTICE.md).
