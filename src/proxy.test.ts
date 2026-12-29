@@ -163,4 +163,8 @@ test("the store host keeps admin and marketing on the apex", () => {
   assert.equal(about.status, 301);
   assert.equal(about.headers.get("location"), "https://patriotronix.com/about");
   assert.equal(about.headers.get("x-robots-tag"), "noindex, nofollow");
+
+  const mission = callProxy("https://store.patriotronix.com/mission", "store.patriotronix.com");
+  assert.equal(mission.status, 301);
+  assert.equal(mission.headers.get("location"), "https://patriotronix.com/mission");
 });
