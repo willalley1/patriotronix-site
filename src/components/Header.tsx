@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
-import { nav } from "@/lib/site";
+import { mainSiteUrl, nav } from "@/lib/site";
 
 import CommandPalette from "./CommandPalette";
 import { Mark } from "./Mark";
@@ -71,7 +71,7 @@ export function Header({ waitlistEnabled = false }: { waitlistEnabled?: boolean 
           {nav.map((item) => (
             <Link
               key={item.href}
-              href={item.href}
+              href={mainSiteUrl(item.href)}
               className={styles.navLink}
               aria-current={pathname === item.href ? "page" : undefined}
             >
@@ -85,7 +85,7 @@ export function Header({ waitlistEnabled = false }: { waitlistEnabled?: boolean 
             Cart
           </Link>
           <CommandPalette />
-          <Link href="/#waitlist" className={`btn ${styles.cta}`}>
+          <Link href={mainSiteUrl("/#waitlist")} className={`btn ${styles.cta}`}>
             {waitlistEnabled ? "Join the waitlist" : "Waitlist status"}
           </Link>
           <button
@@ -134,7 +134,7 @@ export function Header({ waitlistEnabled = false }: { waitlistEnabled?: boolean 
               {nav.map((item, index) => (
                 <Link
                   key={item.href}
-                  href={item.href}
+                  href={mainSiteUrl(item.href)}
                   className={styles.panelLink}
                   onClick={() => setOpen(false)}
                 >
@@ -146,7 +146,7 @@ export function Header({ waitlistEnabled = false }: { waitlistEnabled?: boolean 
 
             <div className={styles.panelFoot}>
               <Link
-                href="/#waitlist"
+                href={mainSiteUrl("/#waitlist")}
                 className="btn btnPrimary"
                 onClick={() => setOpen(false)}
               >

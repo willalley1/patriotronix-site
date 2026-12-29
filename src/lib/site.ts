@@ -49,3 +49,19 @@ export const legalLinks = [
   { href: "/legal/claims", label: "Claims register" },
 ] as const;
 
+/** Main-site addresses that mean something else on the store host. */
+const STORE_AMBIGUOUS = /^\/(software(\/|$)|#)/;
+
+/**
+ * Href for a main-site page linked from chrome that also renders on the store
+ * host. There `/software` is the Software department and `/#waitlist` is the
+ * store grid, so src/proxy.ts cannot redirect them and the link must name the
+ * apex. Every other path is returned unchanged; `next dev` keeps all of them
+ * relative so local links stay local.
+ */
+export function mainSiteUrl(path: string): string {
+  if (process.env.NODE_ENV === "development" || !STORE_AMBIGUOUS.test(path)) {
+    return path;
+  }
+  return `https://${site.domain}${path}`;
+}

@@ -13,7 +13,7 @@ const STORE_HOST = "store.patriotronix.com";
 const INDEXABLE_HOSTS = new Set([APEX_HOST, "www.patriotronix.com", STORE_HOST]);
 
 /** Paths that live on the apex, not on the store host. */
-const APEX_ONLY_ROOTS = ["/meridian", "/about", "/contact", "/waitlist"] as const;
+const APEX_ONLY_ROOTS = ["/meridian", "/about", "/contact", "/mission", "/waitlist"] as const;
 
 /** App routes that are not part of the store tree and must not be rewritten onto it. */
 const STORE_HOST_APP_ROUTES = new Set([
@@ -43,7 +43,7 @@ function isApexOnlyPath(pathname: string): boolean {
  * The store host serves only the store tree. Admin and the marketing/legal
  * pages live on the apex; the department tree is anything else, so a handle
  * such as `/software` is the Software department rather than the marketing
- * page. API routes keep their own paths (checkout, webhooks, search, events).
+ * page. Shared links to that page use `mainSiteUrl` (src/lib/site.ts). API routes keep their own paths (checkout, webhooks, search, events).
  */
 export function proxy(request: NextRequest) {
   const [hostname = ""] = (request.headers.get("host") ?? "").split(":");
