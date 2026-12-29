@@ -119,7 +119,7 @@ export async function DepartmentPageView({ departmentHandle }: { departmentHandl
   }
   const [collections, products] = await Promise.all([
     listVisibleCollectionsInDepartment(db, department.id),
-    listActiveProductsInDepartment(db, department.handle, 24),
+    listActiveProductsInDepartment(db, department.handle, 24, { inStockOnly: true }),
   ]);
 
   return (
@@ -180,15 +180,16 @@ export async function DepartmentPageView({ departmentHandle }: { departmentHandl
           <h2 className={styles.sectionHead}>Featured in {department.title}</h2>
           {products.length === 0 ? (
             <div className={styles.emptyState}>
-              <h3 className={styles.emptyTitle}>No products are listed in this department yet.</h3>
+              <h3 className={styles.emptyTitle}>Nothing in stock in this department right now.</h3>
               <p className={styles.emptyText}>
-                Products will appear here when they are entered with prices and stock.
+                Featured slots only carry products with stock on hand. Browse a collection above
+                for every listing, sold out included, with its notify option.
               </p>
             </div>
           ) : (
             <div className={styles.productGrid}>
               {products.map((product) => (
-                <ProductCard key={product.id} product={product} />
+                <ProductCard key={product.id} product={product} featured />
               ))}
             </div>
           )}

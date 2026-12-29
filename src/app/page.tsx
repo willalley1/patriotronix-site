@@ -106,7 +106,7 @@ export default async function HomePage() {
   const db = await getDb();
   const [collections, shelfProducts, totalActive] = await Promise.all([
     listCollectionsWithCounts(db, { onlyVisibleDepartments: true }),
-    listActiveProducts(db, 3),
+    listActiveProducts(db, 3, { inStockOnly: true }),
     countActiveProducts(db),
   ]);
   const waitlistOpen = isWaitlistEnabled();
@@ -281,15 +281,25 @@ export default async function HomePage() {
           <div className={styles.shelfNotice}>
             <div>
               <span className="chip">
-                {totalActive > 0 ? `${totalActive} LISTED` : "NO STOCK LISTED"}
+                {shelfProducts.length > 0
+                  ? `${shelfProducts.length} IN STOCK`
+                  : totalActive > 0
+                    ? "NOTHING IN STOCK"
+                    : "NO STOCK LISTED"}
               </span>
               <h3 className={styles.noticeTitle}>
-                {totalActive > 0 ? "Stock is on the shelf." : "No stock has been listed yet."}
+                {shelfProducts.length > 0
+                  ? "Stock is on the shelf."
+                  : totalActive > 0
+                    ? "Nothing in stock right now."
+                    : "No stock has been listed yet."}
               </h3>
               <p className={styles.noticeText}>
-                {totalActive > 0
-                  ? "Active products below come from the live store database. Prices, stock counts and checkout state are shown as recorded."
-                  : "Checkout stays closed until real inventory is in hand and payments and shipping rates are configured. Until then the shelf shows the collections, not invented products."}
+                {shelfProducts.length > 0
+                  ? "Only in-stock products are featured below, from the live store database. Sold-out listings stay on their product pages with a notify option — they do not take a featured slot."
+                  : totalActive > 0
+                    ? "Listings exist, but none has stock on hand, so the featured shelf stays empty rather than showing sold-out products. Checkout opens when real inventory is in hand."
+                    : "Checkout stays closed until real inventory is in hand and payments and shipping rates are configured. Until then the shelf shows the collections, not invented products."}
               </p>
             </div>
             <ul className={styles.noticeList}>
@@ -309,7 +319,7 @@ export default async function HomePage() {
             <h3 className={styles.shelfProductsTitle}>Featured stock</h3>
             <div className={`${storeStyles.productGrid} ${styles.shelfProductsGrid}`}>
               {shelfProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
+                <ProductCard key={product.id} product={product} featured />
               ))}
             </div>
           </div>

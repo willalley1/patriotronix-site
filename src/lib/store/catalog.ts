@@ -234,24 +234,64 @@ export async function listCollectionsWithCounts(
   );
 }
 
+export type ListActiveProductsOptions = DepartmentFilterOptions & {
+  /**
+   * Featured shelves opt in: only products with stock on hand are returned,
+   * backfilled past sold-out listings so the shelf still fills to `limit`.
+   * Default off — sitemap/search callers keep seeing every active product.
+   */
+  inStockOnly?: boolean;
+};
+
+/** In-stock cards only, in shelf order, capped at `limit`. Pure; tested. */
+export function selectInStockCards(cards: ProductCard[], limit: number): ProductCard[] {
+  return cards.filter((card) => (card.stock_total ?? 0) > 0).slice(0, Math.max(0, limit));
+}
+
+/**
+ * Supplier names that were imported into the brand field. They are the
+ * supplier of record (still shown as such on product pages), not a customer
+ * brand, so featured cards suppress them.
+ */
+const SUPPLIER_BRAND_NAMES = new Set([
+  "cj dropshipping",
+  "cjdropshipping",
+  "printify",
+  "printful",
+  "prodigi",
+  "mouser",
+]);
+
+/** Brand line for a featured card: "" when the brand is really a supplier. */
+export function featuredCardBrand(brand: string): string {
+  const trimmed = brand.trim();
+  return SUPPLIER_BRAND_NAMES.has(trimmed.toLowerCase()) ? "" : trimmed;
+}
+
 export async function listActiveProducts(
   db: D1Database,
   limit = 24,
-  options: DepartmentFilterOptions = {},
+  options: ListActiveProductsOptions = {},
 ): Promise<ProductCard[]> {
   const { clauses, params } = productDepartmentConditions(options);
   const where = clauses.length > 0 ? `AND ${clauses.join(" AND ")}` : "";
+  // Stock is computed by enrichProductCards after selection (same pattern as
+  // collection browse's inStock filter), so an in-stock shelf must read past
+  // sold-out listings before capping — no LIMIT until after the filter.
+  const limitClause = options.inStockOnly ? "" : "LIMIT ?";
+  const bindParams = options.inStockOnly ? params : [...params, limit];
   const cards = await allRows<ProductCard>(
     db
       .prepare(
         `${CARD_SELECT}
          WHERE p.status = 'active' ${where}
          ORDER BY p.featured DESC, p.updated_at DESC, p.title ASC
-         LIMIT ?`,
+         ${limitClause}`,
       )
-      .bind(...params, limit),
+      .bind(...bindParams),
   );
-  return enrichProductCards(db, cards);
+  const enriched = await enrichProductCards(db, cards);
+  return options.inStockOnly ? selectInStockCards(enriched, limit) : enriched;
 }
 
 /** Active products in one department, for its page's featured shelf. */
@@ -259,8 +299,9 @@ export async function listActiveProductsInDepartment(
   db: D1Database,
   departmentHandle: string,
   limit = 24,
+  options: Pick<ListActiveProductsOptions, "inStockOnly"> = {},
 ): Promise<ProductCard[]> {
-  return listActiveProducts(db, limit, { departmentHandle });
+  return listActiveProducts(db, limit, { departmentHandle, ...options });
 }
 
 export async function countActiveProducts(
