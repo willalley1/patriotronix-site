@@ -21,8 +21,9 @@ npm run test:proxy   # node:test for the host / indexing proxy
 npm run build
 ```
 
-CI (`.github/workflows/ci.yml`) runs `npm ci`, `tokens:check`, `typecheck` and `build` on every push
-and pull request, so token drift fails there instead of shipping silently.
+CI (`.github/workflows/ci.yml`) runs `npm ci`, `tokens:check`, `typecheck`, both test suites and `build` on every pull request
+and every push to `main`, so token drift fails there instead of shipping silently. This repository is public, and so are its
+workflow logs: never print customer data, signed URLs or secrets in a workflow.
 
 `DEV_ALLOWED_ORIGIN` (comma-separated) is only needed when the dev server is previewed through a
 hostname other than localhost. Public switches live in `.env.example`; server secrets live in

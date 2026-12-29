@@ -1,0 +1,46 @@
+# Weekly update pull requests. Security updates arrive as soon as an advisory
+# is published and ignore this schedule and the cooldown.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "08:00"
+      timezone: America/New_York
+    open-pull-requests-limit: 5
+    # Wait a few days so a broken or malicious release is caught upstream first.
+    cooldown:
+      default-days: 5
+    groups:
+      # These have to move together or the build breaks.
+      framework:
+        patterns:
+          - next
+          - react
+          - react-dom
+          - "@types/react"
+          - "@types/react-dom"
+          - "@opennextjs/cloudflare"
+          - wrangler
+        update-types: [minor, patch]
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # Match the Node major the workflows run on (24).
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "08:00"
+      timezone: America/New_York
+    cooldown:
+      default-days: 5
+    groups:
+      actions:
+        patterns: ["*"]
