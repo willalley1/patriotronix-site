@@ -1,14 +1,14 @@
-import { listPosts } from "@/lib/blog";
+import { listPublishedPosts } from "@/lib/blog";
 import { site } from "@/lib/site";
 
-export const dynamic = "force-static";
+export const dynamic = "force-dynamic";
 
 function xml(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-export function GET() {
-  const items = listPosts()
+export async function GET() {
+  const items = (await listPublishedPosts())
     .map(
       (p) => `    <item>
       <title>${xml(p.title)}</title>

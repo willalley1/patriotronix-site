@@ -13,7 +13,7 @@ const STORE_HOST = "store.patriotronix.com";
 const INDEXABLE_HOSTS = new Set([APEX_HOST, "www.patriotronix.com", STORE_HOST]);
 
 /** Paths that live on the apex, not on the store host. */
-const APEX_ONLY_ROOTS = ["/meridian", "/about", "/contact", "/mission", "/waitlist"] as const;
+const APEX_ONLY_ROOTS = ["/meridian", "/about", "/contact", "/mission", "/waitlist", "/blog"] as const;
 
 /** App routes that are not part of the store tree and must not be rewritten onto it. */
 const STORE_HOST_APP_ROUTES = new Set([
