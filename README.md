@@ -79,7 +79,7 @@ email; Cloudflare Access for the admin. The decision and its trade-offs are in
 `docs/store-operations.md`.
 
 ```bash
-npm run db:migrate:local     # apply migrations 0001-0005 to the local D1
+npm run db:migrate:local     # apply migrations 0001-0006 to the local D1
 npm run db:migrate:remote    # apply them to the deployed database
 npm run dev                  # /store is empty until /admin adds products
 ```
@@ -198,7 +198,15 @@ Fonts are self-hosted through `next/font/google`; `globals.css` only re-points M
 | `/api/events` | Cookieless allow-listed event sink (204, rate-limited, no PII) |
 | `/api/public-record` | Server-side Meridian status proxy; narrowed, 30 s cache only when live/pre-live |
 | `/api/checkout`, `/api/stripe/webhook` | Checkout session creation and signed webhook |
-| `/admin` | Access-protected back office: products, bundles, orders, inventory, suppliers, POs, discounts, shipping, settings |
+| `/blog` | Public build log: seed Markdown plus published D1 posts |
+| `/blog/[slug]` | One published entry, Markdown renderer, OG cover when set |
+| `/blog/rss.xml` | RSS of published entries |
+| `/admin` | Access-protected back office: products, bundles, orders, inventory, suppliers, POs, discounts, shipping, settings, blog |
+| `/admin/blog` | Access-protected blog editor: drafts, media upload, preview, publish |
+| `/api/blog/posts` | Muse API: list and create drafts (Bearer `BLOG_API_TOKEN`) |
+| `/api/blog/posts/[slug]` | Muse API: update a draft |
+| `/api/blog/posts/[slug]/publish` | Publish. Muse is refused unless `BLOG_MUSE_PUBLISH=on` |
+| `/api/blog/media` | Muse API: upload image, video or audio; returns a URL |
 | `/about` | Principles and boundaries; live claims only |
 | `/contact` | Email-first route; contact form gated off by default |
 | `/legal` | Index of the six draft documents plus this index; all pending counsel, noindex |

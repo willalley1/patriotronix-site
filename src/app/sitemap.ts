@@ -11,7 +11,7 @@ import { isIndexed } from "@/lib/indexing";
 import { pages, type Page } from "@/lib/pages";
 import { getDb } from "@/lib/store/db";
 import { site } from "@/lib/site";
-import { listPosts } from "@/lib/blog";
+import { listPublishedPosts } from "@/lib/blog";
 
 const STORE_HOST = "store.patriotronix.com";
 
@@ -44,7 +44,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         }));
 
   if (!storeHost) {
-    for (const post of listPosts()) {
+    for (const post of await listPublishedPosts()) {
       entries.push({
         url: `${base}/blog/${post.slug}`,
         lastModified: new Date(`${post.date}T12:00:00Z`),
