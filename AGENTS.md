@@ -3,6 +3,15 @@
 The standalone marketing site for **patriotronix.com**. It is not part of `meridian-trading`, and the
 engine repo is **read-only** from here: never edit, commit or copy changes into it.
 
+## This repository is public
+
+- `docs/` and `Documentation/` are private and gitignored, but still required reading: every `docs/...`
+  path below points there. Never commit them, force-add them, or paste them into a commit, PR or issue.
+- On the owner's machine, if either folder is missing after a pull, copy it back from `.private-docs/`.
+  After editing a file in either folder, copy the change to `.private-docs/` too.
+- In a fresh clone they do not exist. Ask the owner for the file you need; do not guess what it says.
+- Deploy history goes in `docs/deploys.md`, not in the README.
+
 ## Source of truth
 
 The plan is `docs/website/patriotronix-website-plan.md` in the Meridian checkout (on the owner's

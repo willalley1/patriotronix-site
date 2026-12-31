@@ -119,6 +119,16 @@ export const pages = {
     heading: "CLI and desktop tools that do one job properly.",
     image: "software-developer-tools.png",
   },
+  blog: {
+    path: "/blog",
+    title: "Blog — Build Log & Bench Notes",
+    description:
+      "Build logs, bench notes and engineering lessons from Patriotronix — Meridian, the agent crew and the shop floor, written as the work happens.",
+    indexed: true,
+    kicker: "BLOG / BUILD LOG",
+    heading: "Built in public. Inspected in public.",
+    image: "home.png",
+  },
   about: {
     path: "/about",
     title: "About Our Engineering Company",
