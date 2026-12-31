@@ -14,6 +14,10 @@ export type StoreEnv = Env & {
   ACCESS_AUD?: string;
   /** Local development only, never set on a deployed Worker. */
   ADMIN_DEV_EMAIL?: string;
+  /** Muse blog API bearer token. Rotate with `wrangler secret put BLOG_API_TOKEN`. */
+  BLOG_API_TOKEN?: string;
+  /** Exact string "on" lets the Muse token publish. Default is off: Will publishes. */
+  BLOG_MUSE_PUBLISH?: string;
   PRINTFUL_API_TOKEN?: string;
   PRINTFUL_WEBHOOK_SECRET?: string;
   PRINTFUL_STORE_ID?: string;

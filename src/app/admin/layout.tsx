@@ -23,6 +23,7 @@ const NAV_LINKS = [
   { href: "/admin/discounts", label: "Discounts" },
   { href: "/admin/shipping", label: "Shipping" },
   { href: "/admin/settings", label: "Settings" },
+  { href: "/admin/blog", label: "Blog" },
 ] as const;
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -58,7 +59,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             <Link href="/admin" className={styles.brand}>
               Patriotronix
             </Link>
-            <span className={styles.brandSub}>Store admin</span>
+            <span className={styles.brandSub}>Admin</span>
           </div>
 
           <nav className={styles.nav} aria-label="Admin">

@@ -9,6 +9,9 @@ Local checkouts on the owner's machine: this repo at `A:\patriotronix-site`, Mer
 
 Next.js 16 (App Router) · React 19 · Tailwind 4 for layout · CSS Modules for the design system.
 
+Files under `docs/` and `Documentation/` are private working notes. This README and the code mention
+them, but they are not in the public repository.
+
 ## Run
 
 ```bash
@@ -21,8 +24,9 @@ npm run test:proxy   # node:test for the host / indexing proxy
 npm run build
 ```
 
-CI (`.github/workflows/ci.yml`) runs `npm ci`, `tokens:check`, `typecheck` and `build` on every push
-and pull request, so token drift fails there instead of shipping silently.
+CI (`.github/workflows/ci.yml`) runs `npm ci`, `tokens:check`, `typecheck`, both test suites and `build` on every pull request
+and every push to `main`, so token drift fails there instead of shipping silently. This repository is public, and so are its
+workflow logs: never print customer data, signed URLs or secrets in a workflow.
 
 `DEV_ALLOWED_ORIGIN` (comma-separated) is only needed when the dev server is previewed through a
 hostname other than localhost. Public switches live in `.env.example`; server secrets live in
@@ -41,7 +45,7 @@ npm run cf:deploy    # build, then wrangler deploy - needs a Cloudflare login
 
 `wrangler.jsonc` names the Worker `patriotronix-site`, binds D1 as `DB` and R2 as `MEDIA`, and
 carries the real D1 id: the `patriotronix-store` database exists with migrations 0001–0005 applied
-remotely (see **Deploys** below; local development uses the `.wrangler/state` copy). Production
+remotely (the deploy log is private; local development uses the `.wrangler/state` copy). Production
 hosts are the custom domains in `wrangler.jsonc` (`patriotronix.com`, `www`, `store.`); the
 `workers.dev` preview stays available and noindexed.
 
@@ -75,7 +79,7 @@ email; Cloudflare Access for the admin. The decision and its trade-offs are in
 `docs/store-operations.md`.
 
 ```bash
-npm run db:migrate:local     # apply migrations 0001-0005 to the local D1
+npm run db:migrate:local     # apply migrations 0001-0006 to the local D1
 npm run db:migrate:remote    # apply them to the deployed database
 npm run dev                  # /store is empty until /admin adds products
 ```
@@ -194,7 +198,15 @@ Fonts are self-hosted through `next/font/google`; `globals.css` only re-points M
 | `/api/events` | Cookieless allow-listed event sink (204, rate-limited, no PII) |
 | `/api/public-record` | Server-side Meridian status proxy; narrowed, 30 s cache only when live/pre-live |
 | `/api/checkout`, `/api/stripe/webhook` | Checkout session creation and signed webhook |
-| `/admin` | Access-protected back office: products, bundles, orders, inventory, suppliers, POs, discounts, shipping, settings |
+| `/blog` | Public build log: seed Markdown plus published D1 posts |
+| `/blog/[slug]` | One published entry, Markdown renderer, OG cover when set |
+| `/blog/rss.xml` | RSS of published entries |
+| `/admin` | Access-protected back office: products, bundles, orders, inventory, suppliers, POs, discounts, shipping, settings, blog |
+| `/admin/blog` | Access-protected blog editor: drafts, media upload, preview, publish |
+| `/api/blog/posts` | Muse API: list and create drafts (Bearer `BLOG_API_TOKEN`) |
+| `/api/blog/posts/[slug]` | Muse API: update a draft |
+| `/api/blog/posts/[slug]/publish` | Publish. Muse is refused unless `BLOG_MUSE_PUBLISH=on` |
+| `/api/blog/media` | Muse API: upload image, video or audio; returns a URL |
 | `/about` | Principles and boundaries; live claims only |
 | `/contact` | Email-first route; contact form gated off by default |
 | `/legal` | Index of the six draft documents plus this index; all pending counsel, noindex |
@@ -238,73 +250,6 @@ Product JSON-LD with live variants and offers. The workspace preview hosts are n
   until the owner enters real data in `/admin`.
 - **Legal indexing:** pending counsel sign-off.
 
-## Deploys
-
-### 2026-12-22 - Catalog activated (5 products, 3 departments), US shipping + $75 free threshold, legal owner facts applied (`patriotronix-site`)
-
-- **Date:** `2026-12-22`
-- **Live deploy version:** `19ba5240-0448-4828-95a6-bd6ddd2a978a` (supersedes `c082a3f7-1c33-446b-9eeb-0b84f3ba2847`)
-- **Infra:** D1 `patriotronix-store` (5 active products, 3 active non-regulated departments: `apparel`, `arts`, `maker-lab`; 3 US flat-rate shipping tiers; `checkout_enabled = 0`; `from_email = Patriotronix Store <orders@store.patriotronix.com>`), R2 `patriotronix-media` (12 supplier product images uploaded), Stripe Tax test-mode head office set to `3441 Price Ave, Cincinnati, OH 45205, US` (no Ohio registration yet pending vendor's license).
-- **Secrets (names only, no values):** 18/18 Worker secrets on `patriotronix-site`; `TURNSTILE_SECRET_KEY` synced on `meridian-edge`.
-- **Build-time switches enabled:** `NEXT_PUBLIC_WAITLIST_ENABLED=on`, `NEXT_PUBLIC_CONTACT_FORM_ENABLED=on`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY=0x4AAAAAAG5896wUUGgYagBW`, `NEXT_PUBLIC_CF_ANALYTICS_TOKEN=557a6ba633754c3f855950a3aa959610`.
-- **Switches kept closed:** `NEXT_PUBLIC_PUBLIC_RECORD=off` (Meridian live date `to be announced`), `NEXT_PUBLIC_LEGAL_INDEXED=off` (29 unresolved markers remain; down from 57), `checkout_enabled=0` (Stripe live unactivated).
-- **Changes included:** Free US Shipping over `$75` in `src/app/api/checkout/route.ts`; `reply_to: orders@patriotronix.com` in `src/lib/store/email.ts`; 28 legal markers filled verbatim from owner decisions; updated `docs/launch/legal-signoff-record.md` (DRAFT, owner-approved, not counsel-reviewed).
-- **Verification:** `tokens:check` PASS, `typecheck` PASS, `vitest` 19/19 (135/135) PASS, `test:proxy` 13/13 PASS, `cf:build` + `wrangler deploy` PASS, live preflight + storefront/department/regulated-404/legal spot-checks PASS.
-
-
-### 2026-12-21 - Resend verified, Turnstile + CF Analytics + Waitlist & Contact switches live (`patriotronix-site`)
-
-- **Date:** `2026-12-21`
-- **Live deploy version:** `c082a3f7-1c33-446b-9eeb-0b84f3ba2847` (supersedes `6c7eb10d-3f29-4b57-9973-ea66b6ddd085`)
-- **Infra:** D1 `patriotronix-store` (`from_email` set to `Patriotronix Store <orders@store.patriotronix.com>`; `checkout_enabled = 0`), R2 `patriotronix-media`, Resend domain `store.patriotronix.com` verified (DKIM + SPF MX/TXT/CNAME added in Cloudflare DNS; 3 test emails delivered to `founder@patriotronix.com`), Turnstile widget `Patriotronix Store` (`0x4AAAAAAG5896wUUGgYagBW`) expanded to all 5 domains (`patriotronix.com`, `www`, `store`, `meridian`, `localhost`) and `TURNSTILE_SECRET_KEY` synced to `meridian-edge`.
-- **Secrets (names only, no values):** **18/18** Worker secrets on `patriotronix-site` (`ACCESS_AUD`, `ACCESS_TEAM_DOMAIN`, `CJ_API_KEY`, `CJ_WEBHOOK_SECRET`, `DIGITAL_DOWNLOAD_SECRET`, `MOUSER_ORDER_API_KEY`, `MOUSER_SEARCH_API_KEY`, `PRINTFUL_API_TOKEN`, `PRINTFUL_STORE_ID`, `PRINTFUL_WEBHOOK_SECRET`, `PRINTIFY_API_TOKEN`, `PRINTIFY_WEBHOOK_SECRET`, `PRODIGI_API_KEY`, `PRODIGI_WEBHOOK_SECRET`, `RESEND_API_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `TURNSTILE_SECRET_KEY`); `TURNSTILE_SECRET_KEY` synced on `meridian-edge`.
-- **Build-time switches enabled:** `NEXT_PUBLIC_WAITLIST_ENABLED=on`, `NEXT_PUBLIC_CONTACT_FORM_ENABLED=on`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY=0x4AAAAAAG5896wUUGgYagBW`, `NEXT_PUBLIC_CF_ANALYTICS_TOKEN=557a6ba633754c3f855950a3aa959610`.
-- **Switches kept closed:** `NEXT_PUBLIC_PUBLIC_RECORD=off` (awaiting owner live date + `/meridian` legal clearance), `NEXT_PUBLIC_LEGAL_INDEXED=off` (57 `[TO CONFIRM]` markers remain; `docs/launch/legal-signoff-record.md` created as DRAFT owner approval, not counsel reviewed), `checkout_enabled=0` (Stripe live unactivated, 0 shipping rates, drafts incomplete).
-- **Changes included:** Printful `X-PF-Store-Id` header + CJ `shippingCountryCodes` US-warehouse fixes; `docs/launch/legal-signoff-record.md` (DRAFT); Mouser Swagger V1 & V2 specs saved verbatim; Prodigi v4->v5 migration guide + `v5-migration-assessment.md` (staying on verified-working v4.0).
-- **Verification:** `tokens:check` PASS, `typecheck` PASS, `vitest` 19/19 (135/135) PASS, `test:proxy` 13/13 PASS, `cf:build` + `wrangler deploy` PASS, Stripe sandbox matrix PASS, live preflight + spot-checks PASS.
-
-
-### 2026-12-21 — Supplier adapters, no-code admin controls & digital delivery (`patriotronix-site`)
-
-- **Date:** `2026-12-21`
-- **Live deploy version:** `6c7eb10d-3f29-4b57-9973-ea66b6ddd085` (supersedes `0cd9704c-78cf-48c9-98c0-73f0d56cfaad` and initial cutover `fe185354-80ab-4655-a425-dd8a44d7393b`)
-- **Infra:** D1 `patriotronix-store` (migrations `0001_store.sql`–`0005_supplier_adapters.sql` applied remotely), R2 `patriotronix-media`
-- **Secrets:** **18/18** Worker secrets pushed (`ACCESS_*`, `CJ_*`, `DIGITAL_DOWNLOAD_SECRET`, `MOUSER_*`, `PRINTFUL_*` including `PRINTFUL_STORE_ID`, `PRINTIFY_*`, `PRODIGI_*`, `RESEND_API_KEY`, `STRIPE_*`, `TURNSTILE_SECRET_KEY`); `ADMIN_DEV_EMAIL` verified absent.
-- **Closed switches:** `NEXT_PUBLIC_PUBLIC_RECORD=off`, `NEXT_PUBLIC_WAITLIST_ENABLED=off`, `NEXT_PUBLIC_CONTACT_FORM_ENABLED=off`.
-- **Changes included:**
-  - Supplier-agnostic adapter core (`docs/supplier-adapters.md`), all 7 registered adapters (`manual`, `digital-r2`, `printful`, `printify`, `prodigi`, `mouser`, `cjdropshipping`), `/api/webhooks/suppliers/[provider]` (HMAC + dedupe + non-fatal shipping emails), `/api/downloads/[token]` (HMAC + expiry + download cap).
-  - Real API fixes verified live: `printful` (`GET /stores` with `/store` 404 fallback + `store_id`/`PRINTFUL_STORE_ID` `X-PF-Store-Id`), `cjdropshipping` (`POST /authentication/getAccessToken` exchange + cache + retry), `prodigi` live key note (`sandbox: false`).
-  - `stripe/webhook` dispatches fulfillments before `sendOrderNotifications()` so signed digital download links reach the buyer's confirmation email.
-  - Admin `/admin/products/[id]` & `/admin/suppliers` expose no-code `adapter_kind`, dynamic `configSchema` fields, `supplier_sku` / R2 key, `is_digital` (0g shipping weight allowed when active), Test Connection, Draft Import, and `/admin/orders/[id]` Approve & Submit / Retry.
-- **Verification:** `tokens:check` PASS, `typecheck` PASS, `vitest` **18/18 files (131/131 tests)** PASS, `test:proxy` **13/13** PASS, `cf:build` + `cf:deploy` PASS; live smoke checks: `patriotronix.com` `200`, `www` `301 -> apex`, `store` `200`, `/admin` `302 -> Access`, `workers.dev` `200 noindex, nofollow`, `/api/downloads/invalid-token` `404`, `POST /api/webhooks/suppliers/printful` `404`, `POST /api/webhooks/suppliers/printify` `401` (fail-closed HMAC), `control.`/`home.` `302 -> Access` unchanged, `meridian.patriotronix.com/api/public/status` `404` unchanged.
-- **Owner-controlled state (not yet active in remote D1):** 6 suppliers configured (`printify` shop ID `30172657`, `prodigi` live, `mouser` approval-gated, `cjdropshipping` US-warehouse + approval-gated, `digital-r2`, `printful`), 6 `draft` Printify products imported, `0` active products/departments, `0` shipping rates, `checkout_enabled = 0`, `from_email = ""`.
-
-### 2026-12-20 — Initial live cutover (`patriotronix-site`)
-
-- **Date:** `2026-12-20`
-- **Worker:** `patriotronix-site`
-- **Custom domains:** `patriotronix.com`, `www.patriotronix.com`, `store.patriotronix.com` (no wildcard)
-- **Preview URL:** `https://patriotronix-site.meridian-82d.workers.dev` (version `13b76bae-a1c0-4c63-82a4-d3724e9dabdb`, `200`, `X-Robots-Tag: noindex, nofollow`)
-- **Live deploy version:** `fe185354-80ab-4655-a425-dd8a44d7393b`
-- **Infra:** D1 `patriotronix-store` (migrations `0001_store.sql`–`0004_departments.sql` applied), R2 `patriotronix-media`
-- **Rollback point:** `.cutover/pre-cutover-{dns,rules,workers,access}-2026-12-20.json` and `.cutover/pre-cutover-health-2026-12-20.txt` (gitignored; exact 5 Squarespace apex/www A/CNAME records removed; 0 dynamic redirect rules and 0 page rules existed)
-- **Pre-deploy cross-lane override:** `LANE-OVERRIDE: go ahead -> src/proxy.ts, src/proxy.test.ts` (uncommitted, left dirty for review)
-- **Not in this cutover (`docs/domain-cutover.md` §8):** Stripe/Tax/Resend live, waitlist/contact forms, public-record live panel, admin Access app, DMARC `p=none`, marketing copy beyond labelled placeholders.
-
-| # | Check | Before (`.cutover/` baseline) | After (live) | Status |
-|---|---|---|---|---|
-| 1 | `https://patriotronix.com/` | `301` -> `https://www.patriotronix.com/` | `200`, no `X-Robots-Tag` | PASS |
-| 2 | `https://www.patriotronix.com/some/path?q=1` | `404` | `301` -> `https://patriotronix.com/some/path?q=1` | PASS |
-| 3 | `https://store.patriotronix.com/` & `/electronics` | NXDOMAIN (`curl` exit 6) | `/` -> `200` (no `X-Robots-Tag`); `/electronics` -> `404` | PASS |
-| 4 | `https://patriotronix.com/store/cart` | `301` -> `https://www.patriotronix.com/store/cart` | `301` -> `https://store.patriotronix.com/cart` | PASS |
-| 5 | `https://patriotronix-site.meridian-82d.workers.dev/` | N/A (new) | `200`, `x-robots-tag: noindex, nofollow` | PASS |
-| 6 | `https://control.patriotronix.com/` | `302` -> `https://falling-leaf-a2b9.cloudflareaccess.com/cdn-cgi/access/login/control.patriotronix.com` | Unchanged (`302` -> same Access login path) | PASS |
-| 7 | `https://home.patriotronix.com/` | `302` -> `https://falling-leaf-a2b9.cloudflareaccess.com/cdn-cgi/access/login/home.patriotronix.com` | Unchanged (`302` -> same Access login path) | PASS |
-| 8 | `https://meridian.patriotronix.com/api/public/status` | `404`, `application/json; charset=utf-8` | Unchanged (`404`, `application/json; charset=utf-8`) | PASS |
-| 9 | DoH: `patriotronix.com` MX/TXT, `_dmarc` TXT, `google._domainkey` TXT | Snapshot JSON in `pre-cutover-health-2026-12-20.txt` | All 4 `byte_identical=True` (`answer_exact=True`) | PASS |
-| 10 | CF API read-only diff vs `.cutover/` snapshots | 10 non-site DNS records; 2 apex MX/TXT; 3 Workers routes; 0 custom domains; 2 Access apps | Non-site DNS 10/10 identical (0 mismatches); apex MX/TXT 2/2 identical; site-host records = 3 proxied AAAA (`patriotronix.com`, `www`, `store`); Workers routes 3/3 identical; custom domains = exactly the 3 `patriotronix-site` domains; Access apps 2/2 identical (`control`, `home`) | PASS |
-| 11 | Mail round-trip (`@patriotronix.com`) | MX/SPF/DKIM/DMARC baseline | Manual owner test (MX/SPF/DKIM/DMARC verified byte-identical via DoH) | MANUAL |
-
 ## Claims
 
 No performance figures before live trading. No client names without permission. No hard-coded
@@ -313,3 +258,8 @@ cards: the proof section on `/` and the client examples on `/software` stay off 
 owner supplies approved facts and permission. The Signal Board carries a permanent
 `ILLUSTRATIVE — NOT CONNECTED TO ANY VENUE` overlay and must keep it. `/legal/claims` is the
 working claims register.
+
+## License
+
+The code is under the [MIT License](LICENSE). The brand, site content, design tokens and documents
+are not; see [NOTICE.md](NOTICE.md).
