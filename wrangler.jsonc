@@ -16,7 +16,8 @@
   "routes": [
     { "pattern": "patriotronix.com", "custom_domain": true },
     { "pattern": "www.patriotronix.com", "custom_domain": true },
-    { "pattern": "store.patriotronix.com", "custom_domain": true }
+    { "pattern": "store.patriotronix.com", "custom_domain": true },
+    { "pattern": "blog.patriotronix.com", "custom_domain": true }
   ],
   // Keep the noindexed workers.dev preview available after cutover.
   "workers_dev": true,

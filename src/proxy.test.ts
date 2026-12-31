@@ -137,6 +137,41 @@ test("the store host passes /api/* routes through without rewriting", () => {
   assert.equal(response.headers.get("x-robots-tag"), null);
 });
 
+test("the apex 301s /blog paths to the blog host without the prefix", () => {
+  const index = callProxy("https://patriotronix.com/blog", "patriotronix.com");
+  assert.equal(index.status, 301);
+  assert.equal(index.headers.get("location"), "https://blog.patriotronix.com/");
+
+  const post = callProxy(
+    "https://patriotronix.com/blog/agent-shift-architecture-lanes",
+    "patriotronix.com",
+  );
+  assert.equal(post.status, 301);
+  assert.equal(
+    post.headers.get("location"),
+    "https://blog.patriotronix.com/agent-shift-architecture-lanes",
+  );
+});
+
+test("the blog host rewrites the index, posts and RSS onto /blog", () => {
+  const index = callProxy("https://blog.patriotronix.com/", "blog.patriotronix.com");
+  assert.equal(index.status, 200);
+  assert.equal(index.headers.get("x-middleware-rewrite"), "https://blog.patriotronix.com/blog");
+  assert.equal(index.headers.get("x-robots-tag"), null);
+
+  const post = callProxy(
+    "https://blog.patriotronix.com/agent-shift-architecture-lanes",
+    "blog.patriotronix.com",
+  );
+  assert.equal(
+    post.headers.get("x-middleware-rewrite"),
+    "https://blog.patriotronix.com/blog/agent-shift-architecture-lanes",
+  );
+
+  const rss = callProxy("https://blog.patriotronix.com/rss.xml", "blog.patriotronix.com");
+  assert.equal(rss.headers.get("x-middleware-rewrite"), "https://blog.patriotronix.com/blog/rss.xml");
+});
+
 test("the store host keeps admin and marketing on the apex", () => {
   const admin = callProxy(
     "https://store.patriotronix.com/admin/products",

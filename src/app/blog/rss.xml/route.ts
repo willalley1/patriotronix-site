@@ -1,5 +1,5 @@
 import { listPublishedPosts } from "@/lib/blog";
-import { site } from "@/lib/site";
+import { blogUrl } from "@/lib/blog-urls";
 
 export const dynamic = "force-dynamic";
 
@@ -12,8 +12,8 @@ export async function GET() {
     .map(
       (p) => `    <item>
       <title>${xml(p.title)}</title>
-      <link>https://${site.domain}/blog/${p.slug}</link>
-      <guid>https://${site.domain}/blog/${p.slug}</guid>
+      <link>${blogUrl(`/blog/${p.slug}`)}</link>
+      <guid>${blogUrl(`/blog/${p.slug}`)}</guid>
       <pubDate>${new Date(`${p.date}T12:00:00Z`).toUTCString()}</pubDate>
       <description>${xml(p.description)}</description>
     </item>`,
@@ -23,7 +23,7 @@ export async function GET() {
 <rss version="2.0">
   <channel>
     <title>Patriotronix Blog</title>
-    <link>https://${site.domain}/blog</link>
+    <link>${blogUrl("/")}</link>
     <description>Build logs, bench notes and engineering lessons from Patriotronix.</description>
 ${items}
   </channel>

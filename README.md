@@ -198,9 +198,10 @@ Fonts are self-hosted through `next/font/google`; `globals.css` only re-points M
 | `/api/events` | Cookieless allow-listed event sink (204, rate-limited, no PII) |
 | `/api/public-record` | Server-side Meridian status proxy; narrowed, 30 s cache only when live/pre-live |
 | `/api/checkout`, `/api/stripe/webhook` | Checkout session creation and signed webhook |
-| `/blog` | Public build log: seed Markdown plus published D1 posts |
+| `blog.patriotronix.com` | Public blog host. Apex `/blog/**` 301s here |
+| `/blog` | Internal blog index; served at `/` on the blog host |
 | `/blog/[slug]` | One published entry, Markdown renderer, OG cover when set |
-| `/blog/rss.xml` | RSS of published entries |
+| `/blog/rss.xml` | RSS of published entries; `/rss.xml` on the blog host |
 | `/admin` | Access-protected back office: products, bundles, orders, inventory, suppliers, POs, discounts, shipping, settings, blog |
 | `/admin/blog` | Access-protected blog editor: drafts, media upload, preview, publish |
 | `/api/blog/posts` | Muse API: list and create drafts (Bearer `BLOG_API_TOKEN`) |

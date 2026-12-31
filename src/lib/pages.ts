@@ -125,6 +125,7 @@ export const pages = {
     description:
       "Build logs, bench notes and engineering lessons from Patriotronix — Meridian, the agent crew and the shop floor, written as the work happens.",
     indexed: true,
+    listed: false,
     kicker: "BLOG / BUILD LOG",
     heading: "Built in public. Inspected in public.",
     image: "home.png",

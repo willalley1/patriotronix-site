@@ -3,11 +3,19 @@ import { connection } from "next/server";
 
 import { Section } from "@/components/Section";
 import { listPublishedPosts } from "@/lib/blog";
+import { blogUrl } from "@/lib/blog-urls";
 import { pageMetadata } from "@/lib/metadata";
 
 import styles from "./blog.module.css";
 
-export const metadata = pageMetadata("blog");
+const blogMeta = pageMetadata("blog");
+export const metadata = {
+  ...blogMeta,
+  alternates: { canonical: blogUrl("/") },
+  openGraph: blogMeta.openGraph
+    ? { ...blogMeta.openGraph, url: blogUrl("/") }
+    : undefined,
+};
 export const dynamic = "force-dynamic";
 
 export default async function BlogIndex() {

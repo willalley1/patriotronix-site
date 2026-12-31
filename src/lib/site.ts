@@ -1,3 +1,5 @@
+import { blogUrl } from "./blog-urls";
+
 export const site = {
   name: "Patriotronix",
   domain: "patriotronix.com",
@@ -57,11 +59,17 @@ const STORE_AMBIGUOUS = /^\/(software(\/|$)|blog(\/|$)|#)/;
  * Href for a main-site page linked from chrome that also renders on the store
  * host. There `/software` is the Software department and `/#waitlist` is the
  * store grid, so src/proxy.ts cannot redirect them and the link must name the
- * apex. Every other path is returned unchanged; `next dev` keeps all of them
- * relative so local links stay local.
+ * apex. Blog links name `blog.patriotronix.com`. Every other path is returned
+ * unchanged; `next dev` keeps all of them relative so local links stay local.
  */
 export function mainSiteUrl(path: string): string {
-  if (process.env.NODE_ENV === "development" || !STORE_AMBIGUOUS.test(path)) {
+  if (process.env.NODE_ENV === "development") {
+    return path;
+  }
+  if (path === "/blog" || path.startsWith("/blog/")) {
+    return blogUrl(path);
+  }
+  if (!STORE_AMBIGUOUS.test(path)) {
     return path;
   }
   return `https://${site.domain}${path}`;
