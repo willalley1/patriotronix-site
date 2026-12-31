@@ -1,4 +1,6 @@
+import { getAdminIdentity } from "@/lib/store/admin-auth";
 import { getEnv } from "@/lib/store/env";
+import { readBlogMediaObject } from "@/lib/blog-media";
 
 function notFound(): Response {
   return new Response("Not found", {
@@ -18,6 +20,35 @@ function decodeSegment(segment: string): string {
   }
 }
 
+async function blogMediaResponse(segments: string[], allowDraft: boolean): Promise<Response> {
+  const id = segments[1];
+  const file = segments[2];
+  if (!id || !file || segments.length !== 3) {
+    return notFound();
+  }
+  const found = await readBlogMediaObject(id, file);
+  if (!found) {
+    return notFound();
+  }
+  if (found.record.visibility !== "public") {
+    if (!allowDraft) {
+      return notFound();
+    }
+    const identity = await getAdminIdentity();
+    if (!identity) {
+      return notFound();
+    }
+  }
+  const headers = new Headers();
+  headers.set("Content-Type", found.mime);
+  headers.set(
+    "Cache-Control",
+    found.record.visibility === "public" ? "public, max-age=31536000, immutable" : "private, no-store",
+  );
+  headers.set("X-Content-Type-Options", "nosniff");
+  return new Response(found.body, { headers });
+}
+
 export async function GET(
   _request: Request,
   { params }: { params: Promise<{ key: string[] }> },
@@ -32,6 +63,10 @@ export async function GET(
     )
   ) {
     return notFound();
+  }
+
+  if (segments[0] === "blog") {
+    return blogMediaResponse(segments, false);
   }
 
   const key = segments.join("/");

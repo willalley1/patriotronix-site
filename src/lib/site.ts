@@ -37,6 +37,7 @@ export const nav = [
   { href: "/meridian", label: "Meridian" },
   { href: "/store", label: "Store" },
   { href: "/software", label: "Software" },
+  { href: "/blog", label: "Blog" },
   { href: "/about", label: "About" },
 ] as const;
 
@@ -50,7 +51,7 @@ export const legalLinks = [
 ] as const;
 
 /** Main-site addresses that mean something else on the store host. */
-const STORE_AMBIGUOUS = /^\/(software(\/|$)|#)/;
+const STORE_AMBIGUOUS = /^\/(software(\/|$)|blog(\/|$)|#)/;
 
 /**
  * Href for a main-site page linked from chrome that also renders on the store
