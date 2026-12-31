@@ -1,17 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 
-import { getPost, listPosts, renderMarkdown } from "@/lib/blog";
+import { getPublishedPost, listPosts, renderMarkdown } from "@/lib/blog";
 import { site } from "@/lib/site";
 
 import styles from "../blog.module.css";
 
-export const dynamic = "force-static";
-export const dynamicParams = false;
+export const dynamic = "force-dynamic";
+export const dynamicParams = true;
 
 export function generateStaticParams() {
   return listPosts().map((post) => ({ slug: post.slug }));
+}
+
+function coverImage(cover: string, title: string) {
+  if (cover.startsWith("/") || cover.startsWith("https://")) {
+    return { url: cover, alt: title };
+  }
+  return { url: "/og/home.png", width: 1200, height: 630, alt: title };
 }
 
 export async function generateMetadata({
@@ -20,9 +28,10 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = getPost(slug);
+  const post = await getPublishedPost(slug);
   if (!post) return {};
   const url = `https://${site.domain}/blog/${post.slug}`;
+  const image = coverImage(post.cover, post.title);
   return {
     title: post.title,
     description: post.description,
@@ -37,13 +46,13 @@ export async function generateMetadata({
       publishedTime: post.date,
       authors: [post.author],
       tags: post.tags,
-      images: [{ url: "/og/home.png", width: 1200, height: 630, alt: post.title }],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title: `${post.title} · ${site.name}`,
       description: post.description,
-      images: ["/og/home.png"],
+      images: [image.url],
     },
   };
 }
@@ -53,8 +62,9 @@ export default async function BlogPostPage({
 }: {
   params: Promise<{ slug: string }>;
 }) {
+  await connection();
   const { slug } = await params;
-  const post = getPost(slug);
+  const post = await getPublishedPost(slug);
   if (!post) notFound();
   const jsonLd = {
     "@context": "https://schema.org",
@@ -63,6 +73,7 @@ export default async function BlogPostPage({
     description: post.description,
     datePublished: post.date,
     author: { "@type": "Person", name: post.author },
+    image: post.cover || `https://${site.domain}/og/home.png`,
     mainEntityOfPage: `https://${site.domain}/blog/${post.slug}`,
   };
   return (
@@ -73,6 +84,11 @@ export default async function BlogPostPage({
       </p>
       <h1 className={styles.title}>{post.title}</h1>
       <p className={styles.lede}>{post.description}</p>
+      {post.cover ? (
+        // Cover is a stored media URL or site path; the renderer still escapes body HTML.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img className={styles.cover} src={post.cover} alt={post.title} />
+      ) : null}
       <div
         className={`prose ${styles.body}`}
         dangerouslySetInnerHTML={{ __html: renderMarkdown(post.body) }}
