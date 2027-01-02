@@ -12,6 +12,7 @@ import { pages, type Page } from "@/lib/pages";
 import { getDb } from "@/lib/store/db";
 import { site } from "@/lib/site";
 import { listPublishedPosts } from "@/lib/blog";
+import { BLOG_HOST, blogUrl } from "@/lib/blog-urls";
 
 const STORE_HOST = "store.patriotronix.com";
 
@@ -30,23 +31,34 @@ function hostOf(value: string | null | undefined): string {
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await connection();
   const requestHeaders = await headers();
-  const storeHost = hostOf(requestHeaders.get("host")) === STORE_HOST;
+  const requestHost = hostOf(requestHeaders.get("host"));
+  const storeHost = requestHost === STORE_HOST;
+  const blogHost = requestHost === BLOG_HOST;
   const base = storeHost ? `https://${STORE_HOST}` : `https://${site.domain}`;
 
   const entries: MetadataRoute.Sitemap = storeHost
     ? [{ url: `${base}/`, changeFrequency: "weekly", priority: 1 }]
-    : apexPages
-        .filter((page) => isIndexed(page) && page.listed !== false)
-        .map((page) => ({
-          url: `${base}${page.path}`,
-          changeFrequency: page.indexed === "after-counsel" ? "monthly" : "weekly",
-          priority: page.path === "/" ? 1 : page.indexed === "after-counsel" ? 0.5 : 0.7,
-        }));
+    : blogHost
+      ? [{ url: blogUrl("/"), changeFrequency: "weekly", priority: 0.8 }]
+      : apexPages
+          .filter((page) => isIndexed(page) && page.listed !== false)
+          .map((page) => ({
+            url: `${base}${page.path}`,
+            changeFrequency: page.indexed === "after-counsel" ? "monthly" : "weekly",
+            priority: page.path === "/" ? 1 : page.indexed === "after-counsel" ? 0.5 : 0.7,
+          }));
 
-  if (!storeHost) {
+  if (blogHost || !storeHost) {
+    if (!storeHost && !blogHost) {
+      entries.push({
+        url: blogUrl("/"),
+        changeFrequency: "weekly",
+        priority: 0.7,
+      });
+    }
     for (const post of await listPublishedPosts()) {
       entries.push({
-        url: `${base}/blog/${post.slug}`,
+        url: blogUrl(`/blog/${post.slug}`),
         lastModified: new Date(`${post.date}T12:00:00Z`),
         changeFrequency: "monthly",
         priority: 0.6,

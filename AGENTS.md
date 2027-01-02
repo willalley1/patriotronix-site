@@ -46,7 +46,8 @@ the plan; the Meridian checkout stays read-only.
   confirmation email (plan §7.4). Do not enable a form that cannot deliver an address anywhere.
 - **Previews are noindex.** `src/proxy.ts` sends `X-Robots-Tag: noindex, nofollow` to every host
   except `patriotronix.com` and `www.patriotronix.com` (and `store.patriotronix.com` once
-  `docs/store-departments.md` lands; owner-approved 2026-12-18). Never widen that allowlist to a
+  `docs/store-departments.md` lands; owner-approved 2026-12-18; and `blog.patriotronix.com`,
+  owner-requested 2026-12-31). Never widen that allowlist to a
   preview host, and never deploy a preview without the header.
 - **Search settings live in `src/lib/pages.ts`.** Never set `robots` or `openGraph` in an apex page or
   add its sitemap entry by hand. `/legal/**` waits for counsel's sign-off. `/meridian` is indexed

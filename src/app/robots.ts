@@ -12,6 +12,10 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: [{ userAgent: "*", allow: "/" }],
     // The store host publishes its own sitemap of departments and products.
-    sitemap: [`https://${site.domain}/sitemap.xml`, storeUrl("/sitemap.xml")],
+    sitemap: [
+      `https://${site.domain}/sitemap.xml`,
+      storeUrl("/sitemap.xml"),
+      "https://blog.patriotronix.com/sitemap.xml",
+    ],
   };
 }

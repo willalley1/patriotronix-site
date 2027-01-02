@@ -118,6 +118,7 @@ test("the apex sitemap lists marketing pages only and never noindex routes", asy
   expect(urls).toContain("https://patriotronix.com/contact");
   expect(urls).not.toContain("https://patriotronix.com/store");
   expect(urls).toContain("https://patriotronix.com/meridian");
+  expect(urls).toContain("https://blog.patriotronix.com/");
   expect(urls.some((url) => url.includes("/legal"))).toBe(false);
   expect(urls.some((url) => url.includes("/waitlist"))).toBe(false);
 });

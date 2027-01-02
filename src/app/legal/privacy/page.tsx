@@ -71,6 +71,12 @@ export default function PrivacyDraftPage() {
           identifier is stored. Analytics rows in D1 are deleted after 90 days.
         </li>
         <li>
+          <strong>Optional blog audience measurement:</strong> when Metricool is enabled on the
+          public blog only, its cookieless tracker receives the requested page URL, referrer
+          (where available), IP address and browser viewport dimensions to measure visits and
+          aggregate traffic. It does not assign persistent visitor identifiers.
+        </li>
+        <li>
           <strong>Abuse prevention:</strong> Cloudflare Turnstile tokens and a fixed-window rate
           limit keyed by a daily rotating hash of the connection IP address. The raw IP address is
           not stored in the rate-limit table. Server logs are kept by Cloudflare under its own
@@ -121,7 +127,8 @@ export default function PrivacyDraftPage() {
       <h2>5. Processors and recipients</h2>
       <p>
         We use Cloudflare for hosting, D1, R2, Access, Turnstile and cookieless Web
-        Analytics; Stripe for Checkout and Tax; and Resend for transactional email.
+        Analytics; Stripe for Checkout and Tax; and Resend for transactional email. When enabled,
+        Metricool processes blog audience measurement as described in section 2.
         Meridian&apos;s edge Worker receives waitlist and contact submissions when those forms are
         enabled and stores them in Meridian&apos;s D1 database. We do not sell personal information
         and do not share it for cross-context behavioural advertising. We may disclose information
@@ -134,7 +141,9 @@ export default function PrivacyDraftPage() {
         The only first-party cookie used by the store is the essential cart cookie described above.
         We do not use advertising pixels or tracking cookies, so there is no cookie banner. Page
         analytics use Cloudflare Web Analytics (cookieless) plus the first-party
-        allow-listed event endpoint described in section 2. Event tracking does not use cookies or
+        allow-listed event endpoint described in section 2, plus Metricool on the public blog when
+        specifically enabled. See Metricool&apos;s <a href="https://metricool.com/privacy-policy/">privacy
+        policy</a> for its processing details. Event tracking does not use cookies or
         persistent identifiers; first-touch attribution tokens are held in session storage for the
         browser session only.
       </p>
