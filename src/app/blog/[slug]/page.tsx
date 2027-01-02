@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 
+import { BlogMetricool } from "@/components/BlogMetricool";
 import { getPublishedPost, listPosts, renderMarkdown } from "@/lib/blog";
 import { blogUrl } from "@/lib/blog-urls";
 import { site } from "@/lib/site";
@@ -36,7 +37,7 @@ export async function generateMetadata({
   return {
     title: post.title,
     description: post.description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, types: { "application/rss+xml": blogUrl("/rss.xml") } },
     robots: { index: true, follow: true },
     openGraph: {
       type: "article",
@@ -79,6 +80,7 @@ export default async function BlogPostPage({
   };
   return (
     <article className={`container ${styles.article}`}>
+      <BlogMetricool key={post.slug} />
       <p className="eyebrow">
         BLOG / {post.date} · {post.author}
         {post.tags.length ? ` · ${post.tags.join(" / ")}` : ""}
@@ -95,7 +97,7 @@ export default async function BlogPostPage({
         dangerouslySetInnerHTML={{ __html: renderMarkdown(post.body) }}
       />
       <p className={styles.back}>
-        <Link href="/blog">← All entries</Link> · <a href="/blog/rss.xml">RSS</a>
+        <Link href={blogUrl("/")}>← All entries</Link> · <a href={blogUrl("/rss.xml")}>RSS</a>
       </p>
       <script
         type="application/ld+json"
